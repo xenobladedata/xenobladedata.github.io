@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>msg_colony_text</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>msg_colony_text</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 0)">style</th>
+      <th onclick="sortColumn(this, 4, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>&lt;64E70BD1&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">ノア達が所属するコロニー</span><br /><span class="nobr">百戦錬磨とはいかないが、堅実な強さがある</span></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>&lt;C9BB08CB&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">シドウが率いる黒鉄のコロニー</span><br /><span class="nobr">ウロボロスとなる前のミオ達が所属していた</span></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>&lt;C345F741&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">メビウス直轄の謎めいたコロニー</span><br /><span class="nobr">高い戦闘能力を備えた</span>“<span class="nobr">鉄機兵</span>”<span class="nobr">を保有する</span></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>&lt;7DDF2D40&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">過去にミオ達が所属していたコロニー</span><br /><span class="nobr">現在は執政官ワイが支配している</span></td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>&lt;5E5018D6&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">組織されて間もない新しいコロニー</span><br /><span class="nobr">コロニー9に不治ヶ原の決戦で敗れた</span></td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>&lt;B130E498&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">白銀のエセルが率いるコロニー</span><br /><span class="nobr">手練れ兵士達が多く、士気も高い</span></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>&lt;75A88B70&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">ルディが率いる黒鉄のコロニー</span><br /><span class="nobr">数多くのレウニスが配備されている</span></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>&lt;47933EB9&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">軍務長ニイナが率いる白銀のコロニー</span><br /><span class="nobr">先進的な方法で急成長している</span></td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>&lt;3EA3C4E5&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">イスルギが率いる鋼のコロニー</span><br /><span class="nobr">かつてタイオンが所属していた</span></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>&lt;6CA649B1&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">モルクナ大森林にある謎めいたコロニー</span></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>&lt;77ACFF87&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">黄金ランクに昇格したコロニー</span><br /><span class="nobr">エセルの盟友ウルスラが軍務長を務める</span></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>&lt;53E97301&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">アシェラが率いる白銀のコロニー</span><br /><span class="nobr">精鋭揃いだが素行に問題のある兵士が多い</span></td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>&lt;6A4CD125&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">ケヴェス軍の本拠地</span><br /></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>&lt;677DF81C&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">エルティア海で活動する青銅のコロニー</span></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>&lt;3D2B13A1&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">マシロが率いる赤銅のコロニー</span><br /><span class="nobr">厳しい戦いを強いられている</span></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>&lt;55A754DE&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">命の火時計なしで暮らしているコロニー</span><br /><span class="nobr">他所との接触を固く禁じられている</span></td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>&lt;7284CC7D&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">執政官エイチ所轄のコロニー</span><br /><span class="nobr">全コロニー選抜のエリート部隊を持つ</span></td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>&lt;2729FE95&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">執政官ブイ所轄のコロニー</span><br /><span class="nobr">自律型レウニスだけで構成されている</span></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>&lt;907732AB&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">アグヌス軍の本拠地</span></td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>&lt;6B2253BE&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">ノア達が目指していた希望の場所</span><br /><span class="nobr">メビウスに抗する者達が暮らす</span></td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>&lt;88BD848F&gt;</td>
+      <td>79</td>
+      <td></td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>&lt;C68EF16D&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">どのコロニーにも所属しないノポンの一団</span><br /><span class="nobr">両軍を相手に商売をして暮らしている</span></td>
+    </tr>
+  </table>
+</body>
+</html>

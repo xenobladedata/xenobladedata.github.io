@@ -1,0 +1,1572 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>C8270642</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("en").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>C8270642</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 0)">style</th>
+      <th onclick="sortColumn(this, 4, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>&lt;0C03C910&gt;</td>
+      <td>15</td>
+      <td>Heroes' Vault</td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>&lt;C750BA51&gt;</td>
+      <td>11</td>
+      <td>Missions</td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>&lt;10DF8213&gt;</td>
+      <td>11</td>
+      <td>Scenarios</td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>&lt;72B5D119&gt;</td>
+      <td>11</td>
+      <td>Aionios</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>&lt;F07EAF5F&gt;</td>
+      <td>11</td>
+      <td>Build Crafter</td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>&lt;49B31FFE&gt;</td>
+      <td>11</td>
+      <td>Hero Roster</td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>&lt;0F186EA3&gt;</td>
+      <td>49</td>
+      <td>Unlocked via story progression,<br />Hero Quests, or other conditions.</td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>&lt;F9A197FB&gt;</td>
+      <td>9</td>
+      <td>Yes</td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>&lt;2AC383F9&gt;</td>
+      <td>9</td>
+      <td>No</td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>&lt;763C2610&gt;</td>
+      <td>59</td>
+      <td>Abort the current mission?</td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>&lt;DDC20EAC&gt;</td>
+      <td>59</td>
+      <td>Retry the mission?</td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>&lt;10FA59DF&gt;</td>
+      <td>9</td>
+      <td>Mission Name</td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>&lt;D6284E36&gt;</td>
+      <td>9</td>
+      <td>Difficulty</td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>&lt;8DD3A2B6&gt;</td>
+      <td>81</td>
+      <td>Training simulations modeled on<br />Aionios's monsters and environments.<br />Keep an eye on the difficulty rating!</td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>&lt;855B67DD&gt;</td>
+      <td>81</td>
+      <td>Training simulations modeled on past<br />battles. Triumph over these punishing<br />tests of mettle for fitting rewards.</td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>&lt;63CA1556&gt;</td>
+      <td>81</td>
+      <td>Overcome the odds as an ordinary<br />soldier in brutal training exercises.<br />Do whatever it takes to survive.</td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>&lt;047AD496&gt;</td>
+      <td>81</td>
+      <td>Spend Build Points earned from<br />missions on permanent upgrades.</td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>&lt;F320036C&gt;</td>
+      <td>9</td>
+      <td>Reward</td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>&lt;2B8B295B&gt;</td>
+      <td>9</td>
+      <td>High Score</td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>&lt;CC6C5C17&gt;</td>
+      <td>9</td>
+      <td>Initial Reward</td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>&lt;EC0DDE05&gt;</td>
+      <td>9</td>
+      <td>Conditions</td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>&lt;239F2C5C&gt;</td>
+      <td>9</td>
+      <td>Bonus EXP</td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>&lt;97230FDC&gt;</td>
+      <td>9</td>
+      <td>Affinity Points</td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>&lt;9C0EE4A8&gt;</td>
+      <td>49</td>
+      <td>Survive and defeat<br />the final boss.</td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>&lt;0104FB79&gt;</td>
+      <td>49</td>
+      <td>Protect the target and<br />defeat the final boss.</td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>&lt;D230D5AC&gt;</td>
+      <td>46</td>
+      <td>Survive and defeat<br />the final boss.</td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>&lt;D6068553&gt;</td>
+      <td>46</td>
+      <td>Protect the target and<br />defeat the final boss.</td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>&lt;3E966B25&gt;</td>
+      <td>9</td>
+      <td>Modifier</td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>&lt;5A64073C&gt;</td>
+      <td>9</td>
+      <td>Level</td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>&lt;5057A382&gt;</td>
+      <td>9</td>
+      <td>Effect</td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>&lt;85113E50&gt;</td>
+      <td>15</td>
+      <td>Basic Damage</td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>&lt;43D033BC&gt;</td>
+      <td>15</td>
+      <td>Debuff Damage</td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>&lt;8B45C7A6&gt;</td>
+      <td>15</td>
+      <td>Art Damage</td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>&lt;5DC85D64&gt;</td>
+      <td>15</td>
+      <td>Critical Damage</td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>&lt;225CDAE2&gt;</td>
+      <td>15</td>
+      <td>Attackers: Attack</td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>&lt;6EC87A0F&gt;</td>
+      <td>15</td>
+      <td>Attackers: Max HP</td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>&lt;44E506AB&gt;</td>
+      <td>15</td>
+      <td>Defenders: Max HP</td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>&lt;E5722548&gt;</td>
+      <td>15</td>
+      <td>Healers: Max HP</td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>&lt;21411EF7&gt;</td>
+      <td>15</td>
+      <td>Aggro Duration</td>
+    </tr>
+    <tr id="40">
+      <td class="side">40</td>
+      <td></td>
+      <td>&lt;DA153253&gt;</td>
+      <td>15</td>
+      <td>Defenders: Defense</td>
+    </tr>
+    <tr id="41">
+      <td class="side">41</td>
+      <td></td>
+      <td>&lt;FCB26205&gt;</td>
+      <td>15</td>
+      <td>Healers: Healing</td>
+    </tr>
+    <tr id="42">
+      <td class="side">42</td>
+      <td></td>
+      <td>&lt;DD13005F&gt;</td>
+      <td>15</td>
+      <td>Healers: Healing Arts</td>
+    </tr>
+    <tr id="43">
+      <td class="side">43</td>
+      <td></td>
+      <td>&lt;7DDCFDF8&gt;</td>
+      <td>15</td>
+      <td>Healers: Rescue Speed</td>
+    </tr>
+    <tr id="44">
+      <td class="side">44</td>
+      <td></td>
+      <td>&lt;B9C86505&gt;</td>
+      <td>15</td>
+      <td>Level Up Rate</td>
+    </tr>
+    <tr id="45">
+      <td class="side">45</td>
+      <td></td>
+      <td>&lt;279256AF&gt;</td>
+      <td>15</td>
+      <td>Upgrade Rate</td>
+    </tr>
+    <tr id="46">
+      <td class="side">46</td>
+      <td></td>
+      <td>&lt;315C2AFD&gt;</td>
+      <td>15</td>
+      <td>Debuff Duration</td>
+    </tr>
+    <tr id="47">
+      <td class="side">47</td>
+      <td></td>
+      <td>&lt;CF2BAEE9&gt;</td>
+      <td>15</td>
+      <td>Upgrade Rerolls</td>
+    </tr>
+    <tr id="48">
+      <td class="side">48</td>
+      <td></td>
+      <td>&lt;57000BCF&gt;</td>
+      <td>79</td>
+      <td>Increases damage dealt<br />from basic attacks.</td>
+    </tr>
+    <tr id="49">
+      <td class="side">49</td>
+      <td></td>
+      <td>&lt;B4F1AAD0&gt;</td>
+      <td>79</td>
+      <td>Increases damage dealt<br />from Bleed and Blaze.</td>
+    </tr>
+    <tr id="50">
+      <td class="side">50</td>
+      <td></td>
+      <td>&lt;B94A592A&gt;</td>
+      <td>79</td>
+      <td>Increases damage dealt from Arts.</td>
+    </tr>
+    <tr id="51">
+      <td class="side">51</td>
+      <td></td>
+      <td>&lt;77E985CE&gt;</td>
+      <td>79</td>
+      <td>Increases the damage multiplier<br />applied when landing a critical hit.</td>
+    </tr>
+    <tr id="52">
+      <td class="side">52</td>
+      <td></td>
+      <td>&lt;E1CEE56B&gt;</td>
+      <td>79</td>
+      <td>Raises Attack for Attackers.</td>
+    </tr>
+    <tr id="53">
+      <td class="side">53</td>
+      <td></td>
+      <td>&lt;79082FB0&gt;</td>
+      <td>79</td>
+      <td>Raises Max HP for Attackers.</td>
+    </tr>
+    <tr id="54">
+      <td class="side">54</td>
+      <td></td>
+      <td>&lt;74CD0216&gt;</td>
+      <td>79</td>
+      <td>Raises Max HP for Defenders.</td>
+    </tr>
+    <tr id="55">
+      <td class="side">55</td>
+      <td></td>
+      <td>&lt;E3F40D42&gt;</td>
+      <td>79</td>
+      <td>Raises Max HP for Healers.</td>
+    </tr>
+    <tr id="56">
+      <td class="side">56</td>
+      <td></td>
+      <td>&lt;13112D83&gt;</td>
+      <td>79</td>
+      <td>Extends the duration of aggro drawn<br />using Defender Arts.</td>
+    </tr>
+    <tr id="57">
+      <td class="side">57</td>
+      <td></td>
+      <td>&lt;B62175AC&gt;</td>
+      <td>79</td>
+      <td>Raises Defense for Defenders.</td>
+    </tr>
+    <tr id="58">
+      <td class="side">58</td>
+      <td></td>
+      <td>&lt;C51E2828&gt;</td>
+      <td>79</td>
+      <td>Raises the amount of HP restored<br />by Healers.</td>
+    </tr>
+    <tr id="59">
+      <td class="side">59</td>
+      <td></td>
+      <td>&lt;D68F4DB1&gt;</td>
+      <td>79</td>
+      <td>Raises the amount of HP restored<br />from healing Arts.</td>
+    </tr>
+    <tr id="60">
+      <td class="side">60</td>
+      <td></td>
+      <td>&lt;60ED390F&gt;</td>
+      <td>79</td>
+      <td>Raises the speed at which a Healer<br />rescues an ally.</td>
+    </tr>
+    <tr id="61">
+      <td class="side">61</td>
+      <td></td>
+      <td>&lt;B307D4FC&gt;</td>
+      <td>79</td>
+      <td>Increases the rate at which the<br />EXP gauge fills.</td>
+    </tr>
+    <tr id="62">
+      <td class="side">62</td>
+      <td></td>
+      <td>&lt;E7A99643&gt;</td>
+      <td>79</td>
+      <td>Increases the rate at which the<br />Upgrade gauge fills.</td>
+    </tr>
+    <tr id="63">
+      <td class="side">63</td>
+      <td></td>
+      <td>&lt;9B8396C3&gt;</td>
+      <td>79</td>
+      <td>Extends the duration<br />of Bleed and Blaze.</td>
+    </tr>
+    <tr id="64">
+      <td class="side">64</td>
+      <td></td>
+      <td>&lt;2BDC5A8C&gt;</td>
+      <td>79</td>
+      <td>Grants you additional<br />upgrade rerolls.</td>
+    </tr>
+    <tr id="65">
+      <td class="side">65</td>
+      <td></td>
+      <td>&lt;FB7F2F67&gt;</td>
+      <td>9</td>
+      <td>Starting Loadout</td>
+    </tr>
+    <tr id="66">
+      <td class="side">66</td>
+      <td></td>
+      <td>&lt;8645DFB1&gt;</td>
+      <td>9</td>
+      <td>Weapon</td>
+    </tr>
+    <tr id="67">
+      <td class="side">67</td>
+      <td></td>
+      <td>&lt;A1EFC8B5&gt;</td>
+      <td>9</td>
+      <td>Art</td>
+    </tr>
+    <tr id="68">
+      <td class="side">68</td>
+      <td></td>
+      <td>&lt;78A73BE8&gt;</td>
+      <td>9</td>
+      <td>Ability</td>
+    </tr>
+    <tr id="69">
+      <td class="side">69</td>
+      <td></td>
+      <td>&lt;832EFEB3&gt;</td>
+      <td>9</td>
+      <td>Synergy</td>
+    </tr>
+    <tr id="70">
+      <td class="side">70</td>
+      <td></td>
+      <td>&lt;AEEF6841&gt;</td>
+      <td>9</td>
+      <td>Hero</td>
+    </tr>
+    <tr id="71">
+      <td class="side">71</td>
+      <td></td>
+      <td>&lt;BA176101&gt;</td>
+      <td>9</td>
+      <td>HP</td>
+    </tr>
+    <tr id="72">
+      <td class="side">72</td>
+      <td></td>
+      <td>&lt;9CD11A16&gt;</td>
+      <td>9</td>
+      <td>Attack</td>
+    </tr>
+    <tr id="73">
+      <td class="side">73</td>
+      <td></td>
+      <td>&lt;DFEBBBC2&gt;</td>
+      <td>9</td>
+      <td>Healing Power</td>
+    </tr>
+    <tr id="74">
+      <td class="side">74</td>
+      <td></td>
+      <td>&lt;85E249E3&gt;</td>
+      <td>9</td>
+      <td>Attack Speed</td>
+    </tr>
+    <tr id="75">
+      <td class="side">75</td>
+      <td></td>
+      <td>&lt;76175074&gt;</td>
+      <td>9</td>
+      <td>Critical Rate</td>
+    </tr>
+    <tr id="76">
+      <td class="side">76</td>
+      <td></td>
+      <td>&lt;DF359268&gt;</td>
+      <td>9</td>
+      <td>Block Rate</td>
+    </tr>
+    <tr id="77">
+      <td class="side">77</td>
+      <td></td>
+      <td>&lt;07FFCD95&gt;</td>
+      <td>9</td>
+      <td>Defense</td>
+    </tr>
+    <tr id="78">
+      <td class="side">78</td>
+      <td></td>
+      <td>&lt;AD01F128&gt;</td>
+      <td>79</td>
+      <td>Attacks adroitly with a large sword,<br />well-balanced for both short and<br />long-range attacks.</td>
+    </tr>
+    <tr id="79">
+      <td class="side">79</td>
+      <td></td>
+      <td>&lt;4E867370&gt;</td>
+      <td>79</td>
+      <td>Strikes surrounding foes with rapid<br />attacks that cover a wide area.</td>
+    </tr>
+    <tr id="80">
+      <td class="side">80</td>
+      <td></td>
+      <td>&lt;42B54AD7&gt;</td>
+      <td>79</td>
+      <td>Heals surrounding allies while<br />deploying long-range attacks.</td>
+    </tr>
+    <tr id="81">
+      <td class="side">81</td>
+      <td></td>
+      <td>&lt;333AC25D&gt;</td>
+      <td>79</td>
+      <td>Attacks enemies over a wide range<br />and heals nearby allies.</td>
+    </tr>
+    <tr id="82">
+      <td class="side">82</td>
+      <td></td>
+      <td>&lt;B8AB38E6&gt;</td>
+      <td>79</td>
+      <td>Delivers attacks with hefty<br />knockback, protected by a<br />stalwart defense.</td>
+    </tr>
+    <tr id="83">
+      <td class="side">83</td>
+      <td></td>
+      <td>&lt;6B6B154B&gt;</td>
+      <td>79</td>
+      <td>Uses short-range attacks that pack<br />an almighty punch to demolish the<br />opposition.</td>
+    </tr>
+    <tr id="84">
+      <td class="side">84</td>
+      <td></td>
+      <td>&lt;D1722D89&gt;</td>
+      <td>79</td>
+      <td>Overwhelms the enemy with rapid<br />slashes, leaving nary a trace.</td>
+    </tr>
+    <tr id="85">
+      <td class="side">85</td>
+      <td></td>
+      <td>&lt;9BC5C270&gt;</td>
+      <td>79</td>
+      <td>Protean Attackers that confound<br />the enemy, dishing out damage with<br />debuff attacks.</td>
+    </tr>
+    <tr id="86">
+      <td class="side">86</td>
+      <td></td>
+      <td>&lt;686D1931&gt;</td>
+      <td>79</td>
+      <td>Delivers attacks with heavy<br />knockback and supports nearby<br />allies with healing.</td>
+    </tr>
+    <tr id="87">
+      <td class="side">87</td>
+      <td></td>
+      <td>&lt;B706D726&gt;</td>
+      <td>79</td>
+      <td>Hits enemies across a wide range<br />and makes use of a fast-recharging<br />Art to keep allies fighting fit.</td>
+    </tr>
+    <tr id="88">
+      <td class="side">88</td>
+      <td></td>
+      <td>&lt;8D33CFE2&gt;</td>
+      <td>79</td>
+      <td>The quintessential Attacker.<br />Augments powerful attacks with<br />extra damage from debuffs.</td>
+    </tr>
+    <tr id="89">
+      <td class="side">89</td>
+      <td></td>
+      <td>&lt;B0EC40FC&gt;</td>
+      <td>79</td>
+      <td>Her stout shield is equipped with<br />an Art to defend nearby allies and<br />crush nearby foes with AOE attacks.</td>
+    </tr>
+    <tr id="90">
+      <td class="side">90</td>
+      <td></td>
+      <td>&lt;BC0FEE80&gt;</td>
+      <td>79</td>
+      <td>A Healer that assures both potent<br />attack and solid support on the<br />battlefield.</td>
+    </tr>
+    <tr id="91">
+      <td class="side">91</td>
+      <td></td>
+      <td>&lt;F0EB0AF6&gt;</td>
+      <td>79</td>
+      <td>An Attacker who commands the<br />elements, boasting overwhelming<br />attack power and long-range attacks.</td>
+    </tr>
+    <tr id="92">
+      <td class="side">92</td>
+      <td></td>
+      <td>&lt;53CB2893&gt;</td>
+      <td>79</td>
+      <td>Supports the party with healing<br />while blasting distant enemies<br />with shots that split on impact.</td>
+    </tr>
+    <tr id="93">
+      <td class="side">93</td>
+      <td></td>
+      <td>&lt;CA69DFC0&gt;</td>
+      <td>79</td>
+      <td>Hinders the enemy's advance with<br />knockback attacks - a ray of hope<br />on the field of battle.</td>
+    </tr>
+    <tr id="94">
+      <td class="side">94</td>
+      <td></td>
+      <td>&lt;3E0F5EF0&gt;</td>
+      <td>79</td>
+      <td>A belligerent Healer who can batter<br />enemies with powerful attacks from<br />close range.</td>
+    </tr>
+    <tr id="95">
+      <td class="side">95</td>
+      <td></td>
+      <td>&lt;B13B4B11&gt;</td>
+      <td>79</td>
+      <td>An elegant Attacker whose<br />exquisite sword dices her<br />opponents with critical hits.</td>
+    </tr>
+    <tr id="96">
+      <td class="side">96</td>
+      <td></td>
+      <td>&lt;4062777D&gt;</td>
+      <td>79</td>
+      <td>An Attacker who looses powerful<br />single strikes and adds a little extra<br />on top with debuffs.</td>
+    </tr>
+    <tr id="97">
+      <td class="side">97</td>
+      <td></td>
+      <td>&lt;71266CC0&gt;</td>
+      <td>79</td>
+      <td>A Defender with high attack who<br />excels at close quarters.</td>
+    </tr>
+    <tr id="98">
+      <td class="side">98</td>
+      <td></td>
+      <td>&lt;BC965196&gt;</td>
+      <td>79</td>
+      <td>An Attacker with high endurance<br />who deals extra damage through<br />debuff attacks.</td>
+    </tr>
+    <tr id="99">
+      <td class="side">99</td>
+      <td></td>
+      <td>&lt;630B986C&gt;</td>
+      <td>79</td>
+      <td>A special Healer excelling at support,<br />inspiriting allies with strong healing.</td>
+    </tr>
+    <tr id="100">
+      <td class="side">100</td>
+      <td></td>
+      <td>&lt;9236F471&gt;</td>
+      <td>79</td>
+      <td>An Attacker specializing in debuffs,<br />who can strike numerous enemies<br />at once with AOE attacks.</td>
+    </tr>
+    <tr id="101">
+      <td class="side">101</td>
+      <td></td>
+      <td>&lt;249740C2&gt;</td>
+      <td>79</td>
+      <td>A martial artist Attacker who<br />obliterates enemies with a ceaseless<br />torrent of blows at close range.</td>
+    </tr>
+    <tr id="102">
+      <td class="side">102</td>
+      <td></td>
+      <td>&lt;D4D778DA&gt;</td>
+      <td>79</td>
+      <td>An Attacker whose rapidity floors<br />the enemy with both excellent<br />range and coverage.</td>
+    </tr>
+    <tr id="103">
+      <td class="side">103</td>
+      <td></td>
+      <td>&lt;FF31BE8D&gt;</td>
+      <td>79</td>
+      <td>A support-based Attacker with an<br />ether rifle whose long-range shots<br />can pierce even distant enemies.</td>
+    </tr>
+    <tr id="104">
+      <td class="side">104</td>
+      <td></td>
+      <td>&lt;C9B772FF&gt;</td>
+      <td>79</td>
+      <td>Launches a series of extremely fast,<br />long-range homing attacks that<br />corner the enemy in a blink.</td>
+    </tr>
+    <tr id="105">
+      <td class="side">105</td>
+      <td></td>
+      <td>&lt;3611934E&gt;</td>
+      <td>79</td>
+      <td>A Defender that strikes a good<br />balance of offense and defense.<br />Adept at delayed explosive attacks.</td>
+    </tr>
+    <tr id="106">
+      <td class="side">106</td>
+      <td></td>
+      <td>&lt;AF698F40&gt;</td>
+      <td>79</td>
+      <td>A Healer who balances offense and<br />defense. Supports allies with healing<br />while attacking with debuffs.</td>
+    </tr>
+    <tr id="107">
+      <td class="side">107</td>
+      <td></td>
+      <td>&lt;8699E6DB&gt;</td>
+      <td>79</td>
+      <td>A Defender who halts the enemy's<br />advance with AOE attacks - and<br />some debuffs for good measure.</td>
+    </tr>
+    <tr id="108">
+      <td class="side">108</td>
+      <td></td>
+      <td>&lt;12A561A7&gt;</td>
+      <td>79</td>
+      <td>An Attacker with twin greatswords<br />who can mince foes with relentless<br />strikes and critical hits.</td>
+    </tr>
+    <tr id="109">
+      <td class="side">109</td>
+      <td></td>
+      <td>&lt;658DE04D&gt;</td>
+      <td>79</td>
+      <td>Deals huge damage over a wide area.</td>
+    </tr>
+    <tr id="110">
+      <td class="side">110</td>
+      <td></td>
+      <td>&lt;18FE7DCA&gt;</td>
+      <td>79</td>
+      <td>Deals damage over a wide area<br />and inflicts Bleed.</td>
+    </tr>
+    <tr id="111">
+      <td class="side">111</td>
+      <td></td>
+      <td>&lt;2B2EA074&gt;</td>
+      <td>79</td>
+      <td>Deals damage over a wide area<br />and inflicts Blaze.</td>
+    </tr>
+    <tr id="112">
+      <td class="side">112</td>
+      <td></td>
+      <td>&lt;118E5371&gt;</td>
+      <td>79</td>
+      <td>Deals damage over a wide area and<br />draws aggro from foes for a time.</td>
+    </tr>
+    <tr id="113">
+      <td class="side">113</td>
+      <td></td>
+      <td>&lt;AF924251&gt;</td>
+      <td>79</td>
+      <td>Deals damage over a wide area,<br />inflicts Bleed, and draws aggro<br />from foes for a time.</td>
+    </tr>
+    <tr id="114">
+      <td class="side">114</td>
+      <td></td>
+      <td>&lt;737DBECE&gt;</td>
+      <td>79</td>
+      <td>Restores the health of nearby allies<br />and deals damage to enemies over<br />a wide area.</td>
+    </tr>
+    <tr id="115">
+      <td class="side">115</td>
+      <td></td>
+      <td>&lt;4CADC2E5&gt;</td>
+      <td>79</td>
+      <td>Restores the health of nearby allies,<br />deals damage to enemies over a<br />wide area, and inflicts Blaze.</td>
+    </tr>
+    <tr id="116">
+      <td class="side">116</td>
+      <td></td>
+      <td>&lt;E2A60D38&gt;</td>
+      <td>15</td>
+      <td>Critical Rate Up</td>
+    </tr>
+    <tr id="117">
+      <td class="side">117</td>
+      <td></td>
+      <td>&lt;1ADD0CD2&gt;</td>
+      <td>15</td>
+      <td>Defense Up</td>
+    </tr>
+    <tr id="118">
+      <td class="side">118</td>
+      <td></td>
+      <td>&lt;7A1B0021&gt;</td>
+      <td>15</td>
+      <td>Healing Power Up</td>
+    </tr>
+    <tr id="119">
+      <td class="side">119</td>
+      <td></td>
+      <td>&lt;98C9DB56&gt;</td>
+      <td>15</td>
+      <td>Inflict Bleed</td>
+    </tr>
+    <tr id="120">
+      <td class="side">120</td>
+      <td></td>
+      <td>&lt;B20CBEA5&gt;</td>
+      <td>15</td>
+      <td>Inflict Blaze</td>
+    </tr>
+    <tr id="121">
+      <td class="side">121</td>
+      <td></td>
+      <td>&lt;CAEFD847&gt;</td>
+      <td>15</td>
+      <td>Flame Aura Drop Rate Up</td>
+    </tr>
+    <tr id="122">
+      <td class="side">122</td>
+      <td></td>
+      <td>&lt;00FCA154&gt;</td>
+      <td>15</td>
+      <td>Basic Damage Up</td>
+    </tr>
+    <tr id="123">
+      <td class="side">123</td>
+      <td></td>
+      <td>&lt;F886118F&gt;</td>
+      <td>15</td>
+      <td>Debuff Damage Up</td>
+    </tr>
+    <tr id="124">
+      <td class="side">124</td>
+      <td></td>
+      <td>&lt;D44D5683&gt;</td>
+      <td>15</td>
+      <td>Art Damage Up</td>
+    </tr>
+    <tr id="125">
+      <td class="side">125</td>
+      <td></td>
+      <td>&lt;21DA9B77&gt;</td>
+      <td>15</td>
+      <td>Critical Damage Up</td>
+    </tr>
+    <tr id="126">
+      <td class="side">126</td>
+      <td></td>
+      <td>&lt;D17952B7&gt;</td>
+      <td>15</td>
+      <td>Attack Speed Up</td>
+    </tr>
+    <tr id="127">
+      <td class="side">127</td>
+      <td></td>
+      <td>&lt;03F265A1&gt;</td>
+      <td>15</td>
+      <td>Max HP Up</td>
+    </tr>
+    <tr id="128">
+      <td class="side">128</td>
+      <td></td>
+      <td>&lt;7FEC07B1&gt;</td>
+      <td>15</td>
+      <td>Block Rate Up</td>
+    </tr>
+    <tr id="129">
+      <td class="side">129</td>
+      <td></td>
+      <td>&lt;1F55D767&gt;</td>
+      <td>15</td>
+      <td>Faster Arts Recharge</td>
+    </tr>
+    <tr id="130">
+      <td class="side">130</td>
+      <td></td>
+      <td>&lt;1B90C23B&gt;</td>
+      <td>15</td>
+      <td>Movement Speed Up</td>
+    </tr>
+    <tr id="131">
+      <td class="side">131</td>
+      <td></td>
+      <td>&lt;DE3ED9A5&gt;</td>
+      <td>15</td>
+      <td>Starting attribute:</td>
+    </tr>
+    <tr id="132">
+      <td class="side">132</td>
+      <td></td>
+      <td>&lt;2956CCC2&gt;</td>
+      <td>15</td>
+      <td>When deployed with partner:</td>
+    </tr>
+    <tr id="133">
+      <td class="side">133</td>
+      <td></td>
+      <td>&lt;1BDF34A0&gt;</td>
+      <td>5</td>
+      <td>Rerolls</td>
+    </tr>
+    <tr id="134">
+      <td class="side">134</td>
+      <td></td>
+      <td>&lt;85A6BDD7&gt;</td>
+      <td>15</td>
+      <td>Upgrade List</td>
+    </tr>
+    <tr id="135">
+      <td class="side">135</td>
+      <td></td>
+      <td>&lt;E2CC89DC&gt;</td>
+      <td>9</td>
+      <td>Strength</td>
+    </tr>
+    <tr id="136">
+      <td class="side">136</td>
+      <td></td>
+      <td>&lt;8649530A&gt;</td>
+      <td>27</td>
+      <td>Choose an upgrade.</td>
+    </tr>
+    <tr id="137">
+      <td class="side">137</td>
+      <td></td>
+      <td>&lt;302F9CD6&gt;</td>
+      <td>9</td>
+      <td>Switch-Out Bonus</td>
+    </tr>
+    <tr id="138">
+      <td class="side">138</td>
+      <td></td>
+      <td>&lt;6C6885F0&gt;</td>
+      <td>19</td>
+      <td>Choose a Hero to replace.</td>
+    </tr>
+    <tr id="139">
+      <td class="side">139</td>
+      <td></td>
+      <td>&lt;A55FB47E&gt;</td>
+      <td>15</td>
+      <td>Acquired Upgrades</td>
+    </tr>
+    <tr id="140">
+      <td class="side">140</td>
+      <td></td>
+      <td>&lt;E800E8DD&gt;</td>
+      <td>15</td>
+      <td>Attack</td>
+    </tr>
+    <tr id="141">
+      <td class="side">141</td>
+      <td></td>
+      <td>&lt;159FF72B&gt;</td>
+      <td>15</td>
+      <td>Defense</td>
+    </tr>
+    <tr id="142">
+      <td class="side">142</td>
+      <td></td>
+      <td>&lt;19B03F95&gt;</td>
+      <td>15</td>
+      <td>Healing</td>
+    </tr>
+    <tr id="143">
+      <td class="side">143</td>
+      <td></td>
+      <td>&lt;0E78FE04&gt;</td>
+      <td>15</td>
+      <td>Support</td>
+    </tr>
+    <tr id="144">
+      <td class="side">144</td>
+      <td></td>
+      <td>&lt;B823962E&gt;</td>
+      <td>15</td>
+      <td>Hero</td>
+    </tr>
+    <tr id="145">
+      <td class="side">145</td>
+      <td></td>
+      <td>&lt;C1A5D3A6&gt;</td>
+      <td>15</td>
+      <td>Score</td>
+    </tr>
+    <tr id="146">
+      <td class="side">146</td>
+      <td></td>
+      <td>&lt;7D2A932F&gt;</td>
+      <td>15</td>
+      <td>Initial Reward</td>
+    </tr>
+    <tr id="147">
+      <td class="side">147</td>
+      <td></td>
+      <td>&lt;1A805061&gt;</td>
+      <td>11</td>
+      <td>NEW RECORD!</td>
+    </tr>
+    <tr id="148">
+      <td class="side">148</td>
+      <td></td>
+      <td>&lt;83EB2990&gt;</td>
+      <td>9</td>
+      <td>Results</td>
+    </tr>
+    <tr id="149">
+      <td class="side">149</td>
+      <td></td>
+      <td>&lt;1712B97D&gt;</td>
+      <td>9</td>
+      <td>Time Survived</td>
+    </tr>
+    <tr id="150">
+      <td class="side">150</td>
+      <td></td>
+      <td>&lt;8A656773&gt;</td>
+      <td>9</td>
+      <td>Bosses Slain</td>
+    </tr>
+    <tr id="151">
+      <td class="side">151</td>
+      <td></td>
+      <td>&lt;4726BE76&gt;</td>
+      <td>9</td>
+      <td>Level Reached</td>
+    </tr>
+    <tr id="152">
+      <td class="side">152</td>
+      <td></td>
+      <td>&lt;E17DC725&gt;</td>
+      <td>9</td>
+      <td>Build Points</td>
+    </tr>
+    <tr id="153">
+      <td class="side">153</td>
+      <td></td>
+      <td>&lt;6BDBDB96&gt;</td>
+      <td>15</td>
+      <td>Colony 9 Patrol</td>
+    </tr>
+    <tr id="154">
+      <td class="side">154</td>
+      <td></td>
+      <td>&lt;592FEF36&gt;</td>
+      <td>15</td>
+      <td>Skirmish on Everblight Plain</td>
+    </tr>
+    <tr id="155">
+      <td class="side">155</td>
+      <td></td>
+      <td>&lt;AE8D6BD9&gt;</td>
+      <td>15</td>
+      <td>Cover the Great Idalla Ravine</td>
+    </tr>
+    <tr id="156">
+      <td class="side">156</td>
+      <td></td>
+      <td>&lt;CE342C2A&gt;</td>
+      <td>15</td>
+      <td>Fortify Colony Iota</td>
+    </tr>
+    <tr id="157">
+      <td class="side">157</td>
+      <td></td>
+      <td>&lt;3FE9764A&gt;</td>
+      <td>15</td>
+      <td>Carnage at Tirkin HQ</td>
+    </tr>
+    <tr id="158">
+      <td class="side">158</td>
+      <td></td>
+      <td>&lt;2A039A55&gt;</td>
+      <td>15</td>
+      <td>Mountain Front Breakthrough</td>
+    </tr>
+    <tr id="159">
+      <td class="side">159</td>
+      <td></td>
+      <td>&lt;3F1C2D5B&gt;</td>
+      <td>15</td>
+      <td>Silvercoat at Everblight</td>
+    </tr>
+    <tr id="160">
+      <td class="side">160</td>
+      <td></td>
+      <td>&lt;2BA1F4D5&gt;</td>
+      <td>15</td>
+      <td>Smoldering at Everblight</td>
+    </tr>
+    <tr id="161">
+      <td class="side">161</td>
+      <td></td>
+      <td>&lt;57995AED&gt;</td>
+      <td>15</td>
+      <td>Spec Op at Kamos Guidepost</td>
+    </tr>
+    <tr id="162">
+      <td class="side">162</td>
+      <td></td>
+      <td>&lt;9DCA32A7&gt;</td>
+      <td>15</td>
+      <td>Assault on Colony 11</td>
+    </tr>
+    <tr id="163">
+      <td class="side">163</td>
+      <td></td>
+      <td>&lt;A872A7EB&gt;</td>
+      <td>15</td>
+      <td>Hold Colony 11</td>
+    </tr>
+    <tr id="164">
+      <td class="side">164</td>
+      <td></td>
+      <td>&lt;7F59A1EE&gt;</td>
+      <td>15</td>
+      <td>Spec Op in Dannagh Desert</td>
+    </tr>
+    <tr id="165">
+      <td class="side">165</td>
+      <td></td>
+      <td>&lt;72D4C711&gt;</td>
+      <td>15</td>
+      <td>Guard the Levnis Workyard</td>
+    </tr>
+    <tr id="166">
+      <td class="side">166</td>
+      <td></td>
+      <td>&lt;97504355&gt;</td>
+      <td>15</td>
+      <td>Spec Op in N'ohm Wetlands</td>
+    </tr>
+    <tr id="167">
+      <td class="side">167</td>
+      <td></td>
+      <td>&lt;1B8C5874&gt;</td>
+      <td>15</td>
+      <td>Those Who Fight to Live</td>
+    </tr>
+    <tr id="168">
+      <td class="side">168</td>
+      <td></td>
+      <td>&lt;B8D03986&gt;</td>
+      <td>15</td>
+      <td>Those Who Live to Fight</td>
+    </tr>
+    <tr id="169">
+      <td class="side">169</td>
+      <td></td>
+      <td>&lt;31528A22&gt;</td>
+      <td>15</td>
+      <td>Icy Ingress at Gava Junction</td>
+    </tr>
+    <tr id="170">
+      <td class="side">170</td>
+      <td></td>
+      <td>&lt;0A6E65D0&gt;</td>
+      <td>15</td>
+      <td>Spec Op at Engardo Pass</td>
+    </tr>
+    <tr id="171">
+      <td class="side">171</td>
+      <td></td>
+      <td>&lt;C25B96CB&gt;</td>
+      <td>15</td>
+      <td>Risky Ingress at Coolley Lake</td>
+    </tr>
+    <tr id="172">
+      <td class="side">172</td>
+      <td></td>
+      <td>&lt;9F4CF857&gt;</td>
+      <td>15</td>
+      <td>Zero Hour at Dannagh Desert</td>
+    </tr>
+    <tr id="173">
+      <td class="side">173</td>
+      <td></td>
+      <td>&lt;ED0BDFCB&gt;</td>
+      <td>79</td>
+      <td>A number of monsters have drawn<br />too close to the colony and now<br />pose a threat. Deal with them.</td>
+    </tr>
+    <tr id="174">
+      <td class="side">174</td>
+      <td></td>
+      <td>&lt;67371916&gt;</td>
+      <td>79</td>
+      <td>Colony 9 and Colony Sigma are<br />fighting. Stave off the enemy at the<br />frontline. [System:Color name=tutorial3 ](Kevesi Heroes only.)[/System:Color]</td>
+    </tr>
+    <tr id="175">
+      <td class="side">175</td>
+      <td></td>
+      <td>&lt;1679E8B5&gt;</td>
+      <td>79</td>
+      <td>There are reports of multiple<br />attempts to disrupt an allied convoy.<br />Ensure its safe passage.</td>
+    </tr>
+    <tr id="176">
+      <td class="side">176</td>
+      <td></td>
+      <td>&lt;0E9D833D&gt;</td>
+      <td>79</td>
+      <td>Hold the last line of defense between<br />the colony and the enemy's forces.<br />Do whatever it takes.</td>
+    </tr>
+    <tr id="177">
+      <td class="side">177</td>
+      <td></td>
+      <td>&lt;FE9C9891&gt;</td>
+      <td>79</td>
+      <td>Tirkin raids are growing ever more<br />frequent. Raid their headquarters<br />to nip the threat in the bud.</td>
+    </tr>
+    <tr id="178">
+      <td class="side">178</td>
+      <td></td>
+      <td>&lt;00A3502E&gt;</td>
+      <td>79</td>
+      <td>Allied troops are struggling to push<br />through a narrow pass. Help them<br />break the chokepoint.</td>
+    </tr>
+    <tr id="179">
+      <td class="side">179</td>
+      <td></td>
+      <td>&lt;0A527E6C&gt;</td>
+      <td>79</td>
+      <td>Fight at Colony 4's front lines<br />at a clash between two legends.<br />[System:Color name=tutorial3 ](Kevesi Heroes only.)[/System:Color]</td>
+    </tr>
+    <tr id="180">
+      <td class="side">180</td>
+      <td></td>
+      <td>&lt;78E5B1DD&gt;</td>
+      <td>79</td>
+      <td>Fight at Colony Delta's front lines<br />at a clash between two legends.<br />[System:Color name=tutorial3 ](Agnian Heroes only.)[/System:Color]</td>
+    </tr>
+    <tr id="181">
+      <td class="side">181</td>
+      <td></td>
+      <td>&lt;EF1DB59D&gt;</td>
+      <td>79</td>
+      <td>You've been forced into a corner in<br />hostile territory. Break through the<br />waves of hostiles and escape.</td>
+    </tr>
+    <tr id="182">
+      <td class="side">182</td>
+      <td></td>
+      <td>&lt;ADEAB1B8&gt;</td>
+      <td>79</td>
+      <td>A grand offensive has been<br />launched on an enemy colony.<br />Infiltrate the base and make it yours.</td>
+    </tr>
+    <tr id="183">
+      <td class="side">183</td>
+      <td></td>
+      <td>&lt;1FCED9CE&gt;</td>
+      <td>79</td>
+      <td>Prevent the grand offensive on the<br />allied colony. Defend the base at all<br />costs.</td>
+    </tr>
+    <tr id="184">
+      <td class="side">184</td>
+      <td></td>
+      <td>&lt;0F6FF9FA&gt;</td>
+      <td>79</td>
+      <td>Eliminate the monster threat and<br />assist troops in taking this strategic<br />military location.</td>
+    </tr>
+    <tr id="185">
+      <td class="side">185</td>
+      <td></td>
+      <td>&lt;50535E00&gt;</td>
+      <td>79</td>
+      <td>The enemy has conducted a large-<br />scale offense on Agnus Castle. Be<br />its last line of defense.</td>
+    </tr>
+    <tr id="186">
+      <td class="side">186</td>
+      <td></td>
+      <td>&lt;F0DF6BA4&gt;</td>
+      <td>79</td>
+      <td>Monsters are gathering at the base<br />of the Great Sword. Hurry to the site<br />and proceed with cleanup.</td>
+    </tr>
+    <tr id="187">
+      <td class="side">187</td>
+      <td></td>
+      <td>&lt;AE6214B9&gt;</td>
+      <td>79</td>
+      <td>Rush through the battlefield as<br />a Kevesi soldier and survive the<br />gauntlet. [System:Color name=tutorial3 ](Kevesi Heroes only.)[/System:Color]</td>
+    </tr>
+    <tr id="188">
+      <td class="side">188</td>
+      <td></td>
+      <td>&lt;813B35D2&gt;</td>
+      <td>79</td>
+      <td>Rush through the battlefield as<br />an Agnian soldier and survive the<br />gauntlet. [System:Color name=tutorial3 ](Agnian Heroes only.)[/System:Color]</td>
+    </tr>
+    <tr id="189">
+      <td class="side">189</td>
+      <td></td>
+      <td>&lt;AB5A5DC5&gt;</td>
+      <td>79</td>
+      <td>Proceed through chilly climes and<br />eradicate all discernable threats<br />in this special mission.</td>
+    </tr>
+    <tr id="190">
+      <td class="side">190</td>
+      <td></td>
+      <td>&lt;0908F138&gt;</td>
+      <td>79</td>
+      <td>Secure the area and its environs to<br />clear a safe route back to base for<br />special ops.</td>
+    </tr>
+    <tr id="191">
+      <td class="side">191</td>
+      <td></td>
+      <td>&lt;695475AF&gt;</td>
+      <td>79</td>
+      <td>Subjugate the enemy and secure the<br />location to allow the rest of the army<br />to advance into hostile territory.</td>
+    </tr>
+    <tr id="192">
+      <td class="side">192</td>
+      <td></td>
+      <td>&lt;9FC13572&gt;</td>
+      <td>79</td>
+      <td>Lead the assault on Origin to victory.<br />[System:Color name=tutorial3 ](Some Heroes, including Ouroboros,<br />will be unavailable.)[/System:Color]</td>
+    </tr>
+    <tr id="193">
+      <td class="side">193</td>
+      <td></td>
+      <td>&lt;79B0DD80&gt;</td>
+      <td>9</td>
+      <td>Keves Soldier</td>
+    </tr>
+    <tr id="194">
+      <td class="side">194</td>
+      <td></td>
+      <td>&lt;FA9D847D&gt;</td>
+      <td>9</td>
+      <td>Agnus Soldier</td>
+    </tr>
+    <tr id="195">
+      <td class="side">195</td>
+      <td></td>
+      <td>&lt;158E5ED8&gt;</td>
+      <td>11</td>
+      <td>Hero Roster</td>
+    </tr>
+    <tr id="196">
+      <td class="side">196</td>
+      <td></td>
+      <td>&lt;64A03DFC&gt;</td>
+      <td>59</td>
+      <td>Sortie as this Hero?</td>
+    </tr>
+    <tr id="197">
+      <td class="side">197</td>
+      <td></td>
+      <td>&lt;43B6E52E&gt;</td>
+      <td>59</td>
+      <td>Sortie now? (The playable character<br />will be locked to a regular soldier.)</td>
+    </tr>
+    <tr id="198">
+      <td class="side">198</td>
+      <td></td>
+      <td>&lt;3F3125D8&gt;</td>
+      <td>5</td>
+      <td>Limit:</td>
+    </tr>
+    <tr id="199">
+      <td class="side">199</td>
+      <td></td>
+      <td>&lt;D2D562FC&gt;</td>
+      <td>5</td>
+      <td>START!</td>
+    </tr>
+    <tr id="200">
+      <td class="side">200</td>
+      <td></td>
+      <td>&lt;F2066FFF&gt;</td>
+      <td>38</td>
+      <td>TIME'S UP</td>
+    </tr>
+    <tr id="201">
+      <td class="side">201</td>
+      <td></td>
+      <td>&lt;6BF7820A&gt;</td>
+      <td>38</td>
+      <td>COMPLETE!</td>
+    </tr>
+    <tr id="202">
+      <td class="side">202</td>
+      <td></td>
+      <td>&lt;A68605A3&gt;</td>
+      <td>6</td>
+      <td>Scroll</td>
+    </tr>
+    <tr id="203">
+      <td class="side">203</td>
+      <td></td>
+      <td>&lt;7B277512&gt;</td>
+      <td>59</td>
+      <td>Reset all levels?</td>
+    </tr>
+    <tr id="204">
+      <td class="side">204</td>
+      <td></td>
+      <td>&lt;64798B1C&gt;</td>
+      <td>59</td>
+      <td>Revert modifiers to their previous levels?</td>
+    </tr>
+    <tr id="205">
+      <td class="side">205</td>
+      <td></td>
+      <td>&lt;BC9DE716&gt;</td>
+      <td>59</td>
+      <td>Apply these build settings?</td>
+    </tr>
+    <tr id="206">
+      <td class="side">206</td>
+      <td></td>
+      <td>&lt;AFC8F404&gt;</td>
+      <td>59</td>
+      <td>Sortie now? (The playable Hero<br />will be locked to Shimmer.)</td>
+    </tr>
+    <tr id="207">
+      <td class="side">207</td>
+      <td></td>
+      <td>&lt;25B147E9&gt;</td>
+      <td>13</td>
+      <td>'s[ML:space ]Potential[ML:space ]Synergies</td>
+    </tr>
+    <tr id="208">
+      <td class="side">208</td>
+      <td></td>
+      <td>&lt;7DD266A2&gt;</td>
+      <td>49</td>
+      <td>Currently unavailable</td>
+    </tr>
+    <tr id="209">
+      <td class="side">209</td>
+      <td></td>
+      <td>&lt;6546B034&gt;</td>
+      <td>38</td>
+      <td>YOU FAILED...</td>
+    </tr>
+    <tr id="210">
+      <td class="side">210</td>
+      <td></td>
+      <td>&lt;E3BDFB86&gt;</td>
+      <td>15</td>
+      <td>Synergy Partner:</td>
+    </tr>
+    <tr id="211">
+      <td class="side">211</td>
+      <td></td>
+      <td>&lt;59EFFCA8&gt;</td>
+      <td>44</td>
+      <td>Unlocked by progressing<br />the story.</td>
+    </tr>
+  </table>
+</body>
+</html>

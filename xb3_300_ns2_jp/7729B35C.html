@@ -1,0 +1,2558 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>7729B35C</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>7729B35C</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">ID</th>
+      <th onclick="sortColumn(this, 3, 0)">Condition</th>
+      <th onclick="sortColumn(this, 4, 0)">ItemId1</th>
+      <th onclick="sortColumn(this, 5, 0)">ItemRate1</th>
+      <th onclick="sortColumn(this, 6, 0)">ItemId2</th>
+      <th onclick="sortColumn(this, 7, 0)">ItemRate2</th>
+      <th onclick="sortColumn(this, 8, 0)">ItemId3</th>
+      <th onclick="sortColumn(this, 9, 0)">ItemRate3</th>
+      <th onclick="sortColumn(this, 10, 0)">ItemId4</th>
+      <th onclick="sortColumn(this, 11, 0)">ItemRate4</th>
+      <th onclick="sortColumn(this, 12, 0)">ItemId5</th>
+      <th onclick="sortColumn(this, 13, 0)">ItemRate5</th>
+      <th onclick="sortColumn(this, 14, 0)">ItemId6</th>
+      <th onclick="sortColumn(this, 15, 0)">ItemRate6</th>
+      <th onclick="sortColumn(this, 16, 0)">ItemId7</th>
+      <th onclick="sortColumn(this, 17, 0)">ItemRate7</th>
+      <th onclick="sortColumn(this, 18, 0)">ItemId8</th>
+      <th onclick="sortColumn(this, 19, 0)">ItemRate8</th>
+      <th onclick="sortColumn(this, 20, 0)">ItemId9</th>
+      <th onclick="sortColumn(this, 21, 0)">ItemRate9</th>
+      <th onclick="sortColumn(this, 22, 0)">ItemId10</th>
+      <th onclick="sortColumn(this, 23, 0)">ItemRate10</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>&lt;7116F800&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>&lt;EC135FB9&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2082"><span class="nobr">ドックンダミ</span></a></td>
+      <td>3</td>
+      <td><a href="ITM_Collection.html#2126"><span class="nobr">オーセッカイ</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2127"><span class="nobr">ビスマス岩板</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2071"><span class="nobr">ブロンズウッド</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2131"><span class="nobr">ギャノムの化石</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2105"><span class="nobr">コメットキャロット</span></a></td>
+      <td>25</td>
+      <td><a href="ITM_Collection.html#2112"><span class="nobr">モヤパラガス</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2110"><span class="nobr">キラボシダイコン</span></a></td>
+      <td>22</td>
+      <td><a href="ITM_Collection.html#2079"><span class="nobr">レッドポイズンシード</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>&lt;57719FCC&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2125"><span class="nobr">ラッキセキ</span></a></td>
+      <td>3</td>
+      <td><a href="ITM_Collection.html#2112"><span class="nobr">モヤパラガス</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2091"><span class="nobr">ダンデクレマチス</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2138"><span class="nobr">エンペルペギの化石</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2108"><span class="nobr">イロドリセロリ</span></a></td>
+      <td>22</td>
+      <td><a href="ITM_Collection.html#2079"><span class="nobr">レッドポイズンシード</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2088"><span class="nobr">コナムギ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2090"><span class="nobr">ウゴウノラン</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>&lt;68B9B11F&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>&lt;50BE5DFD&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2004"><span class="nobr">ムラサキネンリン</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2016"><span class="nobr">プレートラオブ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2050"><span class="nobr">ニジュウセキ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2008"><span class="nobr">ペーストインゲン</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2061"><span class="nobr">エヴァーフィン</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2034"><span class="nobr">カムカムラディッシュ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2065"><span class="nobr">インクサザエ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2011"><span class="nobr">トンガラッツ</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2009"><span class="nobr">ムスイアズキ</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>&lt;34590C25&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2015"><span class="nobr">マジバジル</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2046"><span class="nobr">セイジスピネル</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2007"><span class="nobr">ミルキーソイ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2060"><span class="nobr">カーネルパネル</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2023"><span class="nobr">セキゲッカ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2033"><span class="nobr">シャクリョク</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2064"><span class="nobr">スフィアシェル</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2026"><span class="nobr">カレノハナ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2018"><span class="nobr">シャリウマイネ</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>&lt;99849D19&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2045"><span class="nobr">ヨクリスタル</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2065"><span class="nobr">インクサザエ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2059"><span class="nobr">デュアルジェネレータ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2030"><span class="nobr">クラブドウ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2007"><span class="nobr">ミルキーソイ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2055"><span class="nobr">オオジロバチの化石</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2040"><span class="nobr">ムレシメジ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>&lt;CEB97EA4&gt;</td>
+      <td><a href="FLD_ConditionList.html#7919">7919</a></td>
+      <td><a href="ITM_Collection.html#2064"><span class="nobr">スフィアシェル</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2069"><span class="nobr">しゅわしゅわマリンソープ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2029"><span class="nobr">ブラックキウイ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2022"><span class="nobr">ポポンタンポポ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2054"><span class="nobr">ポニオの化石</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2018"><span class="nobr">シャリウマイネ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2036"><span class="nobr">パンクパンプキン</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>&lt;901A2FFA&gt;</td>
+      <td><a href="FLD_ConditionList.html#7911">7911</a></td>
+      <td><a href="ITM_Collection.html#2068"><span class="nobr">消火用ハイドロジェット</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2005"><span class="nobr">ハネスギ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2021"><span class="nobr">ルスカ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2051"><span class="nobr">イオーロック</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2011"><span class="nobr">トンガラッツ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2008"><span class="nobr">ペーストインゲン</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2038"><span class="nobr">フトンタケ</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2006"><span class="nobr">カリナッツ</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>&lt;9F6E2D00&gt;</td>
+      <td><a href="FLD_ConditionList.html#7912">7912</a></td>
+      <td><a href="ITM_Collection.html#2068"><span class="nobr">消火用ハイドロジェット</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2005"><span class="nobr">ハネスギ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2021"><span class="nobr">ルスカ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2051"><span class="nobr">イオーロック</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2011"><span class="nobr">トンガラッツ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2008"><span class="nobr">ペーストインゲン</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2038"><span class="nobr">フトンタケ</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2006"><span class="nobr">カリナッツ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2020"><span class="nobr">ミミズソウ</span></a></td>
+      <td>14</td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>&lt;98E5D088&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2045"><span class="nobr">ヨクリスタル</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2065"><span class="nobr">インクサザエ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2059"><span class="nobr">デュアルジェネレータ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2030"><span class="nobr">クラブドウ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2007"><span class="nobr">ミルキーソイ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2055"><span class="nobr">オオジロバチの化石</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2018"><span class="nobr">シャリウマイネ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2036"><span class="nobr">パンクパンプキン</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2374"><span class="nobr">ダイナモスキン</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>&lt;6186CAB5&gt;</td>
+      <td><a href="FLD_ConditionList.html#7920">7920</a></td>
+      <td><a href="ITM_Collection.html#2064"><span class="nobr">スフィアシェル</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2069"><span class="nobr">しゅわしゅわマリンソープ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2029"><span class="nobr">ブラックキウイ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2022"><span class="nobr">ポポンタンポポ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2054"><span class="nobr">ポニオの化石</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>3</td>
+      <td><a href="ITM_Collection.html#2018"><span class="nobr">シャリウマイネ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2036"><span class="nobr">パンクパンプキン</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#3304"><span class="nobr">味噌</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>&lt;689AA646&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>&lt;1CE39463&gt;</td>
+      <td><a href="FLD_ConditionList.html#7919">7919</a></td>
+      <td><a href="ITM_Collection.html#2073"><span class="nobr">フレグランスウッド</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2087"><span class="nobr">ロングリーフ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2124"><span class="nobr">コオニキス</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2143"><span class="nobr">ルシファーネス</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2111"><span class="nobr">シシキピーマン</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2081"><span class="nobr">コノカゲドングリ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2107"><span class="nobr">シオツキャベツ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2136"><span class="nobr">モムモムワームの化石</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2102"><span class="nobr">エレガントランカ</span></a></td>
+      <td>12</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>&lt;D37EF71A&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2085"><span class="nobr">トゥースクローバー</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2123"><span class="nobr">リプルドット</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2146"><span class="nobr">トロイアレッグ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2092"><span class="nobr">センマイギク</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2080"><span class="nobr">トゲトゲダネ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2103"><span class="nobr">ベニライシー</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2134"><span class="nobr">ダークフィッシュの化石</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2110"><span class="nobr">キラボシダイコン</span></a></td>
+      <td>12</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>&lt;44DC63D8&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2122"><span class="nobr">シャープディアン</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2149"><span class="nobr">ヨナベナベ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2118"><span class="nobr">グンタイシメジ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2079"><span class="nobr">レッドポイズンシード</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2094"><span class="nobr">ハナミツユリ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2133"><span class="nobr">カマカマドウマの化石</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2112"><span class="nobr">モヤパラガス</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2137"><span class="nobr">ラトールの化石</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>&lt;41A3A295&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2148"><span class="nobr">セレブレイド・グングニル</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2117"><span class="nobr">カラミエノキ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2075"><span class="nobr">スベリスギ</span></a></td>
+      <td>20</td>
+      <td><a href="ITM_Collection.html#2093"><span class="nobr">シトラスズラン</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2128"><span class="nobr">カポナイト</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2099"><span class="nobr">カリモモ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2101"><span class="nobr">ヨロイグリ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2138"><span class="nobr">エンペルペギの化石</span></a></td>
+      <td>6</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>&lt;27938C16&gt;</td>
+      <td><a href="FLD_ConditionList.html#7913">7913</a></td>
+      <td><a href="ITM_Collection.html#2115"><span class="nobr">イノチノミノタケ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2074"><span class="nobr">スウィートツリー</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2088"><span class="nobr">コナムギ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2127"><span class="nobr">ビスマス岩板</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2141"><span class="nobr">ファンシーボルト</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2098"><span class="nobr">ファイアンズ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2100"><span class="nobr">キーニ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2108"><span class="nobr">イロドリセロリ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2116"><span class="nobr">マッシュマル</span></a></td>
+      <td>8</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>&lt;C2917F9A&gt;</td>
+      <td><a href="FLD_ConditionList.html#7914">7914</a></td>
+      <td><a href="ITM_Collection.html#2115"><span class="nobr">イノチノミノタケ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2074"><span class="nobr">スウィートツリー</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2088"><span class="nobr">コナムギ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2127"><span class="nobr">ビスマス岩板</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2141"><span class="nobr">ファンシーボルト</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2098"><span class="nobr">ファイアンズ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2100"><span class="nobr">キーニ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2108"><span class="nobr">イロドリセロリ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2116"><span class="nobr">マッシュマル</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2083"><span class="nobr">フォーチュンクローバー</span></a></td>
+      <td>9</td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>&lt;B9F71985&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2085"><span class="nobr">トゥースクローバー</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2123"><span class="nobr">リプルドット</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2146"><span class="nobr">トロイアレッグ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2092"><span class="nobr">センマイギク</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2080"><span class="nobr">トゲトゲダネ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2103"><span class="nobr">ベニライシー</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2134"><span class="nobr">ダークフィッシュの化石</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2110"><span class="nobr">キラボシダイコン</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2380"><span class="nobr">ホワイトカバー</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>&lt;BD8D6ABB&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2122"><span class="nobr">シャープディアン</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2149"><span class="nobr">ヨナベナベ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2118"><span class="nobr">グンタイシメジ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2079"><span class="nobr">レッドポイズンシード</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2094"><span class="nobr">ハナミツユリ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2133"><span class="nobr">カマカマドウマの化石</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2112"><span class="nobr">モヤパラガス</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2137"><span class="nobr">ラトールの化石</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2381"><span class="nobr">ブラックカバー</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>&lt;82819995&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2148"><span class="nobr">セレブレイド・グングニル</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2117"><span class="nobr">カラミエノキ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2075"><span class="nobr">スベリスギ</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2093"><span class="nobr">シトラスズラン</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2128"><span class="nobr">カポナイト</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2099"><span class="nobr">カリモモ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2101"><span class="nobr">ヨロイグリ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2138"><span class="nobr">エンペルペギの化石</span></a></td>
+      <td>6</td>
+      <td><a href="ITM_Collection.html#2382"><span class="nobr">アルデマニピュレータ</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>&lt;8EEA091B&gt;</td>
+      <td><a href="FLD_ConditionList.html#7920">7920</a></td>
+      <td><a href="ITM_Collection.html#2073"><span class="nobr">フレグランスウッド</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2087"><span class="nobr">ロングリーフ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2124"><span class="nobr">コオニキス</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2143"><span class="nobr">ルシファーネス</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2111"><span class="nobr">シシキピーマン</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2081"><span class="nobr">コノカゲドングリ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2107"><span class="nobr">シオツキャベツ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2136"><span class="nobr">モムモムワームの化石</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2102"><span class="nobr">エレガントランカ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3304"><span class="nobr">味噌</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>&lt;D73C5ED5&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>&lt;C4D86B74&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2070"><span class="nobr">ミッシングツリー</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2084"><span class="nobr">スリーピークローバー</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2121"><span class="nobr">モエジスト</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2147"><span class="nobr">クーゲルウォール</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2097"><span class="nobr">ゴールデンスイカ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2078"><span class="nobr">ピチナッツ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2104"><span class="nobr">ジューシートマト</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2132"><span class="nobr">オイルオイスターの化石</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>&lt;5BBDC963&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2082"><span class="nobr">ドックンダミ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2120"><span class="nobr">シャドウリン</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2140"><span class="nobr">イラプランプ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2092"><span class="nobr">センマイギク</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2077"><span class="nobr">ラズベタービーンズ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2091"><span class="nobr">ダンデクレマチス</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2131"><span class="nobr">ギャノムの化石</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2113"><span class="nobr">デンキノコ</span></a></td>
+      <td>6</td>
+      <td><a href="ITM_Collection.html#2114"><span class="nobr">ユラユラタケ</span></a></td>
+      <td>11</td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>&lt;E5A309CA&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2119"><span class="nobr">オーロラパール</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2151"><span class="nobr">セレブレイド・ミョルニル</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2109"><span class="nobr">ドッペルイモ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2076"><span class="nobr">チャダネ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2090"><span class="nobr">ウゴウノラン</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2130"><span class="nobr">パラスの化石</span></a></td>
+      <td>6</td>
+      <td><a href="ITM_Collection.html#2145"><span class="nobr">スティンガーパイル</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2112"><span class="nobr">モヤパラガス</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2139"><span class="nobr">ジャガールの化石</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>&lt;2D00A020&gt;</td>
+      <td><a href="FLD_ConditionList.html#7915">7915</a></td>
+      <td><a href="ITM_Collection.html#2150"><span class="nobr">ハードヘッド着火剤</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2117"><span class="nobr">カラミエノキ</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2072"><span class="nobr">コットンブランチ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2089"><span class="nobr">ヨウコウスズラン</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2126"><span class="nobr">オーセッカイ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2144"><span class="nobr">セレニティジェット</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2099"><span class="nobr">カリモモ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2096"><span class="nobr">ルージュパイン</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2106"><span class="nobr">エンプレタス</span></a></td>
+      <td>11</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>&lt;261F9761&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2115"><span class="nobr">イノチノミノタケ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2071"><span class="nobr">ブロンズウッド</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2086"><span class="nobr">エセポイズンアイビー</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2125"><span class="nobr">ラッキセキ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2142"><span class="nobr">ブシドーネジ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2095"><span class="nobr">タンメイウメ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2105"><span class="nobr">コメットキャロット</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2135"><span class="nobr">レパードの化石</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>&lt;B21E038D&gt;</td>
+      <td><a href="FLD_ConditionList.html#7916">7916</a></td>
+      <td><a href="ITM_Collection.html#2150"><span class="nobr">ハードヘッド着火剤</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2117"><span class="nobr">カラミエノキ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2072"><span class="nobr">コットンブランチ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2089"><span class="nobr">ヨウコウスズラン</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2126"><span class="nobr">オーセッカイ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2144"><span class="nobr">セレニティジェット</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2099"><span class="nobr">カリモモ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2096"><span class="nobr">ルージュパイン</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2106"><span class="nobr">エンプレタス</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2129"><span class="nobr">レウストライト</span></a></td>
+      <td>11</td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>&lt;9EE0D21C&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2115"><span class="nobr">イノチノミノタケ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2071"><span class="nobr">ブロンズウッド</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2086"><span class="nobr">エセポイズンアイビー</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2125"><span class="nobr">ラッキセキ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2142"><span class="nobr">ブシドーネジ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2095"><span class="nobr">タンメイウメ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2105"><span class="nobr">コメットキャロット</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2135"><span class="nobr">レパードの化石</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2375"><span class="nobr">アハトネビュラ</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>&lt;66640D8E&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>&lt;B231155A&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2156"><span class="nobr">ウッドラム</span></a></td>
+      <td>20</td>
+      <td><a href="ITM_Collection.html#2166"><span class="nobr">タキンスキソウ</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2200"><span class="nobr">ミルフィーロック</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2209"><span class="nobr">エッジメイカー</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2182"><span class="nobr">ミリオンセロリ</span></a></td>
+      <td>18</td>
+      <td><a href="ITM_Collection.html#2180"><span class="nobr">モモンマンゴー</span></a></td>
+      <td>12</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>&lt;E51D2D2E&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2165"><span class="nobr">ライムギュ</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2199"><span class="nobr">ツメトギイシ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2208"><span class="nobr">サージサーキット</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2170"><span class="nobr">ナオシグサ</span></a></td>
+      <td>11</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>&lt;7A16877F&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2197"><span class="nobr">エメブラッド</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2213"><span class="nobr">レンサシジミ</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2207"><span class="nobr">ニンブルスラスター</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2163"><span class="nobr">オイルビーンズ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2191"><span class="nobr">コガサタケ</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2184"><span class="nobr">シロタマウリ</span></a></td>
+      <td>18</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>&lt;02B0AC6B&gt;</td>
+      <td><a href="FLD_ConditionList.html#7919">7919</a></td>
+      <td><a href="ITM_Collection.html#2212"><span class="nobr">ドロアサリ</span></a></td>
+      <td>22</td>
+      <td><a href="ITM_Collection.html#2215"><span class="nobr">アクロキャットワゴン</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2192"><span class="nobr">ペンタクルマッシュ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2162"><span class="nobr">アンバイシード</span></a></td>
+      <td>22</td>
+      <td><a href="ITM_Collection.html#2174"><span class="nobr">サニーサイドフラワー</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2176"><span class="nobr">バブレシア</span></a></td>
+      <td>14</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>&lt;88DE854A&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2214"><span class="nobr">オールレンジレンチ</span></a></td>
+      <td>23</td>
+      <td><a href="ITM_Collection.html#2190"><span class="nobr">トルマリンダケ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2158"><span class="nobr">バラバラカシノキ</span></a></td>
+      <td>22</td>
+      <td><a href="ITM_Collection.html#2173"><span class="nobr">シャイニーローズ</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2204"><span class="nobr">化石サルの化石</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2193"><span class="nobr">コンブダケ</span></a></td>
+      <td>13</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>&lt;6A65F91F&gt;</td>
+      <td><a href="FLD_ConditionList.html#7915">7915</a></td>
+      <td><a href="ITM_Collection.html#2181"><span class="nobr">オブシダンベリー</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2157"><span class="nobr">カラカラブランチ</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2167"><span class="nobr">キノウアシタバ</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2203"><span class="nobr">シデンコオロギの化石</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2179"><span class="nobr">グリーンクリン</span></a></td>
+      <td>17</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>&lt;E88744F2&gt;</td>
+      <td><a href="FLD_ConditionList.html#7916">7916</a></td>
+      <td><a href="ITM_Collection.html#2181"><span class="nobr">オブシダンベリー</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2157"><span class="nobr">カラカラブランチ</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2167"><span class="nobr">キノウアシタバ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2203"><span class="nobr">シデンコオロギの化石</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2179"><span class="nobr">グリーンクリン</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2175"><span class="nobr">セリオスアネモネ</span></a></td>
+      <td>12</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="40">
+      <td class="side">40</td>
+      <td></td>
+      <td>&lt;F2440585&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2156"><span class="nobr">ウッドラム</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2166"><span class="nobr">タキンスキソウ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2200"><span class="nobr">ミルフィーロック</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2209"><span class="nobr">エッジメイカー</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2182"><span class="nobr">ミリオンセロリ</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2180"><span class="nobr">モモンマンゴー</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2379"><span class="nobr">モダンレジスタ</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="41">
+      <td class="side">41</td>
+      <td></td>
+      <td>&lt;06E18ED3&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2165"><span class="nobr">ライムギュ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2199"><span class="nobr">ツメトギイシ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2208"><span class="nobr">サージサーキット</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2170"><span class="nobr">ナオシグサ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2383"><span class="nobr">ハドレーユニット</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="42">
+      <td class="side">42</td>
+      <td></td>
+      <td>&lt;64FCD325&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2197"><span class="nobr">エメブラッド</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2213"><span class="nobr">レンサシジミ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2207"><span class="nobr">ニンブルスラスター</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2163"><span class="nobr">オイルビーンズ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2191"><span class="nobr">コガサタケ</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2184"><span class="nobr">シロタマウリ</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2384"><span class="nobr">ルナーレール</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="43">
+      <td class="side">43</td>
+      <td></td>
+      <td>&lt;9D54AF04&gt;</td>
+      <td><a href="FLD_ConditionList.html#7920">7920</a></td>
+      <td><a href="ITM_Collection.html#2212"><span class="nobr">ドロアサリ</span></a></td>
+      <td>18</td>
+      <td><a href="ITM_Collection.html#2215"><span class="nobr">アクロキャットワゴン</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2192"><span class="nobr">ペンタクルマッシュ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2162"><span class="nobr">アンバイシード</span></a></td>
+      <td>19</td>
+      <td><a href="ITM_Collection.html#2174"><span class="nobr">サニーサイドフラワー</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2176"><span class="nobr">バブレシア</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#3304"><span class="nobr">味噌</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="44">
+      <td class="side">44</td>
+      <td></td>
+      <td>&lt;7053C298&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="45">
+      <td class="side">45</td>
+      <td></td>
+      <td>&lt;27DD8739&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2153"><span class="nobr">グランコートウォルオーク</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2168"><span class="nobr">ニュウレンソウ</span></a></td>
+      <td>21</td>
+      <td><a href="ITM_Collection.html#2198"><span class="nobr">ソルティーソイル</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2185"><span class="nobr">ギンギラナスビ</span></a></td>
+      <td>20</td>
+      <td><a href="ITM_Collection.html#2177"><span class="nobr">ジュシブドウ</span></a></td>
+      <td>12</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="46">
+      <td class="side">46</td>
+      <td></td>
+      <td>&lt;9100BC86&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2164"><span class="nobr">ユウウツボカズラ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2196"><span class="nobr">パウダパール</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2206"><span class="nobr">アンドロギア</span></a></td>
+      <td>18</td>
+      <td><a href="ITM_Collection.html#2160"><span class="nobr">クロマメレバー</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>20</td>
+      <td><a href="ITM_Collection.html#2186"><span class="nobr">タテヨコシマウリ</span></a></td>
+      <td>19</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="47">
+      <td class="side">47</td>
+      <td></td>
+      <td>&lt;0466AB66&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2195"><span class="nobr">ピオーネストーン</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2211"><span class="nobr">スナマキ</span></a></td>
+      <td>20</td>
+      <td><a href="ITM_Collection.html#2205"><span class="nobr">ギガントカイナ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>6</td>
+      <td><a href="ITM_Collection.html#2172"><span class="nobr">キングマリーゴールド</span></a></td>
+      <td>20</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2187"><span class="nobr">ベミニーオニオン</span></a></td>
+      <td>25</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="48">
+      <td class="side">48</td>
+      <td></td>
+      <td>&lt;B9707D3B&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2210"><span class="nobr">うずまきホラガイ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2217"><span class="nobr">ハンターシーカーツール</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2192"><span class="nobr">ペンタクルマッシュ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2159"><span class="nobr">ハルモニウッド</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2202"><span class="nobr">レクソスの化石</span></a></td>
+      <td>20</td>
+      <td><a href="ITM_Collection.html#2194"><span class="nobr">コンブダケ</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2178"><span class="nobr">ピリットナシ</span></a></td>
+      <td>15</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="49">
+      <td class="side">49</td>
+      <td></td>
+      <td>&lt;1A83A579&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2216"><span class="nobr">おこげシュガー</span></a></td>
+      <td>25</td>
+      <td><a href="ITM_Collection.html#2190"><span class="nobr">トルマリンダケ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2155"><span class="nobr">キラメティックリーフ</span></a></td>
+      <td>25</td>
+      <td><a href="ITM_Collection.html#2171"><span class="nobr">ノキス</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2161"><span class="nobr">ギンナッツ</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2188"><span class="nobr">クレクレタス</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="50">
+      <td class="side">50</td>
+      <td></td>
+      <td>&lt;2E0C1916&gt;</td>
+      <td><a href="FLD_ConditionList.html#7911">7911</a></td>
+      <td><a href="ITM_Collection.html#2181"><span class="nobr">オブシダンベリー</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2154"><span class="nobr">カースブランチ</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2169"><span class="nobr">フォルタ</span></a></td>
+      <td>20</td>
+      <td><a href="ITM_Collection.html#2201"><span class="nobr">ノロシ石</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>20</td>
+      <td><a href="ITM_Collection.html#2189"><span class="nobr">コンブナメコ</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="51">
+      <td class="side">51</td>
+      <td></td>
+      <td>&lt;FE79F074&gt;</td>
+      <td><a href="FLD_ConditionList.html#7912">7912</a></td>
+      <td><a href="ITM_Collection.html#2181"><span class="nobr">オブシダンベリー</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2154"><span class="nobr">カースブランチ</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2169"><span class="nobr">フォルタ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2201"><span class="nobr">ノロシ石</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2189"><span class="nobr">コンブナメコ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2183"><span class="nobr">もちもちイモ</span></a></td>
+      <td>12</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="52">
+      <td class="side">52</td>
+      <td></td>
+      <td>&lt;4796E7D9&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2153"><span class="nobr">グランコートウォルオーク</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2168"><span class="nobr">ニュウレンソウ</span></a></td>
+      <td>18</td>
+      <td><a href="ITM_Collection.html#2198"><span class="nobr">ソルティーソイル</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2185"><span class="nobr">ギンギラナスビ</span></a></td>
+      <td>19</td>
+      <td><a href="ITM_Collection.html#2177"><span class="nobr">ジュシブドウ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2376"><span class="nobr">ベネラバーニア</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="53">
+      <td class="side">53</td>
+      <td></td>
+      <td>&lt;DF829A33&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2164"><span class="nobr">ユウウツボカズラ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2196"><span class="nobr">パウダパール</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2206"><span class="nobr">アンドロギア</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2160"><span class="nobr">クロマメレバー</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>19</td>
+      <td><a href="ITM_Collection.html#2186"><span class="nobr">タテヨコシマウリ</span></a></td>
+      <td>18</td>
+      <td><a href="ITM_Collection.html#2377"><span class="nobr">ヘイローループ</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="54">
+      <td class="side">54</td>
+      <td></td>
+      <td>&lt;018F1BF5&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="55">
+      <td class="side">55</td>
+      <td></td>
+      <td>&lt;DD7A05FB&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2253"><span class="nobr">もくもくウッド</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2268"><span class="nobr">パフュームハーブ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2306"><span class="nobr">アビスラピス</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2335"><span class="nobr">オーシャンポリプ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2324"><span class="nobr">アンチグラビティホバー</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2284"><span class="nobr">ヘヴィザクロ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2290"><span class="nobr">カギバリネギ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2318"><span class="nobr">アナホリスナムシの化石</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2298"><span class="nobr">アマタケ</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="56">
+      <td class="side">56</td>
+      <td></td>
+      <td>&lt;4B124B9F&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2267"><span class="nobr">ドライウィード</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2305"><span class="nobr">イロドリン</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2334"><span class="nobr">プカプカギンチャク</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2323"><span class="nobr">ヒーティングパーツ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2299"><span class="nobr">メパチノコ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2263"><span class="nobr">ドキドキドングリ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2289"><span class="nobr">モンゼツワサビ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2317"><span class="nobr">ライアの化石</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2343"><span class="nobr">ソラシジミ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>5</td>
+    </tr>
+    <tr id="57">
+      <td class="side">57</td>
+      <td></td>
+      <td>&lt;1607B153&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2304"><span class="nobr">ノリクォーツ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2332"><span class="nobr">ベビーコラル</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2346"><span class="nobr">爪痕の勲章盾</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2296"><span class="nobr">アカイロナメコ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2262"><span class="nobr">エッグシード</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2277"><span class="nobr">ナナイロボロニア</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2313"><span class="nobr">純白石</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2342"><span class="nobr">テンタクルオイスター</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2297"><span class="nobr">フンジンバクダケ</span></a></td>
+      <td>13</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="58">
+      <td class="side">58</td>
+      <td></td>
+      <td>&lt;E4FE76AA&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2331"><span class="nobr">ヒスイサンゴ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2345"><span class="nobr">大翼の勲章盾</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2283"><span class="nobr">バビブベリー</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2261"><span class="nobr">ブルーピース</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2275"><span class="nobr">モザイクペタル</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2312"><span class="nobr">シロクロガネ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2341"><span class="nobr">キキカイ貝</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2319"><span class="nobr">ウニンの化石</span></a></td>
+      <td>7</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="59">
+      <td class="side">59</td>
+      <td></td>
+      <td>&lt;F66D6928&gt;</td>
+      <td><a href="FLD_ConditionList.html#7917">7917</a></td>
+      <td><a href="ITM_Collection.html#2344"><span class="nobr">ボコボコカマボコ</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2281"><span class="nobr">リングワーサー</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2257"><span class="nobr">ジュッキヤシ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2270"><span class="nobr">ウスカワ菜</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2309"><span class="nobr">ノイズバイト</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2340"><span class="nobr">フワフワスネイル</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2326"><span class="nobr">シックプランク</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2291"><span class="nobr">カナグリイモ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2293"><span class="nobr">テッカイモ</span></a></td>
+      <td>11</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="60">
+      <td class="side">60</td>
+      <td></td>
+      <td>&lt;A0E20557&gt;</td>
+      <td><a href="FLD_ConditionList.html#7917">7917</a></td>
+      <td><a href="ITM_Collection.html#2271"><span class="nobr">ギャラクシソ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2256"><span class="nobr">プロップブランチ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2269"><span class="nobr">アルマオオムギ</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2307"><span class="nobr">ゼブラガーネット</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2336"><span class="nobr">ブドウギンチャク</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2325"><span class="nobr">イオンブースター</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2285"><span class="nobr">ショコラフルーツ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="61">
+      <td class="side">61</td>
+      <td></td>
+      <td>&lt;8437B522&gt;</td>
+      <td><a href="FLD_ConditionList.html#7918">7918</a></td>
+      <td><a href="ITM_Collection.html#2344"><span class="nobr">ボコボコカマボコ</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2281"><span class="nobr">リングワーサー</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2257"><span class="nobr">ジュッキヤシ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2270"><span class="nobr">ウスカワ菜</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2309"><span class="nobr">ノイズバイト</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2340"><span class="nobr">フワフワスネイル</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2326"><span class="nobr">シックプランク</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2291"><span class="nobr">カナグリイモ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2293"><span class="nobr">テッカイモ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2276"><span class="nobr">ミートボタン</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="62">
+      <td class="side">62</td>
+      <td></td>
+      <td>&lt;BE5EFF78&gt;</td>
+      <td><a href="FLD_ConditionList.html#7918">7918</a></td>
+      <td><a href="ITM_Collection.html#2271"><span class="nobr">ギャラクシソ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2256"><span class="nobr">プロップブランチ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2269"><span class="nobr">アルマオオムギ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2307"><span class="nobr">ゼブラガーネット</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2336"><span class="nobr">ブドウギンチャク</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2325"><span class="nobr">イオンブースター</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2285"><span class="nobr">ショコラフルーツ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2282"><span class="nobr">ハニースモモ</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="63">
+      <td class="side">63</td>
+      <td></td>
+      <td>&lt;9368CC0A&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2304"><span class="nobr">ノリクォーツ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2332"><span class="nobr">ベビーコラル</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2346"><span class="nobr">爪痕の勲章盾</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2296"><span class="nobr">アカイロナメコ</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2262"><span class="nobr">エッグシード</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2277"><span class="nobr">ナナイロボロニア</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2313"><span class="nobr">純白石</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2342"><span class="nobr">テンタクルオイスター</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2297"><span class="nobr">フンジンバクダケ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2385"><span class="nobr">メシエアクチュエータ</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="64">
+      <td class="side">64</td>
+      <td></td>
+      <td>&lt;18871303&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2331"><span class="nobr">ヒスイサンゴ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2345"><span class="nobr">大翼の勲章盾</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2283"><span class="nobr">バビブベリー</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2261"><span class="nobr">ブルーピース</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2275"><span class="nobr">モザイクペタル</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2312"><span class="nobr">シロクロガネ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2341"><span class="nobr">キキカイ貝</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2319"><span class="nobr">ウニンの化石</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2386"><span class="nobr">ジェミニコントローラ</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="65">
+      <td class="side">65</td>
+      <td></td>
+      <td>&lt;985DD063&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="66">
+      <td class="side">66</td>
+      <td></td>
+      <td>&lt;D76EC4EF&gt;</td>
+      <td><a href="FLD_ConditionList.html#7919">7919</a></td>
+      <td><a href="ITM_Collection.html#2264"><span class="nobr">ウツクシツクシ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2302"><span class="nobr">ビビッドアレキサンド</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2329"><span class="nobr">バラバラサンゴ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2320"><span class="nobr">マギテックコア</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2299"><span class="nobr">メパチノコ</span></a></td>
+      <td>19</td>
+      <td><a href="ITM_Collection.html#2278"><span class="nobr">ハゴロモピーチ</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2286"><span class="nobr">ミツゴトマト</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2315"><span class="nobr">トゥードの化石</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2316"><span class="nobr">アスピードの化石</span></a></td>
+      <td>13</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="67">
+      <td class="side">67</td>
+      <td></td>
+      <td>&lt;65C9B7A4&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2301"><span class="nobr">ストレンジュエル</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2328"><span class="nobr">ランタンコラル</span></a></td>
+      <td>19</td>
+      <td><a href="ITM_Collection.html#2349"><span class="nobr">バンデージケアタオル</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2296"><span class="nobr">アカイロナメコ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2260"><span class="nobr">ボランナッツ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2274"><span class="nobr">ストピィー</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2314"><span class="nobr">スピカルの化石</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2339"><span class="nobr">ノボリ巻貝</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2294"><span class="nobr">マキシマッシュ</span></a></td>
+      <td>6</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="68">
+      <td class="side">68</td>
+      <td></td>
+      <td>&lt;FD936733&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2327"><span class="nobr">レッドラインコラル</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2348"><span class="nobr">きらきらゲルキャンドル</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2283"><span class="nobr">バビブベリー</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2259"><span class="nobr">ネオクルーミー</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2273"><span class="nobr">ボクジュビオラ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2311"><span class="nobr">ナミノリテッコウ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2338"><span class="nobr">パールスネイル</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>13</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="69">
+      <td class="side">69</td>
+      <td></td>
+      <td>&lt;3209DAC8&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2347"><span class="nobr">まっさらさらタスキ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2281"><span class="nobr">リングワーサー</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2258"><span class="nobr">ナリキンアズキ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2272"><span class="nobr">スイル・シータ</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2310"><span class="nobr">エセクロム</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2337"><span class="nobr">ダイオウベニホタテ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2280"><span class="nobr">ミズミズメロン</span></a></td>
+      <td>16</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="70">
+      <td class="side">70</td>
+      <td></td>
+      <td>&lt;5617BDFC&gt;</td>
+      <td><a href="FLD_ConditionList.html#7917">7917</a></td>
+      <td><a href="ITM_Collection.html#2271"><span class="nobr">ギャラクシソ</span></a></td>
+      <td>18</td>
+      <td><a href="ITM_Collection.html#2255"><span class="nobr">ヴァーミリオンバーク</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2266"><span class="nobr">ディッシュリーフ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2308"><span class="nobr">ラグーンシュタイン</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2333"><span class="nobr">サウザンサザンガサンゴ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2322"><span class="nobr">流動クランカー</span></a></td>
+      <td>18</td>
+      <td><a href="ITM_Collection.html#2295"><span class="nobr">グミキクラゲ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2288"><span class="nobr">サウザントニンジン</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="71">
+      <td class="side">71</td>
+      <td></td>
+      <td>&lt;855BC741&gt;</td>
+      <td><a href="FLD_ConditionList.html#7917">7917</a></td>
+      <td><a href="ITM_Collection.html#2254"><span class="nobr">カクレハイマツ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2265"><span class="nobr">サニーアロエ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2303"><span class="nobr">ライトアンバー</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2330"><span class="nobr">クリアクアポリプ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2321"><span class="nobr">ニューロコネクタ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2279"><span class="nobr">アメシストレモン</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2287"><span class="nobr">アスパラボム</span></a></td>
+      <td>13</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="72">
+      <td class="side">72</td>
+      <td></td>
+      <td>&lt;C4D42BD6&gt;</td>
+      <td><a href="FLD_ConditionList.html#7918">7918</a></td>
+      <td><a href="ITM_Collection.html#2271"><span class="nobr">ギャラクシソ</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2255"><span class="nobr">ヴァーミリオンバーク</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2266"><span class="nobr">ディッシュリーフ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2308"><span class="nobr">ラグーンシュタイン</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2333"><span class="nobr">サウザンサザンガサンゴ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2322"><span class="nobr">流動クランカー</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2295"><span class="nobr">グミキクラゲ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2288"><span class="nobr">サウザントニンジン</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2292"><span class="nobr">ゴールドゴボウ</span></a></td>
+      <td>11</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="73">
+      <td class="side">73</td>
+      <td></td>
+      <td>&lt;F4AC1479&gt;</td>
+      <td><a href="FLD_ConditionList.html#7918">7918</a></td>
+      <td><a href="ITM_Collection.html#2254"><span class="nobr">カクレハイマツ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2265"><span class="nobr">サニーアロエ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2303"><span class="nobr">ライトアンバー</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2330"><span class="nobr">クリアクアポリプ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2321"><span class="nobr">ニューロコネクタ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2279"><span class="nobr">アメシストレモン</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2287"><span class="nobr">アスパラボム</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2300"><span class="nobr">マルモモタケ</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="74">
+      <td class="side">74</td>
+      <td></td>
+      <td>&lt;622249AC&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2327"><span class="nobr">レッドラインコラル</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2348"><span class="nobr">きらきらゲルキャンドル</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2283"><span class="nobr">バビブベリー</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2259"><span class="nobr">ネオクルーミー</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2273"><span class="nobr">ボクジュビオラ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2311"><span class="nobr">ナミノリテッコウ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2338"><span class="nobr">パールスネイル</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2373"><span class="nobr">ボルテクスプレート</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="75">
+      <td class="side">75</td>
+      <td></td>
+      <td>&lt;73607354&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2347"><span class="nobr">まっさらさらタスキ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2281"><span class="nobr">リングワーサー</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2258"><span class="nobr">ナリキンアズキ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2272"><span class="nobr">スイル・シータ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2310"><span class="nobr">エセクロム</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2337"><span class="nobr">ダイオウベニホタテ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2280"><span class="nobr">ミズミズメロン</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2378"><span class="nobr">クォンタムトランス</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="76">
+      <td class="side">76</td>
+      <td></td>
+      <td>&lt;BE2A7F5F&gt;</td>
+      <td><a href="FLD_ConditionList.html#7920">7920</a></td>
+      <td><a href="ITM_Collection.html#2264"><span class="nobr">ウツクシツクシ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2302"><span class="nobr">ビビッドアレキサンド</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2329"><span class="nobr">バラバラサンゴ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2320"><span class="nobr">マギテックコア</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2299"><span class="nobr">メパチノコ</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2278"><span class="nobr">ハゴロモピーチ</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2286"><span class="nobr">ミツゴトマト</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2315"><span class="nobr">トゥードの化石</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2316"><span class="nobr">アスピードの化石</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3304"><span class="nobr">味噌</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="77">
+      <td class="side">77</td>
+      <td></td>
+      <td>&lt;9DA565A3&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="78">
+      <td class="side">78</td>
+      <td></td>
+      <td>&lt;BEEA1FED&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2001"><span class="nobr">パズルツリー</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2013"><span class="nobr">カオリクサ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2044"><span class="nobr">ルブチュリン</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2047"><span class="nobr">ジレンマロック</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2039"><span class="nobr">ミニマッシュ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2053"><span class="nobr">ウルスの化石</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2041"><span class="nobr">デス・マシュル</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2027"><span class="nobr">カクレラン</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2035"><span class="nobr">マンプクネギ</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="79">
+      <td class="side">79</td>
+      <td></td>
+      <td>&lt;C72D2977&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2012"><span class="nobr">ミツマタナズナ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2043"><span class="nobr">トリナンド</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2014"><span class="nobr">デオパセリ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2028"><span class="nobr">オドリンゴ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2058"><span class="nobr">アカリプラグ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2039"><span class="nobr">ミニマッシュ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2025"><span class="nobr">コウスイートピー</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2010"><span class="nobr">クッツキダネ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2035"><span class="nobr">マンプクネギ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>10</td>
+    </tr>
+    <tr id="80">
+      <td class="side">80</td>
+      <td></td>
+      <td>&lt;B0F8D3C2&gt;</td>
+      <td><a href="FLD_ConditionList.html#7909">7909</a></td>
+      <td><a href="ITM_Collection.html#2042"><span class="nobr">センサイリン</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2063"><span class="nobr">スノーマキガイ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2056"><span class="nobr">ラセンチューブ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2057"><span class="nobr">ブルーチェーン</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2037"><span class="nobr">アカゴロシ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2024"><span class="nobr">パンダーパンジー</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2052"><span class="nobr">ベヒモスの化石</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2017"><span class="nobr">オンミツシバ</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="81">
+      <td class="side">81</td>
+      <td></td>
+      <td>&lt;B6DDBAC8&gt;</td>
+      <td><a href="FLD_ConditionList.html#7911">7911</a></td>
+      <td><a href="ITM_Collection.html#2062"><span class="nobr">サンサンマイマイ</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2067"><span class="nobr">ターキンズノート</span></a></td>
+      <td>20</td>
+      <td><a href="ITM_Collection.html#2003"><span class="nobr">ヒョウモンボク</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2019"><span class="nobr">ジャスパークチー</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2049"><span class="nobr">コロタル</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2003"><span class="nobr">ヒョウモンボク</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2009"><span class="nobr">ムスイアズキ</span></a></td>
+      <td>16</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="82">
+      <td class="side">82</td>
+      <td></td>
+      <td>&lt;D895091B&gt;</td>
+      <td><a href="FLD_ConditionList.html#7911">7911</a></td>
+      <td><a href="ITM_Collection.html#2066"><span class="nobr">チドリグチペンシル</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2002"><span class="nobr">ユーレイジュ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2014"><span class="nobr">デオパセリ</span></a></td>
+      <td>18</td>
+      <td><a href="ITM_Collection.html#2017"><span class="nobr">オンミツシバ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2048"><span class="nobr">シュウサンセキ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2049"><span class="nobr">コロタル</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2062"><span class="nobr">サンサンマイマイ</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2006"><span class="nobr">カリナッツ</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2031"><span class="nobr">インゴットキャロット</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="83">
+      <td class="side">83</td>
+      <td></td>
+      <td>&lt;487FC2F1&gt;</td>
+      <td><a href="FLD_ConditionList.html#7912">7912</a></td>
+      <td><a href="ITM_Collection.html#2062"><span class="nobr">サンサンマイマイ</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2067"><span class="nobr">ターキンズノート</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2003"><span class="nobr">ヒョウモンボク</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#3293"><span class="nobr">あまあまういんな</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2019"><span class="nobr">ジャスパークチー</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2049"><span class="nobr">コロタル</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#3290"><span class="nobr">ターフェロブスター</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2003"><span class="nobr">ヒョウモンボク</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2009"><span class="nobr">ムスイアズキ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2183"><span class="nobr">もちもちイモ</span></a></td>
+      <td>14</td>
+    </tr>
+    <tr id="84">
+      <td class="side">84</td>
+      <td></td>
+      <td>&lt;0DA9E5BB&gt;</td>
+      <td><a href="FLD_ConditionList.html#7912">7912</a></td>
+      <td><a href="ITM_Collection.html#2066"><span class="nobr">チドリグチペンシル</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2002"><span class="nobr">ユーレイジュ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2014"><span class="nobr">デオパセリ</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2017"><span class="nobr">オンミツシバ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2048"><span class="nobr">シュウサンセキ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2049"><span class="nobr">コロタル</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2062"><span class="nobr">サンサンマイマイ</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2006"><span class="nobr">カリナッツ</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2031"><span class="nobr">インゴットキャロット</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2032"><span class="nobr">げろげろイモ</span></a></td>
+      <td>13</td>
+    </tr>
+    <tr id="85">
+      <td class="side">85</td>
+      <td></td>
+      <td>&lt;6C12EBDF&gt;</td>
+      <td><a href="FLD_ConditionList.html#7910">7910</a></td>
+      <td><a href="ITM_Collection.html#2042"><span class="nobr">センサイリン</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2063"><span class="nobr">スノーマキガイ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2056"><span class="nobr">ラセンチューブ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2057"><span class="nobr">ブルーチェーン</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2037"><span class="nobr">アカゴロシ</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2024"><span class="nobr">パンダーパンジー</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2052"><span class="nobr">ベヒモスの化石</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#3291"><span class="nobr">ロウカンロブスター</span></a></td>
+      <td>6</td>
+      <td><a href="ITM_Collection.html#2017"><span class="nobr">オンミツシバ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2372"><span class="nobr">ノヴァドライブ</span></a></td>
+      <td>11</td>
+    </tr>
+    <tr id="86">
+      <td class="side">86</td>
+      <td></td>
+      <td>&lt;86B5F323&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="87">
+      <td class="side">87</td>
+      <td></td>
+      <td>&lt;493362E8&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2218"><span class="nobr">ヒノキ・ゴールドフィルド</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2228"><span class="nobr">ホウロウヒスイ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2239"><span class="nobr">グリーンダイオード</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2238"><span class="nobr">パウダー鉱石</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2222"><span class="nobr">ノワールグレープ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2234"><span class="nobr">ドガンセキ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2245"><span class="nobr">チャリオットスピナー</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2251"><span class="nobr">ミキシングティーハーブ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2226"><span class="nobr">ゲルゲルノコ</span></a></td>
+      <td>16</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="88">
+      <td class="side">88</td>
+      <td></td>
+      <td>&lt;9BDDFBB6&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2227"><span class="nobr">ロゼンジダイヤ</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2250"><span class="nobr">イッパイチャージドリンク</span></a></td>
+      <td>15</td>
+      <td><a href="ITM_Collection.html#2237"><span class="nobr">スフィアロック</span></a></td>
+      <td>20</td>
+      <td><a href="ITM_Collection.html#2221"><span class="nobr">ハートピーチ</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2233"><span class="nobr">シッコクツブテ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2242"><span class="nobr">トライトランジスタ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2248"><span class="nobr">ヘキサスタビライザ</span></a></td>
+      <td>20</td>
+      <td><a href="ITM_Collection.html#2225"><span class="nobr">ヴァロチーニ</span></a></td>
+      <td>13</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="89">
+      <td class="side">89</td>
+      <td></td>
+      <td>&lt;EE86C8F9&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2249"><span class="nobr">万能グローブ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2231"><span class="nobr">クリマサファイア</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2220"><span class="nobr">ラバーウッド</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2232"><span class="nobr">デーモンマーブル</span></a></td>
+      <td>5</td>
+      <td><a href="ITM_Collection.html#2241"><span class="nobr">シールドエミッタ</span></a></td>
+      <td>7</td>
+      <td><a href="ITM_Collection.html#2244"><span class="nobr">オクルスセンサ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2224"><span class="nobr">ミズミズシイタケ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2236"><span class="nobr">マンネンド</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2247"><span class="nobr">アセンブルコンダクタ</span></a></td>
+      <td>16</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="90">
+      <td class="side">90</td>
+      <td></td>
+      <td>&lt;4EA98C33&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2230"><span class="nobr">ガハクメノウ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2219"><span class="nobr">アノヒノポプラ</span></a></td>
+      <td>8</td>
+      <td><a href="ITM_Collection.html#2229"><span class="nobr">ウェットストーン</span></a></td>
+      <td>9</td>
+      <td><a href="ITM_Collection.html#2240"><span class="nobr">ジギーエンジン</span></a></td>
+      <td>6</td>
+      <td><a href="ITM_Collection.html#2243"><span class="nobr">リアクトコーティング</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2223"><span class="nobr">アコガレモン</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2235"><span class="nobr">ポイズンハガネ</span></a></td>
+      <td>14</td>
+      <td><a href="ITM_Collection.html#2246"><span class="nobr">シアーガーダー</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2252"><span class="nobr">メタロアーマーシャツ</span></a></td>
+      <td>8</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="91">
+      <td class="side">91</td>
+      <td></td>
+      <td>&lt;7296387C&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2350"><span class="nobr">ククミン</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2355"><span class="nobr">サイセージ</span></a></td>
+      <td>17</td>
+      <td><a href="ITM_Collection.html#2363"><span class="nobr">パープルライト</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2360"><span class="nobr">古の自律機械の遺物</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2358"><span class="nobr">ボクジュビオラ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2366"><span class="nobr">サイレントタービン</span></a></td>
+      <td>21</td>
+      <td><a href="ITM_Collection.html#2353"><span class="nobr">チョキピース</span></a></td>
+      <td>20</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="92">
+      <td class="side">92</td>
+      <td></td>
+      <td>&lt;2B1BB96F&gt;</td>
+      <td></td>
+      <td><a href="ITM_Collection.html#2354"><span class="nobr">スノーパンサス</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2371"><span class="nobr">高級裁縫キット</span></a></td>
+      <td>18</td>
+      <td><a href="ITM_Collection.html#2352"><span class="nobr">ファイアペッパー</span></a></td>
+      <td>21</td>
+      <td><a href="ITM_Collection.html#2357"><span class="nobr">セイタカユリ</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2365"><span class="nobr">グランツリアクタ</span></a></td>
+      <td>18</td>
+      <td><a href="ITM_Collection.html#2362"><span class="nobr">ニガメロンの化石</span></a></td>
+      <td>21</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="93">
+      <td class="side">93</td>
+      <td></td>
+      <td>&lt;9A20E82F&gt;</td>
+      <td><a href="FLD_ConditionList.html#7919">7919</a></td>
+      <td><a href="ITM_Collection.html#2370"><span class="nobr">メタロテインジェリー</span></a></td>
+      <td>18</td>
+      <td><a href="ITM_Collection.html#2351"><span class="nobr">ラッキーラッツ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2356"><span class="nobr">カラクレシダ</span></a></td>
+      <td>20</td>
+      <td><a href="ITM_Collection.html#2364"><span class="nobr">ゴールドコンデンサ</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2361"><span class="nobr">グンジョウアリの化石</span></a></td>
+      <td>13</td>
+      <td><a href="ITM_Collection.html#2359"><span class="nobr">クロザクラ</span></a></td>
+      <td>26</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="94">
+      <td class="side">94</td>
+      <td></td>
+      <td>&lt;5457A734&gt;</td>
+      <td><a href="FLD_ConditionList.html#7920">7920</a></td>
+      <td><a href="ITM_Collection.html#2370"><span class="nobr">メタロテインジェリー</span></a></td>
+      <td>18</td>
+      <td><a href="ITM_Collection.html#2351"><span class="nobr">ラッキーラッツ</span></a></td>
+      <td>10</td>
+      <td><a href="ITM_Collection.html#2356"><span class="nobr">カラクレシダ</span></a></td>
+      <td>16</td>
+      <td><a href="ITM_Collection.html#2364"><span class="nobr">ゴールドコンデンサ</span></a></td>
+      <td>11</td>
+      <td><a href="ITM_Collection.html#2361"><span class="nobr">グンジョウアリの化石</span></a></td>
+      <td>12</td>
+      <td><a href="ITM_Collection.html#2359"><span class="nobr">クロザクラ</span></a></td>
+      <td>23</td>
+      <td><a href="ITM_Collection.html#3304"><span class="nobr">味噌</span></a></td>
+      <td>10</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+  </table>
+</body>
+</html>

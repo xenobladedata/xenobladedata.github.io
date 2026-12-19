@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>msg_tq010907</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>msg_tq010907</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 2)">talker</th>
+      <th onclick="sortColumn(this, 4, 0)">talkattr</th>
+      <th onclick="sortColumn(this, 5, 0)">talkattr2</th>
+      <th onclick="sortColumn(this, 6, 0)">talkattr3</th>
+      <th onclick="sortColumn(this, 7, 0)">style</th>
+      <th onclick="sortColumn(this, 8, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>tq010907_msg0001</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">あ</span>　<span class="nobr">あいつら[ML:line</span> len=1 ]　<span class="nobr">すぐ回復しやがって</span></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>tq010907_msg0002a</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">あれが</span></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>tq010907_msg0002b</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">オンセンの効能だというのか</span></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>tq010907_msg0003</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">どっちでもいいよ</span><br /><span class="nobr">これでオンセンに入れんだろ</span></td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>tq010907_msg0004</td>
+      <td>6</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">えっ</span>　<span class="nobr">でも[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>tq010907_msg0005</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">よし</span>　<span class="nobr">イスルギ</span></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>tq010907_msg0006</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">約束どおり</span>　<span class="nobr">放り込んでやるぜ</span></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>tq010907_msg0007a</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">ま</span>　<span class="nobr">待て[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>tq010907_msg0007b</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">私はそんな約束は[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>tq010907_msg0008</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">なっ[ML:line</span> len=1 ]　<span class="nobr">君達</span>　<span class="nobr">何てことを[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>tq010907_msg0009</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">軍務長</span>　<span class="nobr">ご無事ですか！？</span></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>tq010907_msg0010</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td>[ML:undisp ][ML:line len=1 <span class="nobr">]ぶはっ</span></td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>tq010907_msg0011a</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">驚きのあまり心臓が止まるかと思ったが</span></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>tq010907_msg0011b</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">大事ない</span></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>tq010907_msg0012</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">あのじいさんも言ってただろ</span><br /><span class="nobr">誰もいなけりゃ飛び込むのがマナーだって</span></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>tq010907_msg0013</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">だからといって[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>tq010907_msg0014</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td>[ML:line len=1 <span class="nobr">]しかし</span>　<span class="nobr">この湯は確かに</span></td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>tq010907_msg0015</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">どういう感じなんだ？</span></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>tq010907_msg0016</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">温かくて気持ちがいいな</span></td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>tq010907_msg0017</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">だからそれ風呂じゃねーか</span></td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>tq010907_msg0018a</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">見ろ</span></td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>tq010907_msg0018b</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">傷がみるみるうちに塞がっていく</span></td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>tq010907_msg0019</td>
+      <td>2</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">へえ[ML:line</span> len=1 ]　<span class="nobr">あの人が言っていたのも</span><br /><span class="nobr">あながち間違いではなさそうだね</span></td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>tq010907_msg0020a</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td>[ML:line len=1 <span class="nobr">]ああ</span></td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>tq010907_msg0020b</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">入ってしまうと</span><br /><span class="nobr">抜け出せなくなりそうだ</span></td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>tq010907_msg0021</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">それじゃ俺も[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>tq010907_msg0022</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">おい</span>　<span class="nobr">どうしたんだよ？</span>　<span class="nobr">皆も入れよ</span></td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>tq010907_msg0023</td>
+      <td>2</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">えっ[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>tq010907_msg0024</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">これは</span>　<span class="nobr">身体の隅々まで</span><br /><span class="nobr">回復していくのを感じる[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>tq010907_msg0025a</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">君達もどうだ？</span></td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>tq010907_msg0025b</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">悪くないぞ</span></td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>tq010907_msg0026</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td>[ML:line len=1 <span class="nobr">]し</span>　<span class="nobr">しかし</span></td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>tq010907_msg0027a</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">はーっ</span>　<span class="nobr">生き返るぜ[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>tq010907_msg0027b</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">ま</span>　<span class="nobr">俺は死んでねぇけどよ</span></td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>tq010907_msg0028a</td>
+      <td>6</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">その[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>tq010907_msg0028b</td>
+      <td>6</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">服</span>　<span class="nobr">脱ぐんだよね</span></td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>tq010907_msg0029a</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">あ</span>　<span class="nobr">ああ[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>tq010907_msg0029b</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">あの人は</span><br /><span class="nobr">それが温泉の正しい入り方だって[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>tq010907_msg0030a</td>
+      <td>2</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">でも</span>　<span class="nobr">あの[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="40">
+      <td class="side">40</td>
+      <td></td>
+      <td>tq010907_msg0030b</td>
+      <td>2</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">こ</span>　<span class="nobr">ここで？</span></td>
+    </tr>
+    <tr id="41">
+      <td class="side">41</td>
+      <td></td>
+      <td>tq010907_msg0031</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">おいおい野暮ったいこと言ってねぇで</span><br /><span class="nobr">早く入れよ</span>　<span class="nobr">冷めちまったらどうすんだ？</span></td>
+    </tr>
+    <tr id="42">
+      <td class="side">42</td>
+      <td></td>
+      <td>tq010907_msg0032</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">戦いで傷ついた身体を癒やすのに</span><br /><span class="nobr">うってつけだぞ</span></td>
+    </tr>
+    <tr id="43">
+      <td class="side">43</td>
+      <td></td>
+      <td>tq010907_msg0033</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">はっ[ML:line</span> len=1 ]　<span class="nobr">しかし軍務長[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="44">
+      <td class="side">44</td>
+      <td></td>
+      <td>tq010907_msg0034a</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">仕方がない男だ</span></td>
+    </tr>
+    <tr id="45">
+      <td class="side">45</td>
+      <td></td>
+      <td>tq010907_msg0034b</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">ユーニ</span>　<span class="nobr">彼を蹴落としてやってくれ</span></td>
+    </tr>
+    <tr id="46">
+      <td class="side">46</td>
+      <td></td>
+      <td>tq010907_msg0035</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">よしきた</span></td>
+    </tr>
+    <tr id="47">
+      <td class="side">47</td>
+      <td></td>
+      <td>tq010907_msg0036</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">ちょっと待ってくれ</span>　<span class="nobr">ユーニ[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="48">
+      <td class="side">48</td>
+      <td></td>
+      <td>tq010907_msg0037</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>124</td>
+      <td><span class="nobr">僕は</span>　<span class="nobr">まだ入るとは[ML:line</span> len=1 ]</td>
+    </tr>
+  </table>
+</body>
+</html>

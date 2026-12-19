@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>msg_mnu_update_ms</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>msg_mnu_update_ms</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 0)">style</th>
+      <th onclick="sortColumn(this, 4, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>&lt;6CA47315&gt;</td>
+      <td>2</td>
+      <td>EXP</td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>&lt;874BE2C9&gt;</td>
+      <td>2</td>
+      <td>SP</td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>&lt;AE9B8CDD&gt;</td>
+      <td>14</td>
+      <td><span class="nobr">休憩ポイント発見</span></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>&lt;51D4205A&gt;</td>
+      <td>14</td>
+      <td><span class="nobr">秘境発見</span></td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>&lt;109AA300&gt;</td>
+      <td>14</td>
+      <td><span class="nobr">ランドマーク発見</span></td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>&lt;64F0BFA2&gt;</td>
+      <td>14</td>
+      <td><span class="nobr">ロケーション発見</span></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>&lt;A98581E0&gt;</td>
+      <td>14</td>
+      <td><span class="nobr">コロニー発見</span></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>&lt;7FC93069&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">キズナグラム登録</span></td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>&lt;EDB5B0BD&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">キズナグラム更新</span></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>&lt;D8A8F085&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">コロニー登録</span></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>&lt;782ECFEF&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">キズナレベル上昇</span></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>&lt;C3DD33D5&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">コロニー更新</span></td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>&lt;1A77D26C&gt;</td>
+      <td>13</td>
+      <td></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>&lt;4568F162&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">レシピチェック収集完了</span></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>&lt;3AB493C6&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">TIPS登録</span></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>&lt;3194BFAB&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">訓練</span></td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>&lt;4482FFBB&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">システム解放</span></td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>&lt;4BF86B47&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">名を冠する者の墓出現</span></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>&lt;FE1E6A9B&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">ケヴェス軍物資投下</span></td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>&lt;D9FB30AF&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">アグヌス軍物資投下</span></td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>&lt;C7CAB536&gt;</td>
+      <td>13</td>
+      <td></td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>&lt;AD87E799&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">自動売却</span></td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>&lt;5AC0BFC4&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">メニュー隊列設定</span></td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>&lt;8BC97691&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">新隊列タイプ追加</span></td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>&lt;1261E826&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">ゲーム設定解放</span></td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>&lt;DFBACA1F&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">アチーブメント達成</span></td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>&lt;A8A2F2B1&gt;</td>
+      <td>9</td>
+      <td><span class="nobr">メニューで確認する</span><br /></td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>&lt;A3E03ABD&gt;</td>
+      <td>9</td>
+      <td><span class="nobr">マップで確認する</span><br /></td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>&lt;C2CDEBBB&gt;</td>
+      <td>9</td>
+      <td><span class="nobr">オプションで確認する</span></td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>&lt;08795897&gt;</td>
+      <td>11</td>
+      <td><span class="nobr">キズナグラムで確認する</span></td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>&lt;4853A4D4&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">サウンド設定解放</span></td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>&lt;38A22AB7&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">ヒトノワ更新</span></td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>&lt;0ED54329&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">エネペディア登録</span></td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>&lt;75970FFC&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">解放キット入手</span></td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>&lt;80D47C48&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">食事効果</span></td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>&lt;61C8A19D&gt;</td>
+      <td>13</td>
+      <td></td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>&lt;E1DB8C32&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">エリートボーナス</span></td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>&lt;CCEA6DB3&gt;</td>
+      <td>13</td>
+      <td></td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>&lt;F8DE933E&gt;</td>
+      <td>11</td>
+      <td><span class="nobr">エクスデバイス改造レシピ</span></td>
+    </tr>
+    <tr id="40">
+      <td class="side">40</td>
+      <td></td>
+      <td>&lt;45E39298&gt;</td>
+      <td>11</td>
+      <td><span class="nobr">武器強化レシピ</span></td>
+    </tr>
+    <tr id="41">
+      <td class="side">41</td>
+      <td></td>
+      <td>&lt;0B11C968&gt;</td>
+      <td>11</td>
+      <td><span class="nobr">キズナビリティ成長</span></td>
+    </tr>
+    <tr id="42">
+      <td class="side">42</td>
+      <td></td>
+      <td>&lt;57703B15&gt;</td>
+      <td>13</td>
+      <td><span class="nobr">目標設定値クリア</span></td>
+    </tr>
+  </table>
+</body>
+</html>

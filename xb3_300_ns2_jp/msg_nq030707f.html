@@ -1,0 +1,737 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>msg_nq030707f</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>msg_nq030707f</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 2)">talker</th>
+      <th onclick="sortColumn(this, 4, 0)">talkattr</th>
+      <th onclick="sortColumn(this, 5, 0)">talkattr2</th>
+      <th onclick="sortColumn(this, 6, 0)">talkattr3</th>
+      <th onclick="sortColumn(this, 7, 0)">style</th>
+      <th onclick="sortColumn(this, 8, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>nq030707_msg0001</td>
+      <td>tY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">全員集まったぞ</span>　<span class="nobr">七号</span><br /><span class="nobr">何か問題発生か？</span></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>nq030707_msg0002</td>
+      <td>dW1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">八号</span><br /><span class="nobr">ナギリはもう『七号』ではありません</span></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>nq030707_msg0003</td>
+      <td>vY1</td>
+      <td>0x8178</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……？　<span class="nobr">どういう意味それ？</span></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>nq030707_msg0004</td>
+      <td>lY1</td>
+      <td>0x8128</td>
+      <td>0x10004081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>…………</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>nq030707_msg0005</td>
+      <td>dW1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">各員に通達します</span><br /><span class="nobr">現時刻をもって[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>nq030707_msg0006</td>
+      <td>dW1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">コロニー0の兵士に割り当てられた</span><br /><span class="nobr">個体識別番号を撤廃します</span></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>nq030707_msg0007</td>
+      <td>lY1</td>
+      <td>0x8150</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">待ってくれ</span><br /><span class="nobr">確かに呼び方を改める提案はしたが</span>……<br /><span class="nobr">六号達もか？</span></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>nq030707_msg0008</td>
+      <td>dW1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">皆には思いも寄らなかったことでしょうが</span><br /><span class="nobr">本来であれば</span>　<span class="nobr">名前はあって当然なのです</span></td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>nq030707_msg0009</td>
+      <td>dW1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ナギリも</span>　<span class="nobr">ここにいる皆も</span><br /><span class="nobr">この世界に生きる人々と同じ[ML:line</span> len=1 ]<br />“<span class="nobr">人間</span>” <span class="nobr">なのですから</span></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>nq030707_msg0010</td>
+      <td>tY1</td>
+      <td>0x8178</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">八号達が</span> “<span class="nobr">人間</span>” ……</td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>nq030707_msg0011</td>
+      <td>nY1</td>
+      <td>0x8178</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">で</span>　<span class="nobr">でも</span>　<span class="nobr">名前なんて急に言われても</span>……<br /><span class="nobr">三号はこれから何て呼べばいいの？</span></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>nq030707_msg0012</td>
+      <td>6</td>
+      <td>0x8198</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">大丈夫だよ</span><br /><span class="nobr">皆の名前</span>　<span class="nobr">ちゃんと考えてきたから</span></td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>nq030707_msg0013</td>
+      <td>rY1</td>
+      <td>0x8130</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">はあ？</span>　<span class="nobr">何であんたが？</span><br /><span class="nobr">九号的に有り得ないんだけど</span></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>nq030707_msg0014</td>
+      <td>vY1</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">まあまあ～</span><br /><span class="nobr">だめ出しは聞いてからでも遅くないでしょ</span><br /><span class="nobr">何か面白そうだし</span></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>nq030707_msg0015</td>
+      <td>6</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">まずは六号</span>　<span class="nobr">あなたは[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>nq030707_msg0016</td>
+      <td>6</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>“<span class="nobr">ロウ</span>” <span class="nobr">で</span>　<span class="nobr">どうかな？</span></td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>nq030707_msg0017</td>
+      <td>lY1</td>
+      <td>0x8178</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">ロウ？</span><br /><span class="nobr">どうしてそうなる[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>nq030707_msg0018</td>
+      <td>lY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">いや</span>……　<span class="nobr">ロウか</span>……<br /><span class="nobr">意外と悪くないかもしれない</span><br /><span class="nobr">短く簡潔なのが特にいい</span></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>nq030707_msg0019</td>
+      <td>6</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">三号は[ML:line</span> len=1 ]　“<span class="nobr">サレン</span>”</td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>nq030707_msg0020</td>
+      <td>nY1</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">サレン</span>……<br /><span class="nobr">三号は</span>　<span class="nobr">サレン</span>……</td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>nq030707_msg0021</td>
+      <td>nY1</td>
+      <td>0x8190</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">な</span>　<span class="nobr">なんだろう</span><br /><span class="nobr">ちょっと恥ずかしくて</span>　<span class="nobr">くすぐったい</span>……<br /><span class="nobr">これが</span> “<span class="nobr">名前</span>” ……？</td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>nq030707_msg0022</td>
+      <td>6</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">八号</span>　<span class="nobr">あなたは[ML:line</span> len=1 ]　“<span class="nobr">ハルオミ</span>”</td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>nq030707_msg0023</td>
+      <td>tY1</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ハルオミ</span>……</td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>nq030707_msg0024</td>
+      <td>tY1</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">八号はハルオミ</span>　<span class="nobr">八号はハルオミ</span><br /><span class="nobr">八号はハルオミ</span>……</td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>nq030707_msg0025</td>
+      <td>tY1</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>[ML:line len=1 <span class="nobr">]把握した</span><br /><span class="nobr">今からハルオミは</span>　<span class="nobr">ハルオミだ</span></td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>nq030707_msg0026</td>
+      <td>6</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">十五号はね[ML:line</span> len=1 ]　“<span class="nobr">シューゴ</span>”</td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>nq030707_msg0027</td>
+      <td>pY1</td>
+      <td>0x8130</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">おい</span>　<span class="nobr">シューゴって</span>……<br /><span class="nobr">まさか</span>　<span class="nobr">十五で</span> “<span class="nobr">ジューゴ</span>” <span class="nobr">だからか？</span><br /><span class="nobr">いくら何でも安直過ぎだろ</span>……</td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>nq030707_msg0028</td>
+      <td>vY1</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">いいじゃん</span>　<span class="nobr">シューゴ</span><br /><span class="nobr">ジューゴゴーって前から言いづらかったし</span></td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>nq030707_msg0029</td>
+      <td>nY1</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">似合ってると思うよ！</span><br /><span class="nobr">十五[ML:line</span> len=1 ]　<span class="nobr">じゃなかった</span>……　<span class="nobr">シューゴ！</span></td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>nq030707_msg0030</td>
+      <td>pY1</td>
+      <td>0x8190</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">まぁ</span>　<span class="nobr">三ご[ML:line</span> len=1 ]　<span class="nobr">サレンがそう言うなら</span></td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>nq030707_msg0031</td>
+      <td>6</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">あなたは</span>　<span class="nobr">えっと</span>……</td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>nq030707_msg0032</td>
+      <td>rY1</td>
+      <td>0x8130</td>
+      <td>0x10004081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>…………</td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>nq030707_msg0033</td>
+      <td>6</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>“<span class="nobr">クナデ</span>”　……<span class="nobr">何てどうかな？</span></td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>nq030707_msg0034</td>
+      <td>rY1</td>
+      <td>0x8178</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">クナデ？</span></td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>nq030707_msg0035</td>
+      <td>6</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">き</span>　<span class="nobr">気に入らないかな？</span></td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>nq030707_msg0036</td>
+      <td>rY1</td>
+      <td>0x8178</td>
+      <td>0x10004081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>…………</td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>nq030707_msg0037</td>
+      <td>rY1</td>
+      <td>0x812A</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>“<span class="nobr">おくりびとのクナデ</span>”<br /><span class="nobr">将来</span>　<span class="nobr">名乗るとしたら</span>　<span class="nobr">こうなるのか</span></td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>nq030707_msg0038</td>
+      <td>rY1</td>
+      <td>0x812A</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">まぁ</span>　“<span class="nobr">おくりびとの九号</span>” <span class="nobr">よりは</span><br /><span class="nobr">サマになってるかも</span><br />……<span class="nobr">何かムカつくけど</span></td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>nq030707_msg0039</td>
+      <td>rY1</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">ふん</span>　<span class="nobr">いいわ</span><br /><span class="nobr">今回は七号[ML:line</span> len=1 ]　<span class="nobr">じゃなかった</span><br /><span class="nobr">ナギリに免じて妥協してあげる</span></td>
+    </tr>
+    <tr id="40">
+      <td class="side">40</td>
+      <td></td>
+      <td>nq030707_msg0040</td>
+      <td>6</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ほっ</span>……</td>
+    </tr>
+    <tr id="41">
+      <td class="side">41</td>
+      <td></td>
+      <td>nq030707_msg0041</td>
+      <td>vY1</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ねえ</span>　<span class="nobr">ねえ</span>　<span class="nobr">十号は？</span>　<span class="nobr">十号は？</span><br /><span class="nobr">名前！</span>　<span class="nobr">早く教えてよ～</span></td>
+    </tr>
+    <tr id="42">
+      <td class="side">42</td>
+      <td></td>
+      <td>nq030707_msg0042</td>
+      <td>6</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">えっと</span>　<span class="nobr">あなたは[ML:line</span> len=1 ]　“<span class="nobr">ジュン</span>”</td>
+    </tr>
+    <tr id="43">
+      <td class="side">43</td>
+      <td></td>
+      <td>nq030707_msg0043</td>
+      <td>vY1</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ジュンかぁ</span>……　<span class="nobr">うん</span>　<span class="nobr">いいね！</span><br /><span class="nobr">何となく十号に合ってる気がする</span></td>
+    </tr>
+    <tr id="44">
+      <td class="side">44</td>
+      <td></td>
+      <td>nq030707_msg0044</td>
+      <td>dW1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">慣れるまで時間はかかるでしょうが</span><br /><span class="nobr">これからは</span>　<span class="nobr">お互いを</span><br />“<span class="nobr">名前</span>” <span class="nobr">で呼び合うようにしてください</span></td>
+    </tr>
+    <tr id="45">
+      <td class="side">45</td>
+      <td></td>
+      <td>nq030707_msg0045</td>
+      <td>_o1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">了解だ</span>　<span class="nobr">七号[ML:line</span> len=1 ]　<span class="nobr">あ</span></td>
+    </tr>
+    <tr id="46">
+      <td class="side">46</td>
+      <td></td>
+      <td>nq030707_msg0046</td>
+      <td>ap1</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">あははは</span><br /><span class="nobr">ロウってば</span>　<span class="nobr">さっそく間違えてるし</span></td>
+    </tr>
+    <tr id="47">
+      <td class="side">47</td>
+      <td></td>
+      <td>nq030707_msg0047</td>
+      <td>Wp1</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ク</span>……　<span class="nobr">クナデ！</span></td>
+    </tr>
+    <tr id="48">
+      <td class="side">48</td>
+      <td></td>
+      <td>nq030707_msg0048</td>
+      <td>Yp1</td>
+      <td>0x8178</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">な</span>　<span class="nobr">何よ？</span></td>
+    </tr>
+    <tr id="49">
+      <td class="side">49</td>
+      <td></td>
+      <td>nq030707_msg0049</td>
+      <td>Wp1</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">えっと</span>……　<span class="nobr">ごめん</span>　<span class="nobr">呼んでみただけ</span></td>
+    </tr>
+    <tr id="50">
+      <td class="side">50</td>
+      <td></td>
+      <td>nq030707_msg0050</td>
+      <td>Yp1</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ぷっ</span>……　<span class="nobr">何それ</span>　<span class="nobr">変なサレン</span></td>
+    </tr>
+    <tr id="51">
+      <td class="side">51</td>
+      <td></td>
+      <td>nq030707_msg0051</td>
+      <td>Zp1</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">七号はナギリ</span>……　<span class="nobr">六号はロウ</span>……<br /><span class="nobr">三号はサレン</span>……　<span class="nobr">十五号はジューゴゴー</span>……</td>
+    </tr>
+    <tr id="52">
+      <td class="side">52</td>
+      <td></td>
+      <td>nq030707_msg0052</td>
+      <td>Xp1</td>
+      <td>0x8129</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">シューゴだっての！</span></td>
+    </tr>
+    <tr id="53">
+      <td class="side">53</td>
+      <td></td>
+      <td>nq030707_msg0053</td>
+      <td>1</td>
+      <td>0x8120</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">名前</span>　<span class="nobr">受け入れられたみたいで良かったな</span></td>
+    </tr>
+    <tr id="54">
+      <td class="side">54</td>
+      <td></td>
+      <td>nq030707_msg0054</td>
+      <td>6</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">うん</span>　<span class="nobr">ちょっと緊張したけど</span>……<br /><span class="nobr">頑張って考えた甲斐あったよ</span></td>
+    </tr>
+    <tr id="55">
+      <td class="side">55</td>
+      <td></td>
+      <td>nq030707_msg0055</td>
+      <td>6</td>
+      <td>0x8118</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">これで良かったんだよね</span>　<span class="nobr">ナギリ？</span></td>
+    </tr>
+    <tr id="56">
+      <td class="side">56</td>
+      <td></td>
+      <td>nq030707_msg0056</td>
+      <td>dW1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">はい</span>　<span class="nobr">セナから名前を貰えたことで</span><br /><span class="nobr">ようやく皆がひとつになれたように思えます</span></td>
+    </tr>
+    <tr id="57">
+      <td class="side">57</td>
+      <td></td>
+      <td>nq030707_msg0057</td>
+      <td>dW1</td>
+      <td>0x8120</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ナギリ達は</span>……<br /><span class="nobr">もう一度</span>　<span class="nobr">ここから始めます</span></td>
+    </tr>
+    <tr id="58">
+      <td class="side">58</td>
+      <td></td>
+      <td>nq030707_msg0058</td>
+      <td>dW1</td>
+      <td>0x8120</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">名前を持つ</span> “<span class="nobr">人間</span>” <span class="nobr">として</span><br /><span class="nobr">生まれ変わったコロニーと共に[ML:line</span> len=1 ]</td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>845AA154</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>845AA154</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">ID</th>
+      <th onclick="sortColumn(this, 3, 0)">field_8ECBF43E</th>
+      <th onclick="sortColumn(this, 4, 0)">LotteryWeight</th>
+      <th onclick="sortColumn(this, 5, 0)">field_F19B5E78</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>&lt;65A2C851&gt;</td>
+      <td>1</td>
+      <td>1500</td>
+      <td>10000</td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>&lt;C1C92D98&gt;</td>
+      <td>2</td>
+      <td>1500</td>
+      <td>10000</td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>&lt;2B49B0B1&gt;</td>
+      <td>3</td>
+      <td>1500</td>
+      <td>10000</td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>&lt;73A825E1&gt;</td>
+      <td>4</td>
+      <td>1500</td>
+      <td>10000</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>&lt;BE70D51E&gt;</td>
+      <td>5</td>
+      <td>7500</td>
+      <td>1500</td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>&lt;7798C94A&gt;</td>
+      <td>6</td>
+      <td>2500</td>
+      <td>500</td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>&lt;FEBD88A7&gt;</td>
+      <td>7</td>
+      <td>5000</td>
+      <td>1000</td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>&lt;128CCA99&gt;</td>
+      <td>8</td>
+      <td>1500</td>
+      <td>300</td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>&lt;AA711101&gt;</td>
+      <td>9</td>
+      <td>7500</td>
+      <td>1500</td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>&lt;ECE56186&gt;</td>
+      <td>10</td>
+      <td>3000</td>
+      <td>600</td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>&lt;7CE54E73&gt;</td>
+      <td>11</td>
+      <td>7500</td>
+      <td>1500</td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>&lt;6FDD973B&gt;</td>
+      <td>12</td>
+      <td>2500</td>
+      <td>500</td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>&lt;73E42AF7&gt;</td>
+      <td>13</td>
+      <td>7500</td>
+      <td>1500</td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>&lt;2E837B59&gt;</td>
+      <td>14</td>
+      <td>7500</td>
+      <td>1500</td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>&lt;8BE43492&gt;</td>
+      <td>15</td>
+      <td>2500</td>
+      <td>500</td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>&lt;AF9637CF&gt;</td>
+      <td>16</td>
+      <td>2500</td>
+      <td>500</td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>&lt;95FF3A24&gt;</td>
+      <td>17</td>
+      <td>2500</td>
+      <td>500</td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>&lt;B006843F&gt;</td>
+      <td>18</td>
+      <td>2500</td>
+      <td>500</td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>&lt;339792B5&gt;</td>
+      <td>19</td>
+      <td>1500</td>
+      <td>300</td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>&lt;32A3AB28&gt;</td>
+      <td>20</td>
+      <td>2500</td>
+      <td>500</td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>&lt;CB64C6C1&gt;</td>
+      <td>21</td>
+      <td>3000</td>
+      <td>600</td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>&lt;6522E5F6&gt;</td>
+      <td>22</td>
+      <td>1500</td>
+      <td>300</td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>&lt;28C80815&gt;</td>
+      <td>23</td>
+      <td>4500</td>
+      <td>900</td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>&lt;33C3FD63&gt;</td>
+      <td>24</td>
+      <td>1500</td>
+      <td>300</td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>&lt;31A2CBB3&gt;</td>
+      <td>25</td>
+      <td>1000</td>
+      <td>200</td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>&lt;4E118530&gt;</td>
+      <td>26</td>
+      <td>500</td>
+      <td>100</td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>&lt;174B0347&gt;</td>
+      <td>27</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>&lt;5E4198E2&gt;</td>
+      <td>28</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>&lt;4ECA15D9&gt;</td>
+      <td>29</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>&lt;F151B05D&gt;</td>
+      <td>30</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>&lt;3A355420&gt;</td>
+      <td>31</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>&lt;49854C62&gt;</td>
+      <td>32</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>&lt;D5665331&gt;</td>
+      <td>33</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>&lt;3D382E7F&gt;</td>
+      <td>34</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>&lt;13EB5B40&gt;</td>
+      <td>35</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>&lt;CECE1044&gt;</td>
+      <td>36</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>&lt;B9E434C6&gt;</td>
+      <td>37</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>&lt;70F07C7D&gt;</td>
+      <td>38</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>&lt;351664D5&gt;</td>
+      <td>39</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="40">
+      <td class="side">40</td>
+      <td></td>
+      <td>&lt;6FB4A4BF&gt;</td>
+      <td>40</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="41">
+      <td class="side">41</td>
+      <td></td>
+      <td>&lt;77EFA9FD&gt;</td>
+      <td>41</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="42">
+      <td class="side">42</td>
+      <td></td>
+      <td>&lt;937F3B87&gt;</td>
+      <td>42</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="43">
+      <td class="side">43</td>
+      <td></td>
+      <td>&lt;E30283EC&gt;</td>
+      <td>43</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="44">
+      <td class="side">44</td>
+      <td></td>
+      <td>&lt;5124A7ED&gt;</td>
+      <td>44</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="45">
+      <td class="side">45</td>
+      <td></td>
+      <td>&lt;01873121&gt;</td>
+      <td>45</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="46">
+      <td class="side">46</td>
+      <td></td>
+      <td>&lt;17F35764&gt;</td>
+      <td>46</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="47">
+      <td class="side">47</td>
+      <td></td>
+      <td>&lt;8E0CFB08&gt;</td>
+      <td>47</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="48">
+      <td class="side">48</td>
+      <td></td>
+      <td>&lt;0F39FD72&gt;</td>
+      <td>48</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="49">
+      <td class="side">49</td>
+      <td></td>
+      <td>&lt;275AB027&gt;</td>
+      <td>49</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="50">
+      <td class="side">50</td>
+      <td></td>
+      <td>&lt;E151A62A&gt;</td>
+      <td>50</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="51">
+      <td class="side">51</td>
+      <td></td>
+      <td>&lt;E5BEAC2F&gt;</td>
+      <td>51</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="52">
+      <td class="side">52</td>
+      <td></td>
+      <td>&lt;71F86A63&gt;</td>
+      <td>52</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="53">
+      <td class="side">53</td>
+      <td></td>
+      <td>&lt;8A66937B&gt;</td>
+      <td>53</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="54">
+      <td class="side">54</td>
+      <td></td>
+      <td>&lt;1B4F8409&gt;</td>
+      <td>54</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="55">
+      <td class="side">55</td>
+      <td></td>
+      <td>&lt;C1D9C044&gt;</td>
+      <td>55</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="56">
+      <td class="side">56</td>
+      <td></td>
+      <td>&lt;8D8723A8&gt;</td>
+      <td>56</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+    <tr id="57">
+      <td class="side">57</td>
+      <td></td>
+      <td>&lt;68D42E25&gt;</td>
+      <td>57</td>
+      <td>0</td>
+      <td>100</td>
+    </tr>
+  </table>
+</body>
+</html>

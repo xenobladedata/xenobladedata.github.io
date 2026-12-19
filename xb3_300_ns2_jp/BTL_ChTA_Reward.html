@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>BTL_ChTA_Reward</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>BTL_ChTA_Reward</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">ID</th>
+      <th onclick="sortColumn(this, 3, 2)">DebugName</th>
+      <th onclick="sortColumn(this, 4, 0)">FirstReward</th>
+      <th onclick="sortColumn(this, 5, 0)">CostumeChr</th>
+      <th onclick="sortColumn(this, 6, 0)">Reward1</th>
+      <th onclick="sortColumn(this, 7, 0)">Reward2</th>
+      <th onclick="sortColumn(this, 8, 0)">Reward3</th>
+      <th onclick="sortColumn(this, 9, 0)">Reward4</th>
+      <th onclick="sortColumn(this, 10, 0)">RewardRate1</th>
+      <th onclick="sortColumn(this, 11, 0)">RewardRate2</th>
+      <th onclick="sortColumn(this, 12, 0)">RewardRate3</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#1">BTL_ChTA_List#1</a>
+        </details>
+      </td>
+      <td>&lt;CB0B0F6D&gt;</td>
+      <td></td>
+      <td><a href="RSC_PcCostumeOpen.html#32">32</a></td>
+      <td><a href="CHR_PC.html#4"><span class="nobr">タイオン</span></a></td>
+      <td>900</td>
+      <td>700</td>
+      <td>600</td>
+      <td>500</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#2">BTL_ChTA_List#2</a>
+        </details>
+      </td>
+      <td>&lt;0DFDF605&gt;</td>
+      <td></td>
+      <td><a href="RSC_PcCostumeOpen.html#32">32</a></td>
+      <td><a href="CHR_PC.html#1"><span class="nobr">ノア</span></a></td>
+      <td>600</td>
+      <td>400</td>
+      <td>300</td>
+      <td>200</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#3">BTL_ChTA_List#3</a>
+        </details>
+      </td>
+      <td>&lt;2826E5D8&gt;</td>
+      <td></td>
+      <td><a href="RSC_PcCostumeOpen.html#32">32</a></td>
+      <td><a href="CHR_PC.html#2"><span class="nobr">ミオ</span></a></td>
+      <td>600</td>
+      <td>400</td>
+      <td>300</td>
+      <td>200</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#4">BTL_ChTA_List#4</a>
+        </details>
+      </td>
+      <td>&lt;5D7AF390&gt;</td>
+      <td></td>
+      <td><a href="RSC_PcCostumeOpen.html#32">32</a></td>
+      <td><a href="CHR_PC.html#3"><span class="nobr">ユーニ</span></a></td>
+      <td>800</td>
+      <td>600</td>
+      <td>500</td>
+      <td>400</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#5">BTL_ChTA_List#5</a>
+        </details>
+      </td>
+      <td>&lt;7EBE8D2B&gt;</td>
+      <td></td>
+      <td><a href="RSC_PcCostumeOpen.html#32">32</a></td>
+      <td><a href="CHR_PC.html#5"><span class="nobr">ランツ</span></a></td>
+      <td>800</td>
+      <td>600</td>
+      <td>500</td>
+      <td>400</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#6">BTL_ChTA_List#6</a>
+        </details>
+      </td>
+      <td>&lt;F666769C&gt;</td>
+      <td></td>
+      <td><a href="RSC_PcCostumeOpen.html#32">32</a></td>
+      <td><a href="CHR_PC.html#6"><span class="nobr">セナ</span></a></td>
+      <td>1000</td>
+      <td>800</td>
+      <td>700</td>
+      <td>600</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#7">BTL_ChTA_List#7</a>
+        </details>
+      </td>
+      <td>&lt;164AC37F&gt;</td>
+      <td></td>
+      <td><a href="RSC_PcCostumeOpen.html#33">33</a></td>
+      <td><a href="CHR_PC.html#1"><span class="nobr">ノア</span></a></td>
+      <td>1600</td>
+      <td>1200</td>
+      <td>1000</td>
+      <td>900</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#8">BTL_ChTA_List#8</a>
+        </details>
+      </td>
+      <td>&lt;4422193B&gt;</td>
+      <td></td>
+      <td><a href="RSC_PcCostumeOpen.html#33">33</a></td>
+      <td><a href="CHR_PC.html#2"><span class="nobr">ミオ</span></a></td>
+      <td>1300</td>
+      <td>1000</td>
+      <td>900</td>
+      <td>800</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#9">BTL_ChTA_List#9</a>
+        </details>
+      </td>
+      <td>&lt;F8C2F488&gt;</td>
+      <td></td>
+      <td><a href="RSC_PcCostumeOpen.html#33">33</a></td>
+      <td><a href="CHR_PC.html#3"><span class="nobr">ユーニ</span></a></td>
+      <td>1000</td>
+      <td>800</td>
+      <td>700</td>
+      <td>600</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#10">BTL_ChTA_List#10</a>
+        </details>
+      </td>
+      <td>&lt;82CCFECD&gt;</td>
+      <td></td>
+      <td><a href="RSC_PcCostumeOpen.html#33">33</a></td>
+      <td><a href="CHR_PC.html#4"><span class="nobr">タイオン</span></a></td>
+      <td>1300</td>
+      <td>1000</td>
+      <td>900</td>
+      <td>800</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#11">BTL_ChTA_List#11</a>
+        </details>
+      </td>
+      <td>&lt;97E7AE51&gt;</td>
+      <td></td>
+      <td><a href="RSC_PcCostumeOpen.html#33">33</a></td>
+      <td><a href="CHR_PC.html#5"><span class="nobr">ランツ</span></a></td>
+      <td>1700</td>
+      <td>1300</td>
+      <td>1100</td>
+      <td>900</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#12">BTL_ChTA_List#12</a>
+        </details>
+      </td>
+      <td>&lt;7B6A4A92&gt;</td>
+      <td></td>
+      <td><a href="ITM_Accessory.html#787"><span class="nobr">到達者の髪飾り</span></a></td>
+      <td></td>
+      <td>3000</td>
+      <td>2400</td>
+      <td>2100</td>
+      <td>1800</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#13">BTL_ChTA_List#13</a>
+        </details>
+      </td>
+      <td>&lt;189E7940&gt;</td>
+      <td></td>
+      <td><a href="RSC_PcCostumeOpen.html#33">33</a></td>
+      <td><a href="CHR_PC.html#6"><span class="nobr">セナ</span></a></td>
+      <td>1300</td>
+      <td>1000</td>
+      <td>900</td>
+      <td>800</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#14">BTL_ChTA_List#14</a>
+        </details>
+      </td>
+      <td>&lt;81DC20F6&gt;</td>
+      <td></td>
+      <td><a href="ITM_Accessory.html#792"><span class="nobr">到達者の飾り帯</span></a></td>
+      <td></td>
+      <td>2200</td>
+      <td>1700</td>
+      <td>1500</td>
+      <td>1300</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#15">BTL_ChTA_List#15</a>
+        </details>
+      </td>
+      <td>&lt;E85014D1&gt;</td>
+      <td></td>
+      <td><a href="ITM_Accessory.html#791"><span class="nobr">到達者の腕輪</span></a></td>
+      <td></td>
+      <td>3000</td>
+      <td>2400</td>
+      <td>2100</td>
+      <td>1800</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#16">BTL_ChTA_List#16</a>
+        </details>
+      </td>
+      <td>&lt;C18345AC&gt;</td>
+      <td></td>
+      <td><a href="ITM_Accessory.html#788"><span class="nobr">到達者の冠</span></a></td>
+      <td></td>
+      <td>3000</td>
+      <td>2400</td>
+      <td>2100</td>
+      <td>1800</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#17">BTL_ChTA_List#17</a>
+        </details>
+      </td>
+      <td>&lt;D6079EBE&gt;</td>
+      <td></td>
+      <td><a href="ITM_Accessory.html#789"><span class="nobr">到達者の首飾り</span></a></td>
+      <td></td>
+      <td>4000</td>
+      <td>3200</td>
+      <td>2800</td>
+      <td>2500</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#18">BTL_ChTA_List#18</a>
+        </details>
+      </td>
+      <td>&lt;1E9AFE82&gt;</td>
+      <td></td>
+      <td><a href="ITM_Accessory.html#790"><span class="nobr">到達者の指輪</span></a></td>
+      <td></td>
+      <td>5000</td>
+      <td>4000</td>
+      <td>3600</td>
+      <td>3200</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="BTL_ChTA_List.html#19">BTL_ChTA_List#19</a>
+        </details>
+      </td>
+      <td>&lt;E2155A09&gt;</td>
+      <td></td>
+      <td><a href="ITM_Accessory.html#890"><span class="nobr">到達者の耳飾り</span></a></td>
+      <td></td>
+      <td>3000</td>
+      <td>2400</td>
+      <td>2100</td>
+      <td>1800</td>
+      <td>150</td>
+      <td>100</td>
+      <td>50</td>
+    </tr>
+  </table>
+</body>
+</html>

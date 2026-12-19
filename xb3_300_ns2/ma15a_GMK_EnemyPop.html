@@ -1,0 +1,2365 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ma15a_GMK_EnemyPop</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("en").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>ma15a_GMK_EnemyPop</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">ID</th>
+      <th onclick="sortColumn(this, 3, 0)">Condition</th>
+      <th onclick="sortColumn(this, 4, 0)">EnemyID1</th>
+      <th onclick="sortColumn(this, 5, 0)">LvCorrection1</th>
+      <th onclick="sortColumn(this, 6, 0)">PopRate1</th>
+      <th onclick="sortColumn(this, 7, 0)">PopCount1</th>
+      <th onclick="sortColumn(this, 8, 0)">AiSetting1</th>
+      <th onclick="sortColumn(this, 9, 0)">AppMot1</th>
+      <th onclick="sortColumn(this, 10, 0)">Elite1</th>
+      <th onclick="sortColumn(this, 11, 0)">EnemyID2</th>
+      <th onclick="sortColumn(this, 12, 0)">LvCorrection2</th>
+      <th onclick="sortColumn(this, 13, 0)">PopRate2</th>
+      <th onclick="sortColumn(this, 14, 0)">PopCount2</th>
+      <th onclick="sortColumn(this, 15, 0)">AiSetting2</th>
+      <th onclick="sortColumn(this, 16, 0)">AppMot2</th>
+      <th onclick="sortColumn(this, 17, 0)">Elite2</th>
+      <th onclick="sortColumn(this, 18, 0)">EnemyID3</th>
+      <th onclick="sortColumn(this, 19, 0)">LvCorrection3</th>
+      <th onclick="sortColumn(this, 20, 0)">PopRate3</th>
+      <th onclick="sortColumn(this, 21, 0)">PopCount3</th>
+      <th onclick="sortColumn(this, 22, 0)">AiSetting3</th>
+      <th onclick="sortColumn(this, 23, 0)">AppMot3</th>
+      <th onclick="sortColumn(this, 24, 0)">Elite3</th>
+      <th onclick="sortColumn(this, 25, 0)">EnemyID4</th>
+      <th onclick="sortColumn(this, 26, 0)">LvCorrection4</th>
+      <th onclick="sortColumn(this, 27, 0)">PopRate4</th>
+      <th onclick="sortColumn(this, 28, 0)">PopCount4</th>
+      <th onclick="sortColumn(this, 29, 0)">AiSetting4</th>
+      <th onclick="sortColumn(this, 30, 0)">AppMot4</th>
+      <th onclick="sortColumn(this, 31, 0)">Elite4</th>
+      <th onclick="sortColumn(this, 32, 0)">EnemyID5</th>
+      <th onclick="sortColumn(this, 33, 0)">LvCorrection5</th>
+      <th onclick="sortColumn(this, 34, 0)">PopRate5</th>
+      <th onclick="sortColumn(this, 35, 0)">PopCount5</th>
+      <th onclick="sortColumn(this, 36, 0)">AiSetting5</th>
+      <th onclick="sortColumn(this, 37, 0)">AppMot5</th>
+      <th onclick="sortColumn(this, 38, 0)">Elite5</th>
+      <th onclick="sortColumn(this, 39, 0)">EnemyID6</th>
+      <th onclick="sortColumn(this, 40, 0)">LvCorrection6</th>
+      <th onclick="sortColumn(this, 41, 0)">PopRate6</th>
+      <th onclick="sortColumn(this, 42, 0)">PopCount6</th>
+      <th onclick="sortColumn(this, 43, 0)">AiSetting6</th>
+      <th onclick="sortColumn(this, 44, 0)">AppMot6</th>
+      <th onclick="sortColumn(this, 45, 0)">Elite6</th>
+      <th onclick="sortColumn(this, 46, 0)">GroupFlg</th>
+      <th onclick="sortColumn(this, 47, 2)">GroupName</th>
+      <th onclick="sortColumn(this, 48, 0)">field_431EA9CD</th>
+      <th onclick="sortColumn(this, 49, 0)">PopRange</th>
+      <th onclick="sortColumn(this, 50, 0)">PopHeight</th>
+      <th onclick="sortColumn(this, 51, 2)">BattleRockID</th>
+      <th onclick="sortColumn(this, 52, 2)">ConditionNoTarget</th>
+      <th onclick="sortColumn(this, 53, 0)">field_0E1C2546</th>
+      <th onclick="sortColumn(this, 54, 0)">LegionFlg</th>
+      <th onclick="sortColumn(this, 55, 1)">DirtLevel</th>
+      <th onclick="sortColumn(this, 56, 2)">field_04F82A20</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>&lt;734C5389&gt;</td>
+      <td><a href="FLD_ConditionList.html#422">422</a></td>
+      <td><a href="FLD_EnemyData.html#548">Planaa Ansel</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#549">Seeth Ansel</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>Supply-Raiding Ansels</td>
+      <td>1</td>
+      <td>100</td>
+      <td>80</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td>
+        <details>
+          <summary>3 refs</summary>
+               <a href="QST_TaskBattle.html#186">QST_TaskBattle#186</a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3386">SYS_GimmickLocation_dlc04#<8CBA421F></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5530">SYS_GimmickLocation_dlc04#<8CBA421F></a>
+        </details>
+      </td>
+      <td>&lt;8CBA421F&gt;</td>
+      <td><a href="FLD_ConditionList.html#8933">8933</a></td>
+      <td><a href="FLD_EnemyData.html#2494">Moebius S</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>1</td>
+      <td>100</td>
+      <td>80</td>
+      <td>&lt;D0117347&gt;</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td>
+        <details>
+          <summary>2 refs</summary>
+               <a href="SYS_GimmickLocation_dlc04.html#3388">SYS_GimmickLocation_dlc04#<A9D5078A></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5532">SYS_GimmickLocation_dlc04#<A9D5078A></a>
+        </details>
+      </td>
+      <td>&lt;2D1265D7&gt;</td>
+      <td><a href="FLD_ConditionList.html#8935">8935</a></td>
+      <td><a href="FLD_EnemyData.html#2495">Armadillo</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>1</td>
+      <td>100</td>
+      <td>80</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td>
+        <details>
+          <summary>3 refs</summary>
+               <a href="02E2BD0D.html#1">02E2BD0D#1</a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3390">SYS_GimmickLocation_dlc04#<9D4CC819></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5534">SYS_GimmickLocation_dlc04#<9D4CC819></a>
+        </details>
+      </td>
+      <td>&lt;9D4CC819&gt;</td>
+      <td><a href="FLD_ConditionList.html#8935">8935</a></td>
+      <td><a href="FLD_EnemyData.html#2496">Automaton Sentry</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#2496">Automaton Sentry</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>1</td>
+      <td>100</td>
+      <td>80</td>
+      <td></td>
+      <td><a href="FLD_ConditionList.html#8935">8935</a></td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td>
+        <details>
+          <summary>2 refs</summary>
+               <a href="SYS_GimmickLocation_dlc04.html#3391">SYS_GimmickLocation_dlc04#<85668F5E></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5535">SYS_GimmickLocation_dlc04#<85668F5E></a>
+        </details>
+      </td>
+      <td>&lt;85668F5E&gt;</td>
+      <td><a href="FLD_ConditionList.html#8977">8977</a></td>
+      <td><a href="FLD_EnemyData.html#2497">Monica</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>11</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#2501">1</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>11</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#2498">1</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>11</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#2502">1</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>11</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#2499">1</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>11</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#2500">1</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>11</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>1</td>
+      <td>3000</td>
+      <td>3000</td>
+      <td></td>
+      <td><a href="FLD_ConditionList.html#8977">8977</a></td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td>
+        <details>
+          <summary>4 refs</summary>
+               <a href="SYS_GimmickLocation_dlc04.html#3387">SYS_GimmickLocation_dlc04#<E8B53FAB></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3389">SYS_GimmickLocation_dlc04#<4457900C></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5531">SYS_GimmickLocation_dlc04#<E8B53FAB></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5533">SYS_GimmickLocation_dlc04#<4457900C></a>
+        </details>
+      </td>
+      <td>&lt;E8B53FAB&gt;</td>
+      <td><a href="FLD_ConditionList.html#8935">8935</a></td>
+      <td><a href="FLD_EnemyData.html#2495">Armadillo</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>1</td>
+      <td>100</td>
+      <td>80</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td>
+        <details>
+          <summary>12 refs</summary>
+               <a href="SYS_GimmickLocation_dlc04.html#3393">SYS_GimmickLocation_dlc04#<1CF5181A></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3394">SYS_GimmickLocation_dlc04#<041E575B></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3395">SYS_GimmickLocation_dlc04#<3942FAAB></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3396">SYS_GimmickLocation_dlc04#<EFA9DE47></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3397">SYS_GimmickLocation_dlc04#<096813E2></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3398">SYS_GimmickLocation_dlc04#<8593AE3C></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5537">SYS_GimmickLocation_dlc04#<1CF5181A></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5538">SYS_GimmickLocation_dlc04#<041E575B></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5539">SYS_GimmickLocation_dlc04#<3942FAAB></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5540">SYS_GimmickLocation_dlc04#<EFA9DE47></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5541">SYS_GimmickLocation_dlc04#<096813E2></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5542">SYS_GimmickLocation_dlc04#<8593AE3C></a>
+        </details>
+      </td>
+      <td>&lt;1CF5181A&gt;</td>
+      <td><a href="FLD_ConditionList.html#6346">6346</a></td>
+      <td><a href="FLD_EnemyData.html#2503">Medica Pippito</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>1</td>
+      <td>100</td>
+      <td>80</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td>
+        <details>
+          <summary>4 refs</summary>
+               <a href="02E2BD0D.html#2">02E2BD0D#2</a>
+          <br/><a href="QST_TaskBattle.html#103">QST_TaskBattle#103</a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3399">SYS_GimmickLocation_dlc04#<97203DF1></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5543">SYS_GimmickLocation_dlc04#<97203DF1></a>
+        </details>
+      </td>
+      <td>&lt;97203DF1&gt;</td>
+      <td><a href="FLD_ConditionList.html#4828">4828</a></td>
+      <td><a href="FLD_EnemyData.html#2504">2504</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#2505">2505</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>Berserker Pair</td>
+      <td>1</td>
+      <td>100</td>
+      <td>80</td>
+      <td>&lt;39E80746&gt;</td>
+      <td><a href="FLD_ConditionList.html#4828">4828</a></td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td>
+        <details>
+          <summary>4 refs</summary>
+               <a href="02E2BD0D.html#2">02E2BD0D#2</a>
+          <br/><a href="QST_TaskBattle.html#102">QST_TaskBattle#102</a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3400">SYS_GimmickLocation_dlc04#<C594C846></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5544">SYS_GimmickLocation_dlc04#<C594C846></a>
+        </details>
+      </td>
+      <td>&lt;C594C846&gt;</td>
+      <td><a href="FLD_ConditionList.html#4830">4830</a></td>
+      <td><a href="FLD_EnemyData.html#2506">Lost Fighter</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#2507">Lost Protector</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#2508">Automaton Sentry</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#2508">Automaton Sentry</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>Conservative LNs</td>
+      <td>1</td>
+      <td>100</td>
+      <td>80</td>
+      <td>&lt;39E80746&gt;</td>
+      <td><a href="FLD_ConditionList.html#3893">3893</a></td>
+      <td>0</td>
+      <td>3</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td>
+        <details>
+          <summary>12 refs</summary>
+               <a href="SYS_GimmickLocation_dlc04.html#3405">SYS_GimmickLocation_dlc04#<FBD5F661></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3406">SYS_GimmickLocation_dlc04#<92A8E0E3></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3407">SYS_GimmickLocation_dlc04#<79DAB39E></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3408">SYS_GimmickLocation_dlc04#<5C174F17></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3409">SYS_GimmickLocation_dlc04#<D4AFE92E></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3410">SYS_GimmickLocation_dlc04#<73C8164C></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5549">SYS_GimmickLocation_dlc04#<FBD5F661></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5550">SYS_GimmickLocation_dlc04#<92A8E0E3></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5551">SYS_GimmickLocation_dlc04#<79DAB39E></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5552">SYS_GimmickLocation_dlc04#<5C174F17></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5553">SYS_GimmickLocation_dlc04#<D4AFE92E></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5554">SYS_GimmickLocation_dlc04#<73C8164C></a>
+        </details>
+      </td>
+      <td>&lt;FBD5F661&gt;</td>
+      <td><a href="FLD_ConditionList.html#8862">8862</a></td>
+      <td><a href="FLD_EnemyData.html#298">2</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>8</td>
+      <td>11</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td><a href="FLD_ConditionList.html#8862">8862</a></td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td>
+        <details>
+          <summary>8 refs</summary>
+               <a href="SYS_GimmickLocation_dlc04.html#3401">SYS_GimmickLocation_dlc04#<7C2908C2></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3402">SYS_GimmickLocation_dlc04#<7EC7609E></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3403">SYS_GimmickLocation_dlc04#<47B72026></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#3404">SYS_GimmickLocation_dlc04#<7BA30AC6></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5545">SYS_GimmickLocation_dlc04#<7C2908C2></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5546">SYS_GimmickLocation_dlc04#<7EC7609E></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5547">SYS_GimmickLocation_dlc04#<47B72026></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#5548">SYS_GimmickLocation_dlc04#<7BA30AC6></a>
+        </details>
+      </td>
+      <td>&lt;7C2908C2&gt;</td>
+      <td><a href="FLD_ConditionList.html#8862">8862</a></td>
+      <td><a href="FLD_EnemyData.html#300">2</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>8</td>
+      <td>11</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td><a href="FLD_ConditionList.html#8862">8862</a></td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>&lt;6D0244CA&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2486">Fineblade Faltaar</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>300</td>
+      <td>100</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>&lt;D94E7BF1&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2487">Ragora Bunnit</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>10</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>&lt;89D883EF&gt;</td>
+      <td><a href="FLD_ConditionList.html#7773">7773</a></td>
+      <td><a href="FLD_EnemyData.html#2487">Ragora Bunnit</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>10</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>&lt;22D41669&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2487">Ragora Bunnit</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>10</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#2487">Ragora Bunnit</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>&lt;9EE9C84B&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2488">Dingaa Bunnit</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>10</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>&lt;D425729B&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2488">Dingaa Bunnit</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>2</td>
+      <td>10</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>&lt;BB58B706&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2488">Dingaa Bunnit</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>2</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>&lt;B1EAFCCC&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2489">Machinok Bunnit</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>10</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>&lt;21F5536D&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2490">Machinok Bunnit</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>10</td>
+      <td>0</td>
+      <td>1</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>&lt;D14F5EF7&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2493">Rhoden Kapiba</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>10</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>&lt;6265A0FC&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2493">Rhoden Kapiba</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>2</td>
+      <td>10</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>&lt;42A3CEAB&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2493">Rhoden Kapiba</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>3</td>
+      <td>10</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>&lt;45D27243&gt;</td>
+      <td><a href="FLD_ConditionList.html#7773">7773</a></td>
+      <td><a href="FLD_EnemyData.html#2493">Rhoden Kapiba</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>10</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>&lt;436206EA&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2493">Rhoden Kapiba</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>3</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>3</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>&lt;BC28E065&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2491">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>9</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>&lt;6FFE067A&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2491">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>9</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#2491">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>&lt;C3D9F22D&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2492">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>9</td>
+      <td>0</td>
+      <td>1</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>&lt;DC20CDF2&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#3809">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>9</td>
+      <td>1</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>&lt;7A23F0D2&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#2491">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>9</td>
+      <td>8</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>&lt;FD7462CA&gt;</td>
+      <td><a href="FLD_ConditionList.html#7778">7778</a></td>
+      <td><a href="FLD_EnemyData.html#3809">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>9</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>&lt;2F1DB361&gt;</td>
+      <td><a href="FLD_ConditionList.html#7778">7778</a></td>
+      <td><a href="FLD_EnemyData.html#2491">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>9</td>
+      <td>1</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>&lt;58576191&gt;</td>
+      <td><a href="FLD_ConditionList.html#7778">7778</a></td>
+      <td><a href="FLD_EnemyData.html#3810">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>9</td>
+      <td>1</td>
+      <td>1</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>&lt;E8C102B1&gt;</td>
+      <td><a href="FLD_ConditionList.html#7779">7779</a></td>
+      <td><a href="FLD_EnemyData.html#2491">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>9</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>&lt;FF8AD639&gt;</td>
+      <td><a href="FLD_ConditionList.html#7779">7779</a></td>
+      <td><a href="FLD_EnemyData.html#2492">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>9</td>
+      <td>0</td>
+      <td>1</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>&lt;A8E13594&gt;</td>
+      <td><a href="FLD_ConditionList.html#7778">7778</a></td>
+      <td><a href="FLD_EnemyData.html#2492">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>9</td>
+      <td>1</td>
+      <td>1</td>
+      <td><a href="FLD_EnemyData.html#2491">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>9</td>
+      <td>1</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#2491">Kanbat Rhogul</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>9</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+  </table>
+</body>
+</html>

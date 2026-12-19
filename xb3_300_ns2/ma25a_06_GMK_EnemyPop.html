@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ma25a_06_GMK_EnemyPop</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("en").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>ma25a_06_GMK_EnemyPop</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">ID</th>
+      <th onclick="sortColumn(this, 3, 0)">Condition</th>
+      <th onclick="sortColumn(this, 4, 0)">EnemyID1</th>
+      <th onclick="sortColumn(this, 5, 0)">LvCorrection1</th>
+      <th onclick="sortColumn(this, 6, 0)">PopRate1</th>
+      <th onclick="sortColumn(this, 7, 0)">PopCount1</th>
+      <th onclick="sortColumn(this, 8, 0)">AiSetting1</th>
+      <th onclick="sortColumn(this, 9, 0)">AppMot1</th>
+      <th onclick="sortColumn(this, 10, 0)">Elite1</th>
+      <th onclick="sortColumn(this, 11, 0)">EnemyID2</th>
+      <th onclick="sortColumn(this, 12, 0)">LvCorrection2</th>
+      <th onclick="sortColumn(this, 13, 0)">PopRate2</th>
+      <th onclick="sortColumn(this, 14, 0)">PopCount2</th>
+      <th onclick="sortColumn(this, 15, 0)">AiSetting2</th>
+      <th onclick="sortColumn(this, 16, 0)">AppMot2</th>
+      <th onclick="sortColumn(this, 17, 0)">Elite2</th>
+      <th onclick="sortColumn(this, 18, 0)">EnemyID3</th>
+      <th onclick="sortColumn(this, 19, 0)">LvCorrection3</th>
+      <th onclick="sortColumn(this, 20, 0)">PopRate3</th>
+      <th onclick="sortColumn(this, 21, 0)">PopCount3</th>
+      <th onclick="sortColumn(this, 22, 0)">AiSetting3</th>
+      <th onclick="sortColumn(this, 23, 0)">AppMot3</th>
+      <th onclick="sortColumn(this, 24, 0)">Elite3</th>
+      <th onclick="sortColumn(this, 25, 0)">EnemyID4</th>
+      <th onclick="sortColumn(this, 26, 0)">LvCorrection4</th>
+      <th onclick="sortColumn(this, 27, 0)">PopRate4</th>
+      <th onclick="sortColumn(this, 28, 0)">PopCount4</th>
+      <th onclick="sortColumn(this, 29, 0)">AiSetting4</th>
+      <th onclick="sortColumn(this, 30, 0)">AppMot4</th>
+      <th onclick="sortColumn(this, 31, 0)">Elite4</th>
+      <th onclick="sortColumn(this, 32, 0)">EnemyID5</th>
+      <th onclick="sortColumn(this, 33, 0)">LvCorrection5</th>
+      <th onclick="sortColumn(this, 34, 0)">PopRate5</th>
+      <th onclick="sortColumn(this, 35, 0)">PopCount5</th>
+      <th onclick="sortColumn(this, 36, 0)">AiSetting5</th>
+      <th onclick="sortColumn(this, 37, 0)">AppMot5</th>
+      <th onclick="sortColumn(this, 38, 0)">Elite5</th>
+      <th onclick="sortColumn(this, 39, 0)">EnemyID6</th>
+      <th onclick="sortColumn(this, 40, 0)">LvCorrection6</th>
+      <th onclick="sortColumn(this, 41, 0)">PopRate6</th>
+      <th onclick="sortColumn(this, 42, 0)">PopCount6</th>
+      <th onclick="sortColumn(this, 43, 0)">AiSetting6</th>
+      <th onclick="sortColumn(this, 44, 0)">AppMot6</th>
+      <th onclick="sortColumn(this, 45, 0)">Elite6</th>
+      <th onclick="sortColumn(this, 46, 0)">GroupFlg</th>
+      <th onclick="sortColumn(this, 47, 2)">GroupName</th>
+      <th onclick="sortColumn(this, 48, 0)">field_431EA9CD</th>
+      <th onclick="sortColumn(this, 49, 0)">PopRange</th>
+      <th onclick="sortColumn(this, 50, 0)">PopHeight</th>
+      <th onclick="sortColumn(this, 51, 2)">BattleRockID</th>
+      <th onclick="sortColumn(this, 52, 2)">ConditionNoTarget</th>
+      <th onclick="sortColumn(this, 53, 0)">field_0E1C2546</th>
+      <th onclick="sortColumn(this, 54, 0)">LegionFlg</th>
+      <th onclick="sortColumn(this, 55, 1)">DirtLevel</th>
+      <th onclick="sortColumn(this, 56, 2)">field_04F82A20</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>&lt;D5D72F6C&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#3955">Queen's Guard Captain</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#3956">Guard Trooper</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#3957">Guard Warrior</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#3958">Guard Sniper</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>&lt;1FB94C45&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#3959">Queen's Guard Captain</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#3960">Guard Trooper</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#3961">Guard Rescuer</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#3962">Equites</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>&lt;5FC3D9C5&gt;</td>
+      <td></td>
+      <td><a href="FLD_EnemyData.html#3963">Queen's Guard Captain</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#3964">Guard Blaster Elite</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#3965">Guard Rescuer Elite</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#3966">Velites</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><a href="FLD_EnemyData.html#3967">Sagittarius</a></td>
+      <td>0</td>
+      <td>100</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+  </table>
+</body>
+</html>

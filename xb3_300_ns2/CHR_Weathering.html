@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CHR_Weathering</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("en").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>CHR_Weathering</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">ID</th>
+      <th onclick="sortColumn(this, 3, 0)">ChrType</th>
+      <th onclick="sortColumn(this, 4, 0)">ChrID</th>
+      <th onclick="sortColumn(this, 5, 0)">WeatheringRate</th>
+      <th onclick="sortColumn(this, 6, 0)">Continue</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="SYS_FlowEventList.html#10">SYS_FlowEventList#10</a>
+        </details>
+      </td>
+      <td>&lt;4BB1E143&gt;</td>
+      <td>3</td>
+      <td>0</td>
+      <td>100</td>
+      <td>0</td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="SYS_FlowEventList.html#11">SYS_FlowEventList#11</a>
+        </details>
+      </td>
+      <td>&lt;93C42DD0&gt;</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="SYS_FlowEventList.html#1080">SYS_FlowEventList#1080</a>
+        </details>
+      </td>
+      <td>&lt;3027B981&gt;</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>&lt;BAB45CCC&gt;</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>&lt;F6C2037B&gt;</td>
+      <td>1</td>
+      <td>3</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>&lt;BCB7F733&gt;</td>
+      <td>1</td>
+      <td>4</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>&lt;22C401FB&gt;</td>
+      <td>1</td>
+      <td>5</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>&lt;C423E000&gt;</td>
+      <td>1</td>
+      <td>6</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td>
+        <details>
+          <summary>35 refs</summary>
+               <a href="SYS_FlowEventList.html#889">SYS_FlowEventList#889</a>
+          <br/><a href="SYS_FlowEventList.html#1554">SYS_FlowEventList#1554</a>
+          <br/><a href="SYS_FlowEventList.html#1555">SYS_FlowEventList#1555</a>
+          <br/><a href="SYS_FlowEventList.html#1556">SYS_FlowEventList#1556</a>
+          <br/><a href="SYS_FlowEventList.html#1557">SYS_FlowEventList#1557</a>
+          <br/><a href="SYS_FlowEventList.html#1558">SYS_FlowEventList#1558</a>
+          <br/><a href="SYS_FlowEventList.html#1559">SYS_FlowEventList#1559</a>
+          <br/><a href="SYS_FlowEventList.html#1560">SYS_FlowEventList#1560</a>
+          <br/><a href="SYS_FlowEventList.html#1561">SYS_FlowEventList#1561</a>
+          <br/><a href="SYS_FlowEventList.html#1562">SYS_FlowEventList#1562</a>
+          <br/><a href="SYS_FlowEventList.html#1563">SYS_FlowEventList#1563</a>
+          <br/><a href="SYS_FlowEventList.html#1565">SYS_FlowEventList#1565</a>
+          <br/><a href="SYS_FlowEventList.html#1766">SYS_FlowEventList#1766</a>
+          <br/><a href="SYS_FlowEventList.html#1819">SYS_FlowEventList#1819</a>
+          <br/><a href="SYS_FlowEventList.html#1931">SYS_FlowEventList#1931</a>
+          <br/><a href="SYS_FlowEventList.html#2025">SYS_FlowEventList#2025</a>
+          <br/><a href="SYS_FlowEventList.html#2027">SYS_FlowEventList#2027</a>
+          <br/><a href="SYS_FlowEventList.html#2029">SYS_FlowEventList#2029</a>
+          <br/><a href="SYS_FlowEventList.html#2031">SYS_FlowEventList#2031</a>
+          <br/><a href="SYS_FlowEventList.html#2032">SYS_FlowEventList#2032</a>
+          <br/><a href="SYS_FlowEventList.html#2033">SYS_FlowEventList#2033</a>
+          <br/><a href="SYS_FlowEventList.html#2034">SYS_FlowEventList#2034</a>
+          <br/><a href="SYS_FlowEventList.html#2035">SYS_FlowEventList#2035</a>
+          <br/><a href="SYS_FlowEventList.html#2037">SYS_FlowEventList#2037</a>
+          <br/><a href="SYS_FlowEventList.html#2039">SYS_FlowEventList#2039</a>
+          <br/><a href="SYS_FlowEventList.html#2040">SYS_FlowEventList#2040</a>
+          <br/><a href="SYS_FlowEventList.html#2044">SYS_FlowEventList#2044</a>
+          <br/><a href="SYS_FlowEventList.html#2046">SYS_FlowEventList#2046</a>
+          <br/><a href="SYS_FlowEventList.html#2048">SYS_FlowEventList#2048</a>
+          <br/><a href="SYS_FlowEventList.html#2049">SYS_FlowEventList#2049</a>
+          <br/><a href="SYS_FlowEventList.html#2050">SYS_FlowEventList#2050</a>
+          <br/><a href="SYS_FlowEventList.html#2051">SYS_FlowEventList#2051</a>
+          <br/><a href="SYS_FlowEventList.html#2053">SYS_FlowEventList#2053</a>
+          <br/><a href="SYS_FlowEventList.html#2054">SYS_FlowEventList#2054</a>
+          <br/><a href="SYS_FlowEventList.html#2081">SYS_FlowEventList#2081</a>
+        </details>
+      </td>
+      <td>&lt;2F874414&gt;</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td>
+        <details>
+          <summary>4 refs</summary>
+               <a href="SYS_FlowEventList.html#1684">SYS_FlowEventList#1684</a>
+          <br/><a href="SYS_FlowEventList.html#2026">SYS_FlowEventList#2026</a>
+          <br/><a href="SYS_FlowEventList.html#2030">SYS_FlowEventList#2030</a>
+          <br/><a href="SYS_FlowEventList.html#2047">SYS_FlowEventList#2047</a>
+        </details>
+      </td>
+      <td>&lt;A5EF4FB7&gt;</td>
+      <td>3</td>
+      <td>0</td>
+      <td>25</td>
+      <td>0</td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="SYS_FlowEventList.html#2036">SYS_FlowEventList#2036</a>
+        </details>
+      </td>
+      <td>&lt;BD051261&gt;</td>
+      <td>1</td>
+      <td>39</td>
+      <td>25</td>
+      <td>0</td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td>
+        <details>
+          <summary>4 refs</summary>
+               <a href="SYS_FlowEventList.html#2024">SYS_FlowEventList#2024</a>
+          <br/><a href="SYS_FlowEventList.html#2038">SYS_FlowEventList#2038</a>
+          <br/><a href="SYS_FlowEventList.html#2045">SYS_FlowEventList#2045</a>
+          <br/><a href="SYS_FlowEventList.html#2052">SYS_FlowEventList#2052</a>
+        </details>
+      </td>
+      <td>&lt;4CE32573&gt;</td>
+      <td>3</td>
+      <td>0</td>
+      <td>50</td>
+      <td>0</td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="SYS_FlowEventList.html#2028">SYS_FlowEventList#2028</a>
+        </details>
+      </td>
+      <td>&lt;BC712949&gt;</td>
+      <td>1</td>
+      <td>38</td>
+      <td>50</td>
+      <td>1</td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>&lt;0432F0D4&gt;</td>
+      <td>1</td>
+      <td>39</td>
+      <td>50</td>
+      <td>0</td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="SYS_FlowEventList.html#1694">SYS_FlowEventList#1694</a>
+        </details>
+      </td>
+      <td>&lt;7CE8C647&gt;</td>
+      <td>3</td>
+      <td>0</td>
+      <td>75</td>
+      <td>0</td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="SYS_FlowEventList.html#1706">SYS_FlowEventList#1706</a>
+        </details>
+      </td>
+      <td>&lt;300CA903&gt;</td>
+      <td>1</td>
+      <td>40</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </table>
+</body>
+</html>
