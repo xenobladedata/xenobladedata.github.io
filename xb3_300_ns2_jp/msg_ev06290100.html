@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>msg_ev06290100</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>msg_ev06290100</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 0)">style</th>
+      <th onclick="sortColumn(this, 4, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>ev06290100_0010</td>
+      <td>124</td>
+      <td>[ML:undisp <span class="nobr">]ぐわぁっ！</span></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>ev06290100_0020</td>
+      <td>124</td>
+      <td>[ML:undisp <span class="nobr">]ぐっ[ML:line</span> len=1 ]　<span class="nobr">くくっ！</span></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>ev06290100_0030</td>
+      <td>124</td>
+      <td><span class="nobr">こ</span>　<span class="nobr">この俺が[ML:line</span> len=1]</td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>ev06290100_0040</td>
+      <td>124</td>
+      <td><span class="nobr">ありえねぇ</span></td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>ev06290100_0045</td>
+      <td>124</td>
+      <td><span class="nobr">ある訳がねぇ</span></td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>ev06290100_0050</td>
+      <td>124</td>
+      <td><span class="nobr">メビウスのディーだぞ？</span></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>ev06290100_0055</td>
+      <td>124</td>
+      <td><span class="nobr">黒焔のディルク様だぞ</span></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>ev06290100_0060</td>
+      <td>124</td>
+      <td><span class="nobr">その俺が</span>　<span class="nobr">こんな半端モン共に</span></td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>ev06290100_0070</td>
+      <td>124</td>
+      <td><span class="nobr">黒焔のディルク[ML:line</span> len=1]</td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>ev06290100_0080</td>
+      <td>124</td>
+      <td><span class="nobr">知ってるのか？</span></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>ev06290100_0090</td>
+      <td>124</td>
+      <td><span class="nobr">教本で読んだことがある</span></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>ev06290100_0095</td>
+      <td>124</td>
+      <td><span class="nobr">遥か昔</span>　<span class="nobr">アグヌスにいたという狂兵士</span></td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>ev06290100_0100</td>
+      <td>124</td>
+      <td><span class="nobr">ブレイドでは命を奪わず[ML:line</span> len=1]</td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>ev06290100_0110</td>
+      <td>124</td>
+      <td><span class="nobr">鉤爪状の実剣で敵の首を刎ね</span></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>ev06290100_0115</td>
+      <td>124</td>
+      <td><span class="nobr">持ち帰りコレクションしていたという</span></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>ev06290100_0120</td>
+      <td>124</td>
+      <td><span class="nobr">それがあいつの正体[ML:line</span> len=1]</td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>ev06290100_0130</td>
+      <td>124</td>
+      <td>[ML:undisp <span class="nobr">]ちっ[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>ev06290100_0133</td>
+      <td>124</td>
+      <td><span class="nobr">てめぇが原因か？</span></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>ev06290100_0136</td>
+      <td>124</td>
+      <td><span class="nobr">ジェイ？</span></td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>ev06290100_0140</td>
+      <td>124</td>
+      <td><span class="nobr">何やってやがんだ</span></td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>ev06290100_0145</td>
+      <td>124</td>
+      <td><span class="nobr">てめぇから力が来なけりゃ</span><br /><span class="nobr">勝てねぇだろうがよ</span></td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>ev06290100_0150</td>
+      <td>124</td>
+      <td><span class="nobr">このお荷物がっ</span><br /><span class="nobr">さっさと寄こしやがれ</span></td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>ev06290100_0160</td>
+      <td>124</td>
+      <td><span class="nobr">お荷物[ML:line</span> len=1]</td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>ev06290100_0170</td>
+      <td>124</td>
+      <td><span class="nobr">ああそうだよ</span></td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>ev06290100_0175</td>
+      <td>124</td>
+      <td><span class="nobr">だから寄こしゃいいんだ</span>　<span class="nobr">この俺に</span></td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>ev06290100_9010</td>
+      <td>124</td>
+      <td><span class="nobr">なれたんだよ</span>　<span class="nobr">ヨラン</span></td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>ev06290100_9015</td>
+      <td>124</td>
+      <td><span class="nobr">君は</span>　“<span class="nobr">本当の鳥</span>”<span class="nobr">に</span></td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>ev06290100_9020</td>
+      <td>124</td>
+      <td><span class="nobr">だから言える</span></td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>ev06290100_9025</td>
+      <td>124</td>
+      <td><span class="nobr">ヨラン</span>　<span class="nobr">君は[ML:line</span> len=1]</td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>ev06290100_9030</td>
+      <td>124</td>
+      <td><span class="nobr">一つじゃない</span></td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>ev06290100_0180</td>
+      <td>124</td>
+      <td><span class="nobr">もう一つの</span>　<span class="nobr">ボク[ML:line</span> len=1]</td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>ev06290100_0190</td>
+      <td>124</td>
+      <td><span class="nobr">こっ</span>　<span class="nobr">これは！？</span></td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>ev06290100_0200</td>
+      <td>124</td>
+      <td>[ML:undisp <span class="nobr">]はっ！</span></td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>ev06290100_0210</td>
+      <td>124</td>
+      <td><span class="nobr">よぉしっ</span>　<span class="nobr">これだよこれえっ</span></td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>ev06290100_0220</td>
+      <td>124</td>
+      <td><span class="nobr">この力さえありゃ</span>　<span class="nobr">あんな連中[ML:line</span> len=1]</td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>ev06290100_0230</td>
+      <td>124</td>
+      <td><span class="nobr">お[ML:line</span> len=1 ]　<span class="nobr">おい</span>　<span class="nobr">もう充分だ</span></td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>ev06290100_0235</td>
+      <td>124</td>
+      <td><span class="nobr">こんだけありゃあいつらを[ML:line</span> len=1]</td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>ev06290100_0240</td>
+      <td>124</td>
+      <td><span class="nobr">おいっ</span>　<span class="nobr">聞いてんのか！？</span>　<span class="nobr">ジェイ</span></td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>ev06290100_0250</td>
+      <td>124</td>
+      <td><span class="nobr">黒い霧</span></td>
+    </tr>
+    <tr id="40">
+      <td class="side">40</td>
+      <td></td>
+      <td>ev06290100_0260</td>
+      <td>124</td>
+      <td><span class="nobr">やっぱり</span></td>
+    </tr>
+    <tr id="41">
+      <td class="side">41</td>
+      <td></td>
+      <td>ev06290100_0270</td>
+      <td>124</td>
+      <td><span class="nobr">まさか</span>　<span class="nobr">ヨランか</span></td>
+    </tr>
+    <tr id="42">
+      <td class="side">42</td>
+      <td></td>
+      <td>ev06290100_0280</td>
+      <td>124</td>
+      <td><span class="nobr">やめろ</span>　<span class="nobr">ヨラン</span></td>
+    </tr>
+    <tr id="43">
+      <td class="side">43</td>
+      <td></td>
+      <td>ev06290100_0285</td>
+      <td>124</td>
+      <td><span class="nobr">それ以上やったら君は</span></td>
+    </tr>
+    <tr id="44">
+      <td class="side">44</td>
+      <td></td>
+      <td>ev06290100_0290</td>
+      <td>124</td>
+      <td><span class="nobr">くっ[ML:line</span> len=1]　<span class="nobr">身体の自由が</span></td>
+    </tr>
+    <tr id="45">
+      <td class="side">45</td>
+      <td></td>
+      <td>ev06290100_0300</td>
+      <td>124</td>
+      <td><span class="nobr">やっやめろ</span>　<span class="nobr">ジェイ</span></td>
+    </tr>
+    <tr id="46">
+      <td class="side">46</td>
+      <td></td>
+      <td>ev06290100_0310</td>
+      <td>124</td>
+      <td><span class="nobr">イ</span>　<span class="nobr">インタリンク解除だ</span></td>
+    </tr>
+    <tr id="47">
+      <td class="side">47</td>
+      <td></td>
+      <td>ev06290100_0315</td>
+      <td>124</td>
+      <td><span class="nobr">とっとと解除しやがれ</span></td>
+    </tr>
+    <tr id="48">
+      <td class="side">48</td>
+      <td></td>
+      <td>ev06290100_0320</td>
+      <td>124</td>
+      <td>[ML:line <span class="nobr">len=1]だめだよ</span></td>
+    </tr>
+    <tr id="49">
+      <td class="side">49</td>
+      <td></td>
+      <td>ev06290100_0325</td>
+      <td>124</td>
+      <td><span class="nobr">決めたんだ</span></td>
+    </tr>
+    <tr id="50">
+      <td class="side">50</td>
+      <td></td>
+      <td>ev06290100_0330</td>
+      <td>124</td>
+      <td><span class="nobr">ボクは選ぶ</span></td>
+    </tr>
+    <tr id="51">
+      <td class="side">51</td>
+      <td></td>
+      <td>ev06290100_0335</td>
+      <td>124</td>
+      <td><span class="nobr">もう一つのボクを</span></td>
+    </tr>
+    <tr id="52">
+      <td class="side">52</td>
+      <td></td>
+      <td>ev06290100_0340</td>
+      <td>124</td>
+      <td><span class="nobr">ヨラン</span></td>
+    </tr>
+    <tr id="53">
+      <td class="side">53</td>
+      <td></td>
+      <td>ev06290100_0350</td>
+      <td>124</td>
+      <td><span class="nobr">これがボクだ</span></td>
+    </tr>
+    <tr id="54">
+      <td class="side">54</td>
+      <td></td>
+      <td>ev06290100_0360</td>
+      <td>124</td>
+      <td><span class="nobr">だよね？</span></td>
+    </tr>
+    <tr id="55">
+      <td class="side">55</td>
+      <td></td>
+      <td>ev06290100_0363</td>
+      <td>124</td>
+      <td><span class="nobr">ノア</span>　<span class="nobr">ユーニ[ML:line</span> len=1]</td>
+    </tr>
+    <tr id="56">
+      <td class="side">56</td>
+      <td></td>
+      <td>ev06290100_0366</td>
+      <td>124</td>
+      <td><span class="nobr">ランツ</span></td>
+    </tr>
+    <tr id="57">
+      <td class="side">57</td>
+      <td></td>
+      <td>ev06290100_0370</td>
+      <td>124</td>
+      <td><span class="nobr">ジェイ</span>　<span class="nobr">やめ[ML:line</span> len=1]</td>
+    </tr>
+    <tr id="58">
+      <td class="side">58</td>
+      <td></td>
+      <td>ev06290100_0380</td>
+      <td>124</td>
+      <td>[ML:undisp <span class="nobr">]ああああああああああ！！</span></td>
+    </tr>
+    <tr id="59">
+      <td class="side">59</td>
+      <td></td>
+      <td>ev06290100_0390</td>
+      <td>124</td>
+      <td><span class="nobr">ここで消えたら俺は</span></td>
+    </tr>
+    <tr id="60">
+      <td class="side">60</td>
+      <td></td>
+      <td>ev06290100_0395</td>
+      <td>124</td>
+      <td><span class="nobr">俺はぁぁぁっ</span></td>
+    </tr>
+    <tr id="61">
+      <td class="side">61</td>
+      <td></td>
+      <td>ev06290100_9040</td>
+      <td>124</td>
+      <td><span class="nobr">馬鹿野郎[ML:line</span> len=1]</td>
+    </tr>
+    <tr id="62">
+      <td class="side">62</td>
+      <td></td>
+      <td>ev06290100_9050</td>
+      <td>124</td>
+      <td><span class="nobr">人に気を遣いすぎなんだよ</span>　<span class="nobr">お前は</span></td>
+    </tr>
+    <tr id="63">
+      <td class="side">63</td>
+      <td></td>
+      <td>ev06290100_9060</td>
+      <td>124</td>
+      <td><span class="nobr">もっと自由に</span>　<span class="nobr">好きにして良かったんだぜ？</span></td>
+    </tr>
+    <tr id="64">
+      <td class="side">64</td>
+      <td></td>
+      <td>ev06290100_9070</td>
+      <td>124</td>
+      <td><span class="nobr">そんなことする余裕もないくらいの</span><br /><span class="nobr">剣幕だったくせに</span></td>
+    </tr>
+    <tr id="65">
+      <td class="side">65</td>
+      <td></td>
+      <td>ev06290100_9080</td>
+      <td>124</td>
+      <td><span class="nobr">ちがいねぇ</span></td>
+    </tr>
+    <tr id="66">
+      <td class="side">66</td>
+      <td></td>
+      <td>ev06290100_9090</td>
+      <td>124</td>
+      <td>[ML:line <span class="nobr">len=1]すまなかったな</span>　<span class="nobr">ヨラン</span></td>
+    </tr>
+    <tr id="67">
+      <td class="side">67</td>
+      <td></td>
+      <td>ev06290100_9100</td>
+      <td>124</td>
+      <td><span class="nobr">もし[ML:line</span> len=1]　<span class="nobr">また逢えたら[ML:line</span> len=1]</td>
+    </tr>
+    <tr id="68">
+      <td class="side">68</td>
+      <td></td>
+      <td>ev06290100_9110</td>
+      <td>124</td>
+      <td><span class="nobr">ああ</span></td>
+    </tr>
+    <tr id="69">
+      <td class="side">69</td>
+      <td></td>
+      <td>ev06290100_9120</td>
+      <td>124</td>
+      <td><span class="nobr">次こそ</span></td>
+    </tr>
+    <tr id="70">
+      <td class="side">70</td>
+      <td></td>
+      <td>ev06290100_9130</td>
+      <td>124</td>
+      <td><span class="nobr">勝とうな[ML:line</span> len=1]</td>
+    </tr>
+  </table>
+</body>
+</html>

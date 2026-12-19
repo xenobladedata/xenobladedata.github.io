@@ -1,0 +1,748 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>msg_tq012504f</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>msg_tq012504f</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 2)">talker</th>
+      <th onclick="sortColumn(this, 4, 0)">talkattr</th>
+      <th onclick="sortColumn(this, 5, 0)">talkattr2</th>
+      <th onclick="sortColumn(this, 6, 0)">talkattr3</th>
+      <th onclick="sortColumn(this, 7, 0)">style</th>
+      <th onclick="sortColumn(this, 8, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>tq012504_msg0001</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">何で逃げやがる！</span></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>tq012504_msg0002</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">いきなり襲われたら逃げるダロ！</span><br /><span class="nobr">怖いワ！</span></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>tq012504_msg0003</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">てめぇがでかいターキンだろ！</span></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>tq012504_msg0004</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">確かに[ML:line</span> ]</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>tq012504_msg0005</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">普通のターキンよりでかい</span>……</td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>tq012504_msg0006</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">何なんだお前達</span>……<br /><span class="nobr">人のねぐらに土足で踏み込ンデ</span></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>tq012504_msg0007</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">忘れたとは言わせねぇぞ</span><br /><span class="nobr">うちの連中をボコボコにしたんだろ</span></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>tq012504_msg0008</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ええ</span>……　<span class="nobr">イチャモンですカ</span>……</td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>tq012504_msg0009</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">あぁ！？</span>　<span class="nobr">イチャモンだァ！？</span><br /><span class="nobr">てめぇが[ML:line</span> ]</td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>tq012504_msg0010</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">どこのニンゲンか知らんケド</span><br /><span class="nobr">おれは襲われたから追い払っただけダ</span></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>tq012504_msg0011</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">最近はこのあたりも争いばっかりダ</span><br /><span class="nobr">いい加減にしてほしい気持ちでいっぱいダ</span></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>tq012504_msg0012</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">兵士を見逃したとも聞いたが[ML:line</span> ]</td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>tq012504_msg0013</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">フン</span>　<span class="nobr">珍しいと言ってニンゲンは</span><br /><span class="nobr">捕獲しようとしたり攻撃してきたりスル</span></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>tq012504_msg0014</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">襲われたらやり返すが</span><br /><span class="nobr">戦意のない奴までは攻撃シナイ</span></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>tq012504_msg0015</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">人を見てやるかどうか決めるってか？</span></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>tq012504_msg0016</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">お前達もどうせそうなんダロ</span><br /><span class="nobr">暴力が生むのは暴力だけダ</span><br /><span class="nobr">だからおれも殴られたら殴るンダ</span></td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>tq012504_msg0017</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">何だと？</span>　<span class="nobr">てめぇいい度胸してやがんな！</span></td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>tq012504_msg0018</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">まぁ待てゴンドウ</span><br /><span class="nobr">話が通じない訳じゃないんだ</span></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>tq012504_msg0019</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ちっ</span>……</td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>tq012504_msg0020</td>
+      <td>2</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">それで</span>……　<span class="nobr">あなたは</span><br /><span class="nobr">どうしてこんな所に？</span></td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>tq012504_msg0021</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">大したことじゃナイ</span><br /><span class="nobr">他の連中と折り合いがつかなかったから</span><br /><span class="nobr">住みやすい場所を探しているだけダ</span></td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>tq012504_msg0022</td>
+      <td>6</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">住みやすい場所？</span></td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>tq012504_msg0023</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そうダ</span></td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>tq012504_msg0024</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">おれも一人じゃナイ</span><br /><span class="nobr">お前達と一緒ダ</span></td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>tq012504_msg0025</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">一人じゃない？</span><br /><span class="nobr">てめぇまさか徒党組んで</span><br /><span class="nobr">アタシ達を襲おうって腹じゃ[ML:line</span> ]</td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>tq012504_msg0026</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">お前達とは違ウ</span><br /><span class="nobr">おれは戦う時は一人ダ</span></td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>tq012504_msg0027</td>
+      <td>2</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">その[ML:line</span> ]　<span class="nobr">一人じゃないっていうのは</span>……</td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>tq012504_msg0028</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">こど[ML:line</span> ]　<span class="nobr">も</span>……？</td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>tq012504_msg0029</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">おれの子ダ</span><br /><span class="nobr">こいつらがいるカラ</span><br /><span class="nobr">おれは住みやすい場所を探してイル</span></td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>tq012504_msg0030</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>…………</td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>tq012504_msg0031</td>
+      <td>6</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そうなんだ</span>……</td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>tq012504_msg0032</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">だから襲ってくるナラ</span><br /><span class="nobr">おれも戦わなきゃならナイ</span></td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>tq012504_msg0033</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ニンゲンはよく鳥見知りをするからナ</span><br /><span class="nobr">話しかけようにも逃げられちゃかなわン</span></td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>tq012504_msg0034</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">何かよくわかんねーけど</span><br /><span class="nobr">あんたも大変だったんだな</span></td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>tq012504_msg0035</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">大変ダ</span>　<span class="nobr">隣人トラブルもあるし</span><br /><span class="nobr">食べ物にも困ってイル</span></td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>tq012504_msg0036</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そろそろまた引っ越しをするつもりダ</span><br /><span class="nobr">ニンゲンのいない場所で</span><br /><span class="nobr">食べ物が豊富な所ニ</span></td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>tq012504_msg0037</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">何だ</span>　<span class="nobr">食い物がねぇのか</span></td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>tq012504_msg0038</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そうダ</span>　<span class="nobr">おれはグルメだからナ</span></td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>tq012504_msg0039</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">お前の都合かよ！</span></td>
+    </tr>
+    <tr id="40">
+      <td class="side">40</td>
+      <td></td>
+      <td>tq012504_msg0040</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">というのは冗談ダ</span><br /><span class="nobr">おれの子供達に食わせるために</span><br /><span class="nobr">もっと食料が豊富な場所に引っ越したいンダ</span></td>
+    </tr>
+    <tr id="41">
+      <td class="side">41</td>
+      <td></td>
+      <td>tq012504_msg0041</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ついさっきも</span><br /><span class="nobr">食べ物を取りに行こうとしたんダ</span></td>
+    </tr>
+    <tr id="42">
+      <td class="side">42</td>
+      <td></td>
+      <td>tq012504_msg0042</td>
+      <td>2</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">もしかして私達に会って[ML:line</span> ]</td>
+    </tr>
+    <tr id="43">
+      <td class="side">43</td>
+      <td></td>
+      <td>tq012504_msg0043</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そうダ</span>　<span class="nobr">追いかけられタ</span><br /><span class="nobr">ニンゲンはターキンを見たら</span><br /><span class="nobr">追いかける習性でもあるノカ？</span>　<span class="nobr">散々な日ダ</span></td>
+    </tr>
+    <tr id="44">
+      <td class="side">44</td>
+      <td></td>
+      <td>tq012504_msg0044</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">その飯がありゃあ</span><br /><span class="nobr">引っ越せるってのか？</span></td>
+    </tr>
+    <tr id="45">
+      <td class="side">45</td>
+      <td></td>
+      <td>tq012504_msg0045</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">当面の食料さえあれば</span><br /><span class="nobr">ここからも離れられル</span></td>
+    </tr>
+    <tr id="46">
+      <td class="side">46</td>
+      <td></td>
+      <td>tq012504_msg0046</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">だがこのあたりはモンスターも人も多い</span>……<br /><span class="nobr">引っ越しには時間もかかるだろウ</span></td>
+    </tr>
+    <tr id="47">
+      <td class="side">47</td>
+      <td></td>
+      <td>tq012504_msg0047</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>…………</td>
+    </tr>
+    <tr id="48">
+      <td class="side">48</td>
+      <td></td>
+      <td>tq012504_msg0048</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">仕方ねぇな</span><br /><span class="nobr">アタシが飯をとってきてやる</span></td>
+    </tr>
+    <tr id="49">
+      <td class="side">49</td>
+      <td></td>
+      <td>tq012504_msg0049</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">このあたりだと[ML:line</span> ]<br /><span class="nobr">ジューシートマトとデンキノコがありゃ十分だろ</span></td>
+    </tr>
+    <tr id="50">
+      <td class="side">50</td>
+      <td></td>
+      <td>tq012504_msg0050</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ゴンドウ？</span></td>
+    </tr>
+    <tr id="51">
+      <td class="side">51</td>
+      <td></td>
+      <td>tq012504_msg0051</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">それまでに引っ越しの準備を終わらせとけ</span><br /><span class="nobr">そこのガキと一緒にな</span></td>
+    </tr>
+    <tr id="52">
+      <td class="side">52</td>
+      <td></td>
+      <td>tq012504_msg0052</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">話せるニンゲンがいるんダナ</span><br /><span class="nobr">少しは見直したゾ</span></td>
+    </tr>
+    <tr id="53">
+      <td class="side">53</td>
+      <td></td>
+      <td>tq012504_msg0053</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">あとネジマキウドも10個持ってきてクレ</span></td>
+    </tr>
+    <tr id="54">
+      <td class="side">54</td>
+      <td></td>
+      <td>tq012504_msg0054</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">上から目線で何贅沢言ってやがる</span><br /><span class="nobr">元はてめぇが招いたことじゃねーか</span></td>
+    </tr>
+    <tr id="55">
+      <td class="side">55</td>
+      <td></td>
+      <td>tq012504_msg0055</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ほんとに行くのかよ？</span></td>
+    </tr>
+    <tr id="56">
+      <td class="side">56</td>
+      <td></td>
+      <td>tq012504_msg0056</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">こいつも何か考えがあってのことなんだろ</span><br /><span class="nobr">付き合ってやるぜ</span></td>
+    </tr>
+    <tr id="57">
+      <td class="side">57</td>
+      <td></td>
+      <td>tq012504_msg0057</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">悪くねぇ判断だぜ</span>　<span class="nobr">でかいの</span><br /><span class="nobr">そういうのは嫌いじゃねぇ</span></td>
+    </tr>
+    <tr id="58">
+      <td class="side">58</td>
+      <td></td>
+      <td>tq012504_msg0058</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">はっ</span>　<span class="nobr">言ってろ</span></td>
+    </tr>
+    <tr id="59">
+      <td class="side">59</td>
+      <td></td>
+      <td>tq012504_msg0059</td>
+      <td>ac1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">すまないナ</span>　<span class="nobr">ニンゲン</span><br /><span class="nobr">助かる</span></td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>msg_nq230100s</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>msg_nq230100s</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 2)">talker</th>
+      <th onclick="sortColumn(this, 4, 0)">talkattr</th>
+      <th onclick="sortColumn(this, 5, 0)">talkattr2</th>
+      <th onclick="sortColumn(this, 6, 0)">talkattr3</th>
+      <th onclick="sortColumn(this, 7, 0)">style</th>
+      <th onclick="sortColumn(this, 8, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>nq230100_msg0001</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">アシェラ</span>　<span class="nobr">コロニー11は</span><br /><span class="nobr">これからどうするんだ？</span></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>nq230100_msg0002</td>
+      <td>M</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ん？</span>　<span class="nobr">何故私に聞くのかな？</span></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>nq230100_msg0003</td>
+      <td>3</td>
+      <td>0x8198</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">何トボけたこと言ってんだよ</span>……<br /><span class="nobr">お前のコロニーだろうが</span></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>nq230100_msg0004</td>
+      <td>M</td>
+      <td>0x8198</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">いやいや</span>　<span class="nobr">今となっては</span><br />“<span class="nobr">君達の</span>” <span class="nobr">コロニーじゃないか</span></td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>nq230100_msg0005</td>
+      <td>3</td>
+      <td>0x8178</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">はあ？</span><br /><span class="nobr">いやいや</span>　<span class="nobr">何でそうなる？</span></td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>nq230100_msg0006</td>
+      <td>M</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そりゃあ</span>　<span class="nobr">コロニー11は</span><br /><span class="nobr">反逆者ウロボロスによって</span><br /><span class="nobr">完膚なきまでに打ちのめされたんだ</span></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>nq230100_msg0007</td>
+      <td>M</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">勝者は敗者のすべてを支配する権利がある</span><br />[ML:line <span class="nobr">]ということで</span><br /><span class="nobr">コロニー11は君達のものさ</span></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>nq230100_msg0008</td>
+      <td>2</td>
+      <td>0x8150</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">あの時はアシェラも</span><br /><span class="nobr">一緒だったと思うんだけど</span>……</td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>nq230100_msg0009</td>
+      <td>5</td>
+      <td>0x8148</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ま</span>　<span class="nobr">軍務長本人がいいって言うなら</span><br /><span class="nobr">いいんじゃねぇか？</span></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>nq230100_msg0010</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">僕達の味方は限られている</span><br /><span class="nobr">協力してくれる分には有り難い</span></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>nq230100_msg0011</td>
+      <td>M</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">おっと</span>　<span class="nobr">言い忘れてたけど[ML:line</span> ]</td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>nq230100_msg0012</td>
+      <td>M</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ウチの連中は</span><br /><span class="nobr">とにかく好き勝手する輩ばかりだから</span><br /><span class="nobr">取り扱いには注意したほうがいい</span></td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>nq230100_msg0013</td>
+      <td>M</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">私は君達を気に入っているけど</span><br /><span class="nobr">彼らがそうとは限らないからね</span></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>nq230100_msg0014</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">だったらアシェラから伝えてくれよ</span><br /><span class="nobr">アタシらに協力するようにってさ</span></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>nq230100_msg0015</td>
+      <td>M</td>
+      <td>0x8148</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">素直に聞くと思うかい？</span><br /><span class="nobr">隙あらば私を討とうとした連中だぜ？</span></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>nq230100_msg0016</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x30004081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">それもそうか[ML:line</span> ]　<span class="nobr">って</span><br /><span class="nobr">じゃあ</span>　<span class="nobr">どうしろってんだよ！</span></td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>nq230100_msg0017</td>
+      <td>M</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ふむ</span>……　<span class="nobr">ならば元軍務長として</span><br /><span class="nobr">ひとつ助言を授けよう</span></td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>nq230100_msg0018</td>
+      <td>M</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">まずコロニー11には</span><br /><span class="nobr">通称</span> “<span class="nobr">三羽烏</span>” <span class="nobr">と呼ばれる</span><br /><span class="nobr">三人の上級兵士がいる</span></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>nq230100_msg0019</td>
+      <td>6</td>
+      <td>0x8178</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">さんばがらす？</span></td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>nq230100_msg0020</td>
+      <td>M</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">覚えてないかな</span><br /><span class="nobr">イクシア大橋の上で戦ったろう？</span></td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>nq230100_msg0021</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">ああ！</span>　<span class="nobr">あいつらか！</span><br /><span class="nobr">確か名前は[ML:line</span> ]</td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>nq230100_msg0022</td>
+      <td>M</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>“<span class="nobr">鋭鋒のツォーレン</span>”<br />“<span class="nobr">猛鷹のイゼル</span>”<br />“<span class="nobr">不撓のクラッド</span>”</td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>nq230100_msg0023</td>
+      <td>M</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">コロニー11を構成する三部隊は</span><br /><span class="nobr">隊長格である彼らが仕切ってる</span><br /><span class="nobr">言わばコロニーの柱だね</span></td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>nq230100_msg0024</td>
+      <td>M</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">連中さえ手懐けられれば</span><br /><span class="nobr">もうコロニー全体を支配したも同然さ</span></td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>nq230100_msg0025</td>
+      <td>5</td>
+      <td>0x8178</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">言うのは簡単だが</span><br /><span class="nobr">手懐けるってどうすりゃいいんだ？</span></td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>nq230100_msg0026</td>
+      <td>M</td>
+      <td>0x8190</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">はてさて</span>　<span class="nobr">どうしたものかねぇ</span><br />……<span class="nobr">ちなみに私は</span><br /><span class="nobr">三人諸共ブチのめして従わせたけど</span></td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>nq230100_msg0027</td>
+      <td>3</td>
+      <td>0x8178</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">そんなだから</span><br /><span class="nobr">身内に命を狙われるんだぞ</span></td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>nq230100_msg0028</td>
+      <td>M</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">でも君達なら</span>　<span class="nobr">もっとスマートに</span><br /><span class="nobr">いけるんじゃないかな</span></td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>nq230100_msg0029</td>
+      <td>M</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">たとえば</span>　<span class="nobr">そう</span>……<br /><span class="nobr">三人にまつわる情報を集めたりとか</span><br /><span class="nobr">敵を知るにはまず味方からって言うだろ？</span></td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>nq230100_msg0030</td>
+      <td>6</td>
+      <td>0x8150</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">な</span>　<span class="nobr">なるほど</span>……？</td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>nq230100_msg0031</td>
+      <td>M</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">曲者しかいないコロニーだけど</span><br /><span class="nobr">兵士としては精鋭中の精鋭だ</span><br />……<span class="nobr">無論</span>　<span class="nobr">私程じゃないが</span></td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>nq230100_msg0032</td>
+      <td>M</td>
+      <td>0x8198</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">引き込んで損はないと思うぜ？</span><br /><span class="nobr">味方は多いに限る[ML:line</span> ]　<span class="nobr">そうだろう？</span></td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>nq230100_msg0033</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">確かにそうだけど</span>……<br /><span class="nobr">まぁ</span>　<span class="nobr">考えておくよ</span></td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>nq230100_msg0034</td>
+      <td>M</td>
+      <td>0x8198</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">考える</span>　<span class="nobr">ねぇ</span>……<br /><span class="nobr">あまり悠長にしてられないかもよ？</span></td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>nq230100_msg0035</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">どういう意味だよ</span>　<span class="nobr">それ？</span></td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>nq230100_msg0036</td>
+      <td>M</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x4B0</td>
+      <td>126</td>
+      <td><span class="nobr">連中</span>　<span class="nobr">放っておくと手当たり次第に</span><br /><span class="nobr">戦いを吹っ掛けるかもしれないから[ML:line</span> ]</td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>nq230100_msg0037</td>
+      <td>M</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">余所様の迷惑になる前に</span><br /><span class="nobr">早めに何とかしたほうがいいってことさ</span></td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>nq230100_msg0038</td>
+      <td>3</td>
+      <td>0x8178</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">厄介事しかないな</span><br /><span class="nobr">お前んとこのコロニー</span></td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>nq230100_msg0039</td>
+      <td>M</td>
+      <td>0x8180</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ははは</span>　<span class="nobr">いや～</span>　<span class="nobr">ほんとにね</span><br /><span class="nobr">まっ</span>　<span class="nobr">頑張っておくれよ</span></td>
+    </tr>
+  </table>
+</body>
+</html>

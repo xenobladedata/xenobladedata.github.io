@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>msg_nq020308f</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>msg_nq020308f</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 2)">talker</th>
+      <th onclick="sortColumn(this, 4, 0)">talkattr</th>
+      <th onclick="sortColumn(this, 5, 0)">talkattr2</th>
+      <th onclick="sortColumn(this, 6, 0)">talkattr3</th>
+      <th onclick="sortColumn(this, 7, 0)">style</th>
+      <th onclick="sortColumn(this, 8, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>nq020308_msg0001</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>[ML:line <span class="nobr">]この教導を</span>　<span class="nobr">ぜひあの者達にも</span><br /><span class="nobr">受けさせたいものですね</span></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>nq020308_msg0002</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">あの者達</span>……　<span class="nobr">とは？</span></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>nq020308_msg0003</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">キリエやフツですよ</span></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>nq020308_msg0004</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">おとなしく椅子の上にも</span><br /><span class="nobr">座っていられない</span>……</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>nq020308_msg0005</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">力や運任せでは</span><br /><span class="nobr">乗り越えられない戦況があることを</span><br /><span class="nobr">もっと学ぶべきなのです</span></td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>nq020308_msg0006</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">彼らの軽率な行動がシドウ軍務長の名に</span><br /><span class="nobr">傷をつけないとも限りませんし</span></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>nq020308_msg0007</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そもそも</span>　<span class="nobr">フツにいたっては</span><br /><span class="nobr">平時よりシドウ軍務長に対する</span><br /><span class="nobr">敬意が感じられません</span></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>nq020308_msg0008</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">あれで同じ小隊長とは到底[ML:line</span> ]</td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>nq020308_msg0009</td>
+      <td>dY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">アシハラ</span>　<span class="nobr">それよりも先に</span><br /><span class="nobr">言わなくてはならないことがあるのでは？</span></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>nq020308_msg0010</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">失礼しました</span><br /><span class="nobr">あなたの言う通りですね</span>　<span class="nobr">オミナ</span></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>nq020308_msg0011</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ノアさんでしたか？</span></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>nq020308_msg0012</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">これではっきりしましたね</span><br /><span class="nobr">何か申し開きはありますか？</span></td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>nq020308_msg0013</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">いや</span>……　<span class="nobr">負けを認めるよ</span><br /><span class="nobr">俺が君達にどうこう言う資格は[ML:line</span> ]</td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>nq020308_msg0014</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">アシハラ</span>　<span class="nobr">たとえノアが勝負に</span><br /><span class="nobr">勝ったとしても[ML:line</span> ]</td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>nq020308_msg0015</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">君はケヴェスを</span><br /><span class="nobr">信用しなかっただろう</span>　<span class="nobr">違うか？</span></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>nq020308_msg0016</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">おっしゃるとおりです</span><br /><span class="nobr">どんな結果であろうと</span><br /><span class="nobr">私の本心が覆ることはありません</span></td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>nq020308_msg0017</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">私にとっては最初から</span><br /><span class="nobr">この勝負に意味などなかったのですよ</span></td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>nq020308_msg0018</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">それでも君は勝負を受けてくれた</span><br /><span class="nobr">そのことに意味はあったと俺は思う</span></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>nq020308_msg0019</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">ずいぶんと楽観的ですね</span></td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>nq020308_msg0020</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">俺達に必要なのはさ</span><br /><span class="nobr">少しずつでも歩み寄ることなんだと思う</span></td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>nq020308_msg0021</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">こんな風に勝負したり</span>　<span class="nobr">本音を言ったり</span><br /><span class="nobr">どんな形でもいい</span></td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>nq020308_msg0022</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">大切なのはお互いを知ること[ML:line</span> ]<br /><span class="nobr">そこに意味があると俺は信じてる</span></td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>nq020308_msg0023</td>
+      <td>eY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">お互いを知る</span>……</td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>nq020308_msg0024</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">君達に危害を加えるつもりはないし</span><br /><span class="nobr">むしろ役に立てるように努力したい</span></td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>nq020308_msg0025</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">これが俺達の本当の気持ちだ</span></td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>nq020308_msg0026</td>
+      <td>dY1</td>
+      <td>0x8100</td>
+      <td>0x10004081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>…………</td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>nq020308_msg0027</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">そこまで言うのでしたら</span><br /><span class="nobr">今の言葉が本心であると</span><br /><span class="nobr">証明してください</span></td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>nq020308_msg0028</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">証明</span>……？</td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>nq020308_msg0029</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">相応の責任を持って</span><br /><span class="nobr">兵士達と向き合っていただきたい</span><br />[ML:line <span class="nobr">]ということです</span></td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>nq020308_msg0030</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">それでひとまずは</span><br /><span class="nobr">私達の教導を受け持つことを認めましょう</span></td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>nq020308_msg0031</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x10004081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……！</td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>nq020308_msg0032</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ああ</span>　<span class="nobr">もちろんだ！</span><br /><span class="nobr">ありがとう</span>　<span class="nobr">アシハラ</span></td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>nq020308_msg0033</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">礼など不要です</span><br /><span class="nobr">勘違いしないでください</span></td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>nq020308_msg0034</td>
+      <td>cY1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">私はあくまで</span>　<span class="nobr">シドウ軍務長の意向を</span><br /><span class="nobr">尊重したに過ぎません</span></td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>18D9E310</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>18D9E310</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 0)">style</th>
+      <th onclick="sortColumn(this, 4, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>&lt;D0D38B70&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">怒るとパワーアップするモンスターを</span><br /><span class="nobr">知っているも？</span>　<span class="nobr">そうなったら</span><br /><span class="nobr">バーストコンボで頭を冷やしてあげるも！</span></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>&lt;B66E7AB4&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">コロニー９近くでレウニスを使った</span><br /><span class="nobr">モギ戦を開催するも</span>　<span class="nobr">レウニスの猛攻撃から</span><br /><span class="nobr">仲間を守る役目が重要になってくるも！</span></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>&lt;1CE95758&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">ネウス湖に巨大昆虫たちが発生したも！</span><br /><span class="nobr">赤い巨大モスーンはいや～なガスを吐くから</span><br /><span class="nobr">先に倒しちゃった方がよさそうも</span>……</td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>&lt;BF2EAA52&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">もも～！</span>　<span class="nobr">砂漠の亜人たちの音楽隊も～！</span><br /><span class="nobr">でも</span>　<span class="nobr">音色にうっとりしてたらイケナイも</span><br /><span class="nobr">親分のデッカイやつには気をつけても！</span></td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>&lt;E9C9F51C&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">ダイセンニンお気に入りのコンティ大瀑布に</span><br /><span class="nobr">体力ちゅーちゅーモンスターズが大集合も！</span><br /><span class="nobr">どんな戦いになるかワクワクするも！</span></td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>&lt;B7534AB9&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">黒き城を守護するクイーンガードが相手も！</span><br /><span class="nobr">カチコチの肉体と陣形がウリみたいも</span><br /><span class="nobr">周りの敵を倒して守りの要を弱体化させるも</span></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>&lt;9610F10B&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">海のみんなを港にご招待したも</span><br /><span class="nobr">潮のかおり</span>　<span class="nobr">波しぶき</span>　<span class="nobr">キミ達の光る汗！</span><br /><span class="nobr">アツく輝くバトルが見られそうも～！</span></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>&lt;0739AE36&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">キュートでプリチーなモンスターたちも！</span><br /><span class="nobr">なでなでしたくなるけど</span>　<span class="nobr">ここは我慢も</span><br /><span class="nobr">勝ったらダイセンニンをもふもふするも</span></td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>&lt;D6B320BE&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">インタリンクを長～～く続けられる</span><br /><span class="nobr">ユカイなチャレンジも！</span><br /><span class="nobr">ウロボロスのチカラが試されるも！</span></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>&lt;5BF99B1D&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">ナギリと二号に戦闘訓練をお願いしたも！</span><br /><span class="nobr">「動きを邪魔する役」「一気に仕留める役」</span><br /><span class="nobr">それぞれ役目があるみたいも</span>　<span class="nobr">手強そうも！</span></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>&lt;E926CC85&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">「白銀のエセル」「紅蓮のカムナビ」！</span><br /><span class="nobr">相手は好敵手同士のあの二人も！</span><br /><span class="nobr">インタリンク抜きでアツい拳を交えるも！</span></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>&lt;DE45B749&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">もも</span>……　<span class="nobr">なんだか落ち着かないも</span>……<br /><span class="nobr">メビウスはコワイも～</span>……　<span class="nobr">キミ達の活躍で</span><br /><span class="nobr">ダイセンニンを安心させてほしいも！</span></td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>&lt;8AFF3EDC&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">アーツをバンバン使えちゃう</span><br /><span class="nobr">ダイセンニン・フェスティバルの開催も！</span><br /><span class="nobr">ちなみに相手もバンバン使ってくるも！</span></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>&lt;C3727B52&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">いろんなモンスターの力を自分の技にして</span><br /><span class="nobr">カッコよく使いこなしてみてほしいも！</span><br /><span class="nobr">最後には</span>“<span class="nobr">あのヒト</span>”<span class="nobr">をお呼びしたも！</span></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>&lt;FD8CA9E2&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">フクザツな気持ちかもしれないけど</span><br /><span class="nobr">ダイセンニンはどうしてもこの戦いが</span><br /><span class="nobr">見たいんだも～～～</span>　<span class="nobr">許しても！</span></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>&lt;B7FF7501&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">タ</span>　<span class="nobr">タイヘンも</span>……！　<span class="nobr">コロニー5が</span><br /><span class="nobr">巨大ゴゴールたちに占拠されたも！</span><br /><span class="nobr">それにしてもでっかいも～</span></td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>&lt;E8300C23&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">ダイセンニンが三つのテーマを元に</span><br /><span class="nobr">それぞれ選んだ精鋭たちと真剣勝負も！</span><br /><span class="nobr">ももも～</span>　<span class="nobr">どんなテーマかわかるも～？</span></td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>&lt;48509AD2&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">アイオニオン最高峰のモンスターたち</span>……<br /><span class="nobr">胸がアツくなるも</span>　<span class="nobr">これが最後の試練も</span><br /><span class="nobr">目頭もアツくなってきたも</span>　<span class="nobr">ももももも～！</span></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>&lt;7C46A833&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">キミ達が外の世界でヒーローを仲間にすると</span><br /><span class="nobr">道中のショップでスカウトできるも</span><br /><span class="nobr">一緒に最後のステージまで勝ち進むも！</span></td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>&lt;3D0F4F96&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">中級からはハプニングとダイセンニンの</span><br /><span class="nobr">キマグレが道中で発生することがあるも！</span><br /><span class="nobr">キミ達の作戦と運</span>　<span class="nobr">どっちもが試されるも！</span></td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>&lt;F607E432&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">上級はさらに長～く険しい道のりになるも！</span><br /><span class="nobr">景品交換所でエンブレムを鍛えて</span><br /><span class="nobr">戦いを有利にするのがおススメも！</span></td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>&lt;26D2023A&gt;</td>
+      <td>79</td>
+      <td><span class="nobr">ダイセンニンの隠し玉は二人の伝説の英雄</span><br /><span class="nobr">とのアツアツなバトルも！</span>　<span class="nobr">攻守切り替えが</span><br /><span class="nobr">厄介だから見逃さないように注意するも！</span></td>
+    </tr>
+  </table>
+</body>
+</html>

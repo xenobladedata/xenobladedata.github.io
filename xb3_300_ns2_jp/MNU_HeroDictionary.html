@@ -1,0 +1,1488 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>MNU_HeroDictionary</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>MNU_HeroDictionary</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">ID</th>
+      <th onclick="sortColumn(this, 3, 2)">PcID</th>
+      <th onclick="sortColumn(this, 4, 2)">TalentID</th>
+      <th onclick="sortColumn(this, 5, 2)">CVName</th>
+      <th onclick="sortColumn(this, 6, 2)">field_251175EF</th>
+      <th onclick="sortColumn(this, 7, 2)">ArtistName</th>
+      <th onclick="sortColumn(this, 8, 2)">WeaponName</th>
+      <th onclick="sortColumn(this, 9, 2)">field_6413CE4F</th>
+      <th onclick="sortColumn(this, 10, 2)">WakeupCondition</th>
+      <th onclick="sortColumn(this, 11, 2)">WakeupQuest</th>
+      <th onclick="sortColumn(this, 12, 2)">field_3530020D</th>
+      <th onclick="sortColumn(this, 13, 2)">field_C65F4B14</th>
+      <th onclick="sortColumn(this, 14, 2)">Voice1</th>
+      <th onclick="sortColumn(this, 15, 2)">Voice2</th>
+      <th onclick="sortColumn(this, 16, 2)">Voice3</th>
+      <th onclick="sortColumn(this, 17, 2)">Voice4</th>
+      <th onclick="sortColumn(this, 18, 2)">ArtsVoice1</th>
+      <th onclick="sortColumn(this, 19, 2)">ArtsVoice2</th>
+      <th onclick="sortColumn(this, 20, 2)">ArtsVoice3</th>
+      <th onclick="sortColumn(this, 21, 2)">ArtsVoice4</th>
+      <th onclick="sortColumn(this, 22, 2)">ArtsVoice5</th>
+      <th onclick="sortColumn(this, 23, 2)">ArtsVoice6</th>
+      <th onclick="sortColumn(this, 24, 2)">Arts1</th>
+      <th onclick="sortColumn(this, 25, 2)">Arts2</th>
+      <th onclick="sortColumn(this, 26, 2)">Arts3</th>
+      <th onclick="sortColumn(this, 27, 2)">Arts4</th>
+      <th onclick="sortColumn(this, 28, 2)">Arts5</th>
+      <th onclick="sortColumn(this, 29, 2)">Arts6</th>
+      <th onclick="sortColumn(this, 30, 0)">IllustNo</th>
+      <th onclick="sortColumn(this, 31, 0)">IllustNum</th>
+      <th onclick="sortColumn(this, 32, 2)">Comment</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>&lt;B44FDD90&gt;</td>
+      <td><a href="CHR_PC.html#1"><span class="nobr">ノア</span></a></td>
+      <td><a href="BTL_Talent.html#1"><span class="nobr">ソードファイター</span></a></td>
+      <td><span class="nobr">新井</span> <span class="nobr">良平</span></td>
+      <td>Harry McEntire</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>1</td>
+      <td>2</td>
+      <td><a href="FLD_ConditionList.html#13610">13610</a></td>
+      <td><a href="QST_List.html#280"><span class="nobr">サイドストーリーノア</span></a></td>
+      <td><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">「サイドストーリーノア」を完了させる</span></td>
+      <td>001_101_01_02_ui</td>
+      <td>001_123_01_02_ui</td>
+      <td>001_130_04_01_ui</td>
+      <td>001_137_02_01_ui</td>
+      <td>001_125_01_05_ui</td>
+      <td>001_125_01_01_ui</td>
+      <td>001_125_01_02_ui</td>
+      <td>001_125_01_04_ui</td>
+      <td>001_125_01_03_ui</td>
+      <td>001_125_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#5"><span class="nobr">ソードストライク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#6"><span class="nobr">スラストエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#8"><span class="nobr">エアスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#17"><span class="nobr">エクシードバスター</span></a></td>
+      <td>1</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>&lt;9143DBF8&gt;</td>
+      <td><a href="CHR_PC.html#2"><span class="nobr">ミオ</span></a></td>
+      <td><a href="BTL_Talent.html#2"><span class="nobr">疾風士</span></a></td>
+      <td><span class="nobr">津田</span> <span class="nobr">美波</span></td>
+      <td>Aimee-Ffion Edwards</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>3</td>
+      <td>4</td>
+      <td><a href="FLD_ConditionList.html#13611">13611</a></td>
+      <td><a href="QST_List.html#230"><span class="nobr">サイドストーリーミオ</span></a></td>
+      <td><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">「サイドストーリーミオ」を完了させる</span></td>
+      <td>002_101_01_02_ui</td>
+      <td>002_130_04_01_ui</td>
+      <td>002_409_01_01_ui</td>
+      <td>002_137_02_01_ui</td>
+      <td>002_125_02_01_ui</td>
+      <td>002_125_02_03_ui</td>
+      <td>002_125_02_04_ui</td>
+      <td>002_125_02_05_ui</td>
+      <td>002_125_02_02_ui</td>
+      <td>002_125_02_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#25"><span class="nobr">バタフライエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#27"><span class="nobr">エアファング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#26"><span class="nobr">スピードスター</span></a></td>
+      <td><a href="BTL_Arts_PC.html#38"><span class="nobr">ジェミニストライク</span></a></td>
+      <td>2</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>&lt;A279ECF9&gt;</td>
+      <td><a href="CHR_PC.html#3"><span class="nobr">ユーニ</span></a></td>
+      <td><a href="BTL_Talent.html#3"><span class="nobr">メディックガンナー</span></a></td>
+      <td><span class="nobr">潘</span> <span class="nobr">めぐみ</span></td>
+      <td>Kitty Archer</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>5</td>
+      <td>6</td>
+      <td><a href="FLD_ConditionList.html#4370">4370</a></td>
+      <td><a href="QST_List.html#73"><span class="nobr">サイドストーリーユーニ</span></a></td>
+      <td><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">相談「フォーチュンクローバー」を行い</span><br /><span class="nobr">「サイドストーリーユーニ」を完了させる</span></td>
+      <td>003_117_01_01_ui</td>
+      <td>003_128_01_01_ui</td>
+      <td>003_326_02_03</td>
+      <td>003_104_03_01_ui</td>
+      <td>003_125_03_02_ui</td>
+      <td>003_125_03_03_ui</td>
+      <td>003_125_03_04_ui</td>
+      <td>003_125_03_05_ui</td>
+      <td>003_125_99_01_ui</td>
+      <td>003_125_03_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#45"><span class="nobr">ラウンドヒーリング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#46"><span class="nobr">パワーサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#43"><span class="nobr">ボルテックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#54"><span class="nobr">ヒーリングサークル</span></a></td>
+      <td>3</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>&lt;8C636D89&gt;</td>
+      <td><a href="CHR_PC.html#4"><span class="nobr">タイオン</span></a></td>
+      <td><a href="BTL_Talent.html#4"><span class="nobr">戦術士</span></a></td>
+      <td><span class="nobr">木村</span> <span class="nobr">良平</span></td>
+      <td>Olivier Huband</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>7</td>
+      <td>8</td>
+      <td><a href="FLD_ConditionList.html#4371">4371</a></td>
+      <td><a href="QST_List.html#191"><span class="nobr">サイドストーリータイオン</span></a></td>
+      <td><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">相談「海」を行い</span><br /><span class="nobr">「サイドストーリータイオン」を完了させる</span></td>
+      <td>004_103_04_01_ui</td>
+      <td>004_104_07_01_ui</td>
+      <td>004_130_04_01_ui</td>
+      <td>004_116_02_02_ui</td>
+      <td>004_125_04_01_ui</td>
+      <td>004_125_04_02_ui</td>
+      <td>004_125_04_03_ui</td>
+      <td>004_125_04_05_ui</td>
+      <td>004_125_04_04_ui</td>
+      <td>004_125_04_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#63"><span class="nobr">天つ風</span></a></td>
+      <td><a href="BTL_Arts_PC.html#64"><span class="nobr">朧影</span></a></td>
+      <td><a href="BTL_Arts_PC.html#66"><span class="nobr">荒鷲</span></a></td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#75"><span class="nobr">五百重波</span></a></td>
+      <td>4</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>&lt;2B3B30CD&gt;</td>
+      <td><a href="CHR_PC.html#5"><span class="nobr">ランツ</span></a></td>
+      <td><a href="BTL_Talent.html#5"><span class="nobr">ヘヴィガード</span></a></td>
+      <td><span class="nobr">田邊</span> <span class="nobr">幸輔</span></td>
+      <td>Jack Bardoe</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>9</td>
+      <td>10</td>
+      <td><a href="FLD_ConditionList.html#8830">8830</a></td>
+      <td><a href="QST_List.html#83"><span class="nobr">サイドストーリーランツ</span></a></td>
+      <td><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">相談「気になる訓練」を行い</span><br /><span class="nobr">「サイドストーリーランツ」を完了させる</span></td>
+      <td>005_104_01_01_ui</td>
+      <td>005_125_22_09_ui</td>
+      <td>005_118_03_01_ui</td>
+      <td>005_129_04_02_ui</td>
+      <td>005_125_05_02_ui</td>
+      <td>005_125_05_03_ui</td>
+      <td>005_125_05_04_ui</td>
+      <td>005_125_05_05_ui</td>
+      <td>005_125_05_01_ui</td>
+      <td>005_125_05_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#83"><span class="nobr">ヘヴィチャージ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#85"><span class="nobr">アッパースラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#86"><span class="nobr">ヴァリアブルタレット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#92"><span class="nobr">マッドタウント</span></a></td>
+      <td>5</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>&lt;74663978&gt;</td>
+      <td><a href="CHR_PC.html#6"><span class="nobr">セナ</span></a></td>
+      <td><a href="BTL_Talent.html#6"><span class="nobr">破砕士</span></a></td>
+      <td><span class="nobr">佐藤</span> <span class="nobr">みゆ希</span></td>
+      <td>Rebecca LaChance</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>11</td>
+      <td>12</td>
+      <td><a href="FLD_ConditionList.html#8912">8912</a></td>
+      <td><a href="QST_List.html#84"><span class="nobr">サイドストーリーセナ</span></a></td>
+      <td><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">相談「ぼやき」を行い</span><br /><span class="nobr">「サイドストーリーセナ」を完了させる</span></td>
+      <td>006_101_01_01_ui</td>
+      <td>006_128_03_01_ui</td>
+      <td>006_130_03_01_ui</td>
+      <td>006_132_07_01_ui</td>
+      <td>006_125_06_02_ui</td>
+      <td>006_125_06_01_ui</td>
+      <td>006_125_06_03_ui</td>
+      <td>006_125_06_04_ui</td>
+      <td>006_125_06_05_ui</td>
+      <td>006_125_06_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#99"><span class="nobr">ビッグインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#98"><span class="nobr">ハンマーヘッド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#101"><span class="nobr">キャノンボール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#110"><span class="nobr">プレッシャードロップ</span></a></td>
+      <td>6</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>&lt;FEB1CDDA&gt;</td>
+      <td><a href="CHR_PC.html#7"><span class="nobr">エセル</span></a></td>
+      <td><a href="BTL_Talent.html#7"><span class="nobr">フラッシュフェンサー</span></a></td>
+      <td><span class="nobr">種</span>﨑 <span class="nobr">敦美</span></td>
+      <td>Lucy Doyle</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>13</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#7340">7340</a></td>
+      <td></td>
+      <td>？？？？</td>
+      <td><span class="nobr">エセルを成長させる</span></td>
+      <td>007_101_02_02_ui</td>
+      <td>007_130_03_01_ui</td>
+      <td>007_104_04_02_ui</td>
+      <td>007_101_01_02_ui</td>
+      <td>007_126_01_01_ui</td>
+      <td>007_126_01_03_ui</td>
+      <td>007_126_01_05_ui</td>
+      <td>007_126_01_02_ui</td>
+      <td>007_126_01_04_ui</td>
+      <td>007_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#116"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#118"><span class="nobr">スワロウテイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#120"><span class="nobr">シルバーサイクロン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#117"><span class="nobr">アクセラレーション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#119"><span class="nobr">ミリオンフラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#126"><span class="nobr">セイバーストライク</span></a></td>
+      <td>7</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>&lt;2B1442C4&gt;</td>
+      <td><a href="CHR_PC.html#8"><span class="nobr">リク＆マナナ</span></a></td>
+      <td><a href="BTL_Talent.html#8"><span class="nobr">ヤムスミス</span></a></td>
+      <td><span class="nobr">千本木</span> <span class="nobr">彩花</span></td>
+      <td>Tarinn Callender</td>
+      <td><span class="nobr">モノリスソフト</span></td>
+      <td>14</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#7788">7788</a></td>
+      <td><a href="QST_List.html#195"><span class="nobr">伝説の流儀</span></a></td>
+      <td><span class="nobr">「茜色さらさらパッツァ」を覚えて</span><br /><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">リク＆マナナとカデンシア地方を探索し</span><br /><span class="nobr">「伝説の流儀」を完了させる</span></td>
+      <td>008_325_01_01</td>
+      <td>008_326_04_01</td>
+      <td>009_115_01_02_ui</td>
+      <td>009_130_02_01_ui</td>
+      <td>009_126_01_02_ui</td>
+      <td>008_126_01_04_ui</td>
+      <td>009_126_01_05_ui</td>
+      <td>008_126_01_01_ui</td>
+      <td>009_126_01_03_ui</td>
+      <td>008_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#135"><span class="nobr">どきどきウォック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#137"><span class="nobr">インドーを渡してやるも</span></a></td>
+      <td><a href="BTL_Arts_PC.html#138"><span class="nobr">あつあつバーベキュー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#134"><span class="nobr">カクゴを決めるも</span></a></td>
+      <td><a href="BTL_Arts_PC.html#136"><span class="nobr">わくわくクッキング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#151"><span class="nobr">この刃はトクベツ製も</span></a></td>
+      <td>8</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>&lt;C7B00B73&gt;</td>
+      <td><a href="CHR_PC.html#9"><span class="nobr">マナナ</span></a></td>
+      <td><a href="BTL_Talent.html#8"><span class="nobr">ヤムスミス</span></a></td>
+      <td><span class="nobr">洲崎</span> <span class="nobr">綾</span></td>
+      <td>Grace Saif</td>
+      <td><span class="nobr">モノリスソフト</span></td>
+      <td>14</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#7788">7788</a></td>
+      <td><a href="QST_List.html#195"><span class="nobr">伝説の流儀</span></a></td>
+      <td><span class="nobr">「茜色さらさらパッツァ」を覚えて</span><br /><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">リク＆マナナとカデンシア地方を探索し</span><br /><span class="nobr">「伝説の流儀」を完了させる</span></td>
+      <td>008_325_01_01</td>
+      <td>008_326_04_01</td>
+      <td>009_115_01_02_ui</td>
+      <td>009_130_02_01_ui</td>
+      <td>009_126_01_02_ui</td>
+      <td>008_126_01_04_ui</td>
+      <td>009_126_01_05_ui</td>
+      <td>008_126_01_01_ui</td>
+      <td>009_126_01_03_ui</td>
+      <td>008_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#135"><span class="nobr">どきどきウォック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#137"><span class="nobr">インドーを渡してやるも</span></a></td>
+      <td><a href="BTL_Arts_PC.html#138"><span class="nobr">あつあつバーベキュー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#134"><span class="nobr">カクゴを決めるも</span></a></td>
+      <td><a href="BTL_Arts_PC.html#136"><span class="nobr">わくわくクッキング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#151"><span class="nobr">この刃はトクベツ製も</span></a></td>
+      <td>8</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>&lt;BED1B11E&gt;</td>
+      <td><a href="CHR_PC.html#10"><span class="nobr">イスルギ</span></a></td>
+      <td><a href="BTL_Talent.html#9"><span class="nobr">戦略士</span></a></td>
+      <td><span class="nobr">前野</span> <span class="nobr">智昭</span></td>
+      <td>Ian Bouillion</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>15</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#5303">5303</a></td>
+      <td><a href="QST_List.html#172"><span class="nobr">沸き立つ心</span></a></td>
+      <td><span class="nobr">「新開発」を完了させる</span></td>
+      <td><span class="nobr">イスルギとコロニーラムダへ行き</span><br /><span class="nobr">「沸き立つ心」を完了させる</span></td>
+      <td>010_101_02_01_ui</td>
+      <td>010_122_15_01_ui</td>
+      <td>010_123_07_01_ui</td>
+      <td>010_216_02_01_ui</td>
+      <td>010_126_01_04_ui</td>
+      <td>010_126_01_05_ui</td>
+      <td>010_126_01_01_ui</td>
+      <td>010_126_01_02_ui</td>
+      <td>010_126_01_03_ui</td>
+      <td>010_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#162"><span class="nobr">旋流</span></a></td>
+      <td><a href="BTL_Arts_PC.html#163"><span class="nobr">太刀風</span></a></td>
+      <td><a href="BTL_Arts_PC.html#159"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#160"><span class="nobr">鏡返し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#161"><span class="nobr">影月</span></a></td>
+      <td><a href="BTL_Arts_PC.html#172"><span class="nobr">不知火</span></a></td>
+      <td>9</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>&lt;77F1B7C6&gt;</td>
+      <td><a href="CHR_PC.html#11"><span class="nobr">ミヤビ</span></a></td>
+      <td><a href="BTL_Talent.html#10"><span class="nobr">雅楽士</span></a></td>
+      <td><span class="nobr">福圓</span> <span class="nobr">美里</span></td>
+      <td>Sorcha Groundsell</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>16</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#13612">13612</a></td>
+      <td><a href="QST_List.html#243"><span class="nobr">しあわせ</span></a></td>
+      <td><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">ミヤビとシティーへ行き</span><br /><span class="nobr">「しあわせ」を完了させる</span></td>
+      <td>011_101_02_02_ui</td>
+      <td>011_310_01_02</td>
+      <td>011_326_04_01</td>
+      <td>011_326_04_02</td>
+      <td>011_126_01_04_ui</td>
+      <td>011_126_01_05_ui</td>
+      <td>011_126_01_03_ui</td>
+      <td>011_126_01_01_ui</td>
+      <td>011_126_01_02_ui</td>
+      <td>011_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#181"><span class="nobr">虚蝉</span></a></td>
+      <td><a href="BTL_Arts_PC.html#182"><span class="nobr">衾雪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#180"><span class="nobr">風香</span></a></td>
+      <td><a href="BTL_Arts_PC.html#178"><span class="nobr">双月</span></a></td>
+      <td><a href="BTL_Arts_PC.html#179"><span class="nobr">影囃子</span></a></td>
+      <td><a href="BTL_Arts_PC.html#191"><span class="nobr">輝きの調べ</span></a></td>
+      <td>10</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>&lt;52EF01E2&gt;</td>
+      <td><a href="CHR_PC.html#12"><span class="nobr">カムナビ</span></a></td>
+      <td><a href="BTL_Talent.html#11"><span class="nobr">武翔士</span></a></td>
+      <td><span class="nobr">楠</span> <span class="nobr">大典</span></td>
+      <td>Shai Matheson</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>17</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#10031">10031</a></td>
+      <td><a href="QST_List.html#86">86</a></td>
+      <td></td>
+      <td><span class="nobr">エセルを成長させる</span></td>
+      <td>012_101_02_02_ui</td>
+      <td>012_102_02_01_ui</td>
+      <td>012_104_04_02_ui</td>
+      <td>012_326_04_02</td>
+      <td>012_126_01_02_ui</td>
+      <td>012_126_01_03_ui</td>
+      <td>012_126_01_04_ui</td>
+      <td>012_126_01_01_ui</td>
+      <td>012_126_01_05_ui</td>
+      <td>012_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#198"><span class="nobr">紅蓮槍破</span></a></td>
+      <td><a href="BTL_Arts_PC.html#199"><span class="nobr">疾風怒涛</span></a></td>
+      <td><a href="BTL_Arts_PC.html#200"><span class="nobr">天之逆鉾</span></a></td>
+      <td><a href="BTL_Arts_PC.html#197"><span class="nobr">劫火激発</span></a></td>
+      <td><a href="BTL_Arts_PC.html#201"><span class="nobr">怒髪衝天</span></a></td>
+      <td><a href="BTL_Arts_PC.html#209"><span class="nobr">烽火連天</span></a></td>
+      <td>11</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>&lt;CB803CFB&gt;</td>
+      <td><a href="CHR_PC.html#13"><span class="nobr">モニカ</span></a></td>
+      <td><a href="BTL_Talent.html#12"><span class="nobr">ロストヴァンガード</span></a></td>
+      <td><span class="nobr">渡辺</span> <span class="nobr">明乃</span></td>
+      <td>P. Bennett-Warner/J. Saayeng</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>18</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#9262">9262</a></td>
+      <td><a href="QST_List.html#88"><span class="nobr">未来への誓い</span></a></td>
+      <td><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">モニカとシティーへ行き</span><br /><span class="nobr">「未来への誓い」を完了させる</span></td>
+      <td>013_101_02_02_ui</td>
+      <td>013_104_01_02_ui</td>
+      <td>013_130_03_02_ui</td>
+      <td>013_325_02_01</td>
+      <td>013_126_01_02_ui</td>
+      <td>013_126_01_03_ui</td>
+      <td>013_126_01_01_ui</td>
+      <td>013_126_01_04_ui</td>
+      <td>013_126_01_05_ui</td>
+      <td>013_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#216"><span class="nobr">ショックウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#217"><span class="nobr">ジオブレイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#215"><span class="nobr">タウントパルス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#218"><span class="nobr">ボルトスロワー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#219"><span class="nobr">ライトニングストライク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#227"><span class="nobr">サンダースティール</span></a></td>
+      <td>12</td>
+      <td>2</td>
+      <td></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>&lt;AD1241CE&gt;</td>
+      <td><a href="CHR_PC.html#14"><span class="nobr">ヨラン</span></a></td>
+      <td><a href="BTL_Talent.html#13">13</a></td>
+      <td>33</td>
+      <td>61</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>13</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>&lt;4649CA72&gt;</td>
+      <td><a href="CHR_PC.html#15"><span class="nobr">ニア</span></a></td>
+      <td><a href="BTL_Talent.html#14"><span class="nobr">命巫女</span></a></td>
+      <td><span class="nobr">大和田</span> <span class="nobr">仁美</span></td>
+      <td>Catrin-Mai Huw</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>19</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#4866">4866</a></td>
+      <td><a href="QST_List.html#160"><span class="nobr">未来はその手に</span></a></td>
+      <td><span class="nobr">天空の砦でニアを仲間に迎え</span><br /><span class="nobr">彼女と共にアイオニオンを巡る</span></td>
+      <td><span class="nobr">相談「ニアの思い出」を行い</span><br /><span class="nobr">「未来はその手に」を完了させる</span></td>
+      <td>015_101_02_01_ui</td>
+      <td>015_130_03_02_ui</td>
+      <td>015_325_01_01</td>
+      <td>015_326_04_02</td>
+      <td>015_126_01_01_ui</td>
+      <td>015_126_01_02_ui</td>
+      <td>015_126_01_07_ui</td>
+      <td>015_126_01_03_ui</td>
+      <td>015_126_01_04_ui</td>
+      <td>015_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#233"><span class="nobr">セイバースラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#234"><span class="nobr">リデンプション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#237"><span class="nobr">リディームフラワー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#235"><span class="nobr">ラストホープ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#236"><span class="nobr">マーシフルハート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#244"><span class="nobr">ディバインソード</span></a></td>
+      <td>14</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>&lt;A90B3BC7&gt;</td>
+      <td><a href="CHR_PC.html#16"><span class="nobr">メリア</span></a></td>
+      <td><a href="BTL_Talent.html#15"><span class="nobr">ロイヤルサモナー</span></a></td>
+      <td><span class="nobr">勝田</span> <span class="nobr">詩織</span></td>
+      <td>Jenna Coleman</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>20</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#4825">4825</a></td>
+      <td><a href="QST_List.html#76"><span class="nobr">女王の視座</span></a></td>
+      <td><span class="nobr">ケヴェスのキャッスルでメリアを仲間に迎え</span><br /><span class="nobr">すべてのコロニーを解放する</span></td>
+      <td><span class="nobr">メリアとケヴェスキャッスル女王の間へ行き</span><br /><span class="nobr">「女王の視座」を完了させる</span></td>
+      <td>016_325_01_01</td>
+      <td>016_123_02_02_ui</td>
+      <td>016_122_13_01_ui</td>
+      <td>016_326_05_01</td>
+      <td>016_126_01_01_ui</td>
+      <td>016_126_01_02_ui</td>
+      <td>016_126_01_09_ui</td>
+      <td>016_126_01_03_ui</td>
+      <td>016_126_01_08_ui</td>
+      <td>016_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#249"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#250"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#252"><span class="nobr">シャドーステッチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#251"><span class="nobr">スターライトニー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#253"><span class="nobr">パワーエフェクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#261"><span class="nobr">エレメントジェネシス</span></a></td>
+      <td>15</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>&lt;B60190BB&gt;</td>
+      <td><a href="CHR_PC.html#17"><span class="nobr">ルディ</span></a></td>
+      <td><a href="BTL_Talent.html#16"><span class="nobr">ウォーメディック</span></a></td>
+      <td><span class="nobr">小林</span> <span class="nobr">ゆう</span></td>
+      <td>Mack Keith-Roach</td>
+      <td><span class="nobr">モノリスソフト</span></td>
+      <td>21</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#11464">11464</a></td>
+      <td><a href="QST_List.html#90"><span class="nobr">僕はメカニック</span></a></td>
+      <td><span class="nobr">ドルークの開発をフェーズ5まで完了させる</span></td>
+      <td><span class="nobr">ルディとコロニー30へ行き</span><br /><span class="nobr">「僕はメカニック」を完了させる</span></td>
+      <td>017_101_02_02_ui</td>
+      <td>017_104_04_01_ui</td>
+      <td>017_116_01_01_ui</td>
+      <td>017_310_01_02</td>
+      <td>017_126_01_01_ui</td>
+      <td>017_126_01_04_ui</td>
+      <td>017_126_01_05_ui</td>
+      <td>017_126_01_02_ui</td>
+      <td>017_126_01_03_ui</td>
+      <td>017_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#265"><span class="nobr">ヒールバレット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#268"><span class="nobr">トリッキーショット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#269"><span class="nobr">ハイパーリロード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#266"><span class="nobr">キュアバレット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#267"><span class="nobr">サプライズビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#277"><span class="nobr">テクニカルヒール</span></a></td>
+      <td>16</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>&lt;8A605445&gt;</td>
+      <td><a href="CHR_PC.html#18"><span class="nobr">ゼオン</span></a></td>
+      <td><a href="BTL_Talent.html#17"><span class="nobr">ガーディアンコマンダー</span></a></td>
+      <td><span class="nobr">逢坂</span> <span class="nobr">良太</span></td>
+      <td>Neil Newbon</td>
+      <td><span class="nobr">モノリスソフト</span></td>
+      <td>22</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#9390">9390</a></td>
+      <td><a href="QST_List.html#92"><span class="nobr">変われる理由</span></a></td>
+      <td><span class="nobr">「コロニー9のために」を完了させる</span></td>
+      <td><span class="nobr">ゼオンとコロニー9へ行き</span><br /><span class="nobr">「変われる理由」を完了させる</span></td>
+      <td>018_101_01_02_ui</td>
+      <td>018_130_04_02_ui</td>
+      <td>018_244_01_01_ui</td>
+      <td>018_116_01_01_ui</td>
+      <td>018_126_01_02_ui</td>
+      <td>018_126_01_03_ui</td>
+      <td>018_126_01_05_ui</td>
+      <td>018_126_01_01_ui</td>
+      <td>018_126_01_04_ui</td>
+      <td>018_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#284"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#285"><span class="nobr">グロリアスエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#287"><span class="nobr">ヘブンリーストライク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#283"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#286"><span class="nobr">ビクトリーシフト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#295"><span class="nobr">イージスフィールド</span></a></td>
+      <td>17</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>&lt;FF17DC65&gt;</td>
+      <td><a href="CHR_PC.html#19"><span class="nobr">シドウ</span></a></td>
+      <td><a href="BTL_Talent.html#18"><span class="nobr">錬世士</span></a></td>
+      <td><span class="nobr">高橋</span> <span class="nobr">広樹</span></td>
+      <td>Martin T. Sherman</td>
+      <td><span class="nobr">モノリスソフト</span></td>
+      <td>23</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#13614">13614</a></td>
+      <td><a href="QST_List.html#245"><span class="nobr">禍根</span></a></td>
+      <td><span class="nobr">「ノア達の教導・課外編」を完了させる</span></td>
+      <td><span class="nobr">シドウとコロニーガンマへ行き</span><br /><span class="nobr">「禍根」を完了させる</span></td>
+      <td>019_101_01_01_ui</td>
+      <td>019_104_03_02_ui</td>
+      <td>019_325_01_01</td>
+      <td>019_326_05_01</td>
+      <td>019_126_01_01_ui</td>
+      <td>019_126_01_02_ui</td>
+      <td>019_126_01_03_ui</td>
+      <td>019_126_01_04_ui</td>
+      <td>019_126_01_05_ui</td>
+      <td>019_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#301"><span class="nobr">冥加</span></a></td>
+      <td><a href="BTL_Arts_PC.html#302"><span class="nobr">破軍</span></a></td>
+      <td><a href="BTL_Arts_PC.html#303"><span class="nobr">烈閃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#304"><span class="nobr">天勁</span></a></td>
+      <td><a href="BTL_Arts_PC.html#305"><span class="nobr">尽滅</span></a></td>
+      <td><a href="BTL_Arts_PC.html#313"><span class="nobr">崩突</span></a></td>
+      <td>18</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>&lt;F0153DDF&gt;</td>
+      <td><a href="CHR_PC.html#20"><span class="nobr">ニイナ</span></a></td>
+      <td><a href="BTL_Talent.html#19"><span class="nobr">攻騎士</span></a></td>
+      <td><span class="nobr">小清水</span> <span class="nobr">亜美</span></td>
+      <td>Sharlit Deyzac</td>
+      <td><span class="nobr">モノリスソフト</span></td>
+      <td>24</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#4868">4868</a></td>
+      <td><a href="QST_List.html#196"><span class="nobr">消せない過去</span></a></td>
+      <td><span class="nobr">「減った物資」を完了させる</span></td>
+      <td><span class="nobr">ニイナとコロニーイオタへ行き</span><br /><span class="nobr">「消せない過去」を完了させる</span></td>
+      <td>020_101_02_01_ui</td>
+      <td>020_104_04_02_ui</td>
+      <td>020_130_04_01_ui</td>
+      <td>020_104_01_02_ui</td>
+      <td>020_126_01_02_ui</td>
+      <td>020_126_01_03_ui</td>
+      <td>020_126_01_04_ui</td>
+      <td>020_126_01_01_ui</td>
+      <td>020_126_01_05_ui</td>
+      <td>020_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#320"><span class="nobr">サイドワインダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#321"><span class="nobr">イングレイブエンド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#322"><span class="nobr">ルミナスイリュージョン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#319"><span class="nobr">リバーサルエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#323"><span class="nobr">ミラージュディバイド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#330"><span class="nobr">スプリームソード</span></a></td>
+      <td>19</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>&lt;5F5E6AE4&gt;</td>
+      <td><a href="CHR_PC.html#21"><span class="nobr">ユズリハ</span></a></td>
+      <td><a href="BTL_Talent.html#20"><span class="nobr">幻弓士</span></a></td>
+      <td><span class="nobr">釘宮</span> <span class="nobr">理恵</span></td>
+      <td>Lilly Hart</td>
+      <td><span class="nobr">モノリスソフト</span></td>
+      <td>25</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#9877">9877</a></td>
+      <td><a href="QST_List.html#94"><span class="nobr">生きゆく者達</span></a></td>
+      <td><span class="nobr">「コロニーラムダを見習って」を完了させる</span></td>
+      <td><span class="nobr">ユズリハとコロニータウへ行き</span><br /><span class="nobr">「生きゆく者達」を完了させる</span></td>
+      <td>021_104_03_01_ui</td>
+      <td>021_115_01_02_ui</td>
+      <td>021_326_04_02</td>
+      <td>021_130_03_02_ui</td>
+      <td>021_126_01_03_ui</td>
+      <td>021_126_01_04_ui</td>
+      <td>021_126_01_05_ui</td>
+      <td>021_126_01_01_ui</td>
+      <td>021_126_01_02_ui</td>
+      <td>021_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#337"><span class="nobr">ダウンドラフト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#338"><span class="nobr">ネイチャーフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#339"><span class="nobr">リベレーションアロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#335"><span class="nobr">ナイトハント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#336"><span class="nobr">ランドスライド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#345"><span class="nobr">ブレッシングレイン</span></a></td>
+      <td>20</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>&lt;FA0BAAE0&gt;</td>
+      <td><a href="CHR_PC.html#22"><span class="nobr">アシェラ</span></a></td>
+      <td><a href="BTL_Talent.html#21"><span class="nobr">ローンエグザイル</span></a></td>
+      <td><span class="nobr">M・A・O</span></td>
+      <td>Cassie Layton</td>
+      <td><span class="nobr">モノリスソフト</span></td>
+      <td>26</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#13616">13616</a></td>
+      <td><a href="QST_List.html#232"><span class="nobr">終わりなき傷痕</span></a></td>
+      <td><span class="nobr">「三羽烏の戦」を完了させる</span><br /><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">アシェラとカーナの古戦場へ行き</span><br /><span class="nobr">「終わりなき傷痕」を完了させる</span></td>
+      <td>022_104_01_01_ui</td>
+      <td>022_326_05_01</td>
+      <td>022_116_09_01_ui</td>
+      <td>022_326_04_02</td>
+      <td>022_126_01_01_ui</td>
+      <td>022_126_01_04_ui</td>
+      <td>022_126_01_05_ui</td>
+      <td>022_126_01_02_ui</td>
+      <td>022_126_01_03_ui</td>
+      <td>022_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#353"><span class="nobr">鬼斬刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#356"><span class="nobr">地獄車</span></a></td>
+      <td><a href="BTL_Arts_PC.html#357"><span class="nobr">阿修羅閃刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#354"><span class="nobr">つむじ風</span></a></td>
+      <td><a href="BTL_Arts_PC.html#355"><span class="nobr">鎌鼬</span></a></td>
+      <td><a href="BTL_Arts_PC.html#367"><span class="nobr">桜花乱舞</span></a></td>
+      <td>21</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>&lt;9D398014&gt;</td>
+      <td><a href="CHR_PC.html#23"><span class="nobr">トライデン</span></a></td>
+      <td><a href="BTL_Talent.html#22"><span class="nobr">ソウルハッカー</span></a></td>
+      <td><span class="nobr">土師</span> <span class="nobr">孝也</span></td>
+      <td>Stanley Townsend</td>
+      <td><span class="nobr">モノリスソフト</span></td>
+      <td>27</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#7791">7791</a></td>
+      <td><a href="QST_List.html#228"><span class="nobr">俺の記憶</span></a></td>
+      <td><span class="nobr">トライデン加入時に</span><br /><span class="nobr">「マナナのお手製野戦スープ」を作成する</span></td>
+      <td><span class="nobr">相談「マナナの料理」を行い</span><br /><span class="nobr">「俺の記憶」を完了させる</span></td>
+      <td>023_116_09_01_ui</td>
+      <td>023_308_01_01</td>
+      <td>023_129_01_02_ui</td>
+      <td>023_326_05_01</td>
+      <td>023_126_01_02_ui</td>
+      <td>023_126_01_03_ui</td>
+      <td>023_126_01_05_ui</td>
+      <td>023_126_01_01_ui</td>
+      <td>023_126_01_04_ui</td>
+      <td>023_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#535"><span class="nobr">グレートナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#536"><span class="nobr">デンジャラスパンチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#538"><span class="nobr">パイレーツラリアット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#534"><span class="nobr">ウルトラブースト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#537"><span class="nobr">キャプテンストライク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#531"><span class="nobr">ファイナルカウントダウン</span></a></td>
+      <td>22</td>
+      <td>2</td>
+      <td></td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>&lt;EF52DCF1&gt;</td>
+      <td><a href="CHR_PC.html#24"><span class="nobr">マシロ</span></a></td>
+      <td><a href="BTL_Talent.html#23"><span class="nobr">星輝士</span></a></td>
+      <td><span class="nobr">悠木</span> <span class="nobr">碧</span></td>
+      <td>Rebecca Benson</td>
+      <td><span class="nobr">モノリスソフト</span></td>
+      <td>28</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#7785">7785</a></td>
+      <td><a href="QST_List.html#197"><span class="nobr">さよならリセット</span></a></td>
+      <td><span class="nobr">「前を向くために」を完了させて</span><br /><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">マシロとコロニーミューへ行き</span><br /><span class="nobr">「さよならリセット」を完了させる</span></td>
+      <td>024_116_01_01_ui</td>
+      <td>024_325_01_01</td>
+      <td>024_326_05_01</td>
+      <td>024_259_01_47_ui</td>
+      <td>024_126_01_03_ui</td>
+      <td>024_126_01_05_ui</td>
+      <td>024_126_01_04_ui</td>
+      <td>024_126_01_01_ui</td>
+      <td>024_126_01_02_ui</td>
+      <td>024_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#376"><span class="nobr">マキシマムエフォート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#377"><span class="nobr">ライトニングパッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#378"><span class="nobr">アンブレイカブルハート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#374"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#375"><span class="nobr">イルミネイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#385"><span class="nobr">フェイスフルエール</span></a></td>
+      <td>23</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>&lt;1D064421&gt;</td>
+      <td><a href="CHR_PC.html#25"><span class="nobr">ナギリ</span></a></td>
+      <td><a href="BTL_Talent.html#24"><span class="nobr">マシンアサシン</span></a></td>
+      <td><span class="nobr">茅野</span> <span class="nobr">愛衣</span></td>
+      <td>Brigid Leahy</td>
+      <td><span class="nobr">モノリスソフト</span></td>
+      <td>29</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#10170">10170</a></td>
+      <td><a href="QST_List.html#96"><span class="nobr">見えない絆</span></a></td>
+      <td><span class="nobr">「感情の目覚め」を完了させる</span></td>
+      <td><span class="nobr">ナギリとリ・ガート収容所へ行き</span><br /><span class="nobr">「見えない絆」を完了させる</span></td>
+      <td>025_101_02_02_ui</td>
+      <td>025_104_04_01_ui</td>
+      <td>025_326_04_01</td>
+      <td>025_104_08_01_ui</td>
+      <td>025_126_01_01_ui</td>
+      <td>025_126_01_02_ui</td>
+      <td>025_126_01_03_ui</td>
+      <td>025_126_01_04_ui</td>
+      <td>025_126_01_05_ui</td>
+      <td>025_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#391"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#392"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#393"><span class="nobr">フュリアスリーパー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#394"><span class="nobr">セヴンスエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#395"><span class="nobr">ハンドレッドモータル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#401"><span class="nobr">インフェクトスロー</span></a></td>
+      <td>24</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>&lt;D985C060&gt;</td>
+      <td><a href="CHR_PC.html#26"><span class="nobr">ゴンドウ</span></a></td>
+      <td><a href="BTL_Talent.html#25"><span class="nobr">マーシャルアーティスト</span></a></td>
+      <td><span class="nobr">明坂</span> <span class="nobr">聡美</span></td>
+      <td>Dominique Moore</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>30</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#4864">4864</a></td>
+      <td><a href="QST_List.html#198"><span class="nobr">家族を知る者</span></a></td>
+      <td><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">ゴンドウとアグヌスキャッスルへ行き</span><br /><span class="nobr">「家族を知る者」を完了させる</span></td>
+      <td>026_115_01_02_ui</td>
+      <td>026_326_04_02</td>
+      <td>026_116_01_01_ui</td>
+      <td>026_127_01_02_ui</td>
+      <td>026_126_01_02_ui</td>
+      <td>026_126_01_03_ui</td>
+      <td>026_126_01_04_ui</td>
+      <td>026_126_01_01_ui</td>
+      <td>026_126_01_05_ui</td>
+      <td>026_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#409"><span class="nobr">デトネーションヒット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#410"><span class="nobr">ハイパードロップキック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#411"><span class="nobr">コメットパンチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#408"><span class="nobr">コンセントレーション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#412"><span class="nobr">ランページナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#418"><span class="nobr">レイジングフォース</span></a></td>
+      <td>25</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>&lt;C223ACE1&gt;</td>
+      <td><a href="CHR_PC.html#27"><span class="nobr">グレイ</span></a></td>
+      <td><a href="BTL_Talent.html#26"><span class="nobr">フルメタルジャガー</span></a></td>
+      <td><span class="nobr">千葉</span> <span class="nobr">繁</span></td>
+      <td>Shaun Dooley</td>
+      <td><span class="nobr">モノリスソフト</span></td>
+      <td>31</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#4870">4870</a></td>
+      <td><a href="QST_List.html#75"><span class="nobr">叛逆の代償</span></a></td>
+      <td><span class="nobr">「おしどり夫婦」を完了させる</span></td>
+      <td><span class="nobr">グレイとシティーへ行き</span><br /><span class="nobr">「叛逆の代償」を完了させる</span></td>
+      <td>027_104_04_01_ui</td>
+      <td>027_130_04_01_ui</td>
+      <td>027_326_05_01</td>
+      <td>027_101_02_01_ui</td>
+      <td>027_126_01_03_ui</td>
+      <td>027_126_01_04_ui</td>
+      <td>027_126_01_05_ui</td>
+      <td>027_126_01_01_ui</td>
+      <td>027_126_01_02_ui</td>
+      <td>027_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#427"><span class="nobr">ショウダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#428"><span class="nobr">エクスキューション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#429"><span class="nobr">ヴェンジェンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#425"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#426"><span class="nobr">デッドゾーン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#439"><span class="nobr">バイオレンスガンズ</span></a></td>
+      <td>26</td>
+      <td>2</td>
+      <td></td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>&lt;7388FCBC&gt;</td>
+      <td><a href="CHR_PC.html#44"><span class="nobr">カグヤ</span></a></td>
+      <td><a href="BTL_Talent.html#44"><span class="nobr">光剣士</span></a></td>
+      <td><span class="nobr">下地</span> <span class="nobr">紫野</span></td>
+      <td>Jane Jackson</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span></td>
+      <td>33</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#16461">16461</a></td>
+      <td><a href="QST_List.html#348"><span class="nobr">因果の果てに</span></a></td>
+      <td><span class="nobr">「想いの在り処」と「禍根」を完了させる</span></td>
+      <td><span class="nobr">カグヤとシティーに行き</span><br /><span class="nobr">「因果の果てに」を完了させる</span></td>
+      <td>030_101_02_01_ui</td>
+      <td>030_326_04_01_ui</td>
+      <td>030_104_01_02_ui</td>
+      <td>030_216_02_01_ui</td>
+      <td>030_126_01_01_ui</td>
+      <td>030_126_01_04_ui</td>
+      <td>030_126_01_05_ui</td>
+      <td>030_126_01_02_ui</td>
+      <td>030_126_01_03_ui</td>
+      <td>030_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#942"><span class="nobr">パニッシュメントノヴァ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#945"><span class="nobr">ソードバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#946"><span class="nobr">フラッシュエンド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#943"><span class="nobr">ダブルスピンエッジ</span>Ⅱ</a></td>
+      <td><a href="BTL_Arts_PC.html#944"><span class="nobr">ライトニングブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#952"><span class="nobr">メガフォトンスラッシュ</span></a></td>
+      <td>29</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>&lt;05911739&gt;</td>
+      <td><a href="CHR_PC.html#32"><span class="nobr">イノ</span></a></td>
+      <td><a href="BTL_Talent.html#33"><span class="nobr">ノポニックブレイブ</span></a></td>
+      <td><span class="nobr">古賀</span> <span class="nobr">葵</span></td>
+      <td>Ina Marie Smith</td>
+      <td>PALOW.</td>
+      <td>34</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#14467">14467</a></td>
+      <td><a href="QST_List.html#285"><span class="nobr">ノポンの希望</span></a></td>
+      <td><span class="nobr">「デラックスな改造依頼」を完了させて</span><br /><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">イノとナバム丘陵の休息地へ行き</span><br /><span class="nobr">「ノポンの希望」を完了させる</span></td>
+      <td>032_326_05_01</td>
+      <td>032_326_04_01</td>
+      <td>032_104_10_01_ui</td>
+      <td>032_129_03_02_ui</td>
+      <td>032_126_01_01_ui</td>
+      <td>032_126_01_02_ui</td>
+      <td>032_126_01_03_ui</td>
+      <td>032_126_01_04_ui</td>
+      <td>032_126_01_05_ui</td>
+      <td>032_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#712"><span class="nobr">デュアルフラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#713"><span class="nobr">スパークルイリュージョン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#714"><span class="nobr">スターリービート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#715"><span class="nobr">アフターグロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#716"><span class="nobr">フォトンストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#722"><span class="nobr">シャイニングアンサンブル</span></a></td>
+      <td>33</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>&lt;B069EAB3&gt;</td>
+      <td><a href="CHR_PC.html#33"><span class="nobr">マティア</span></a></td>
+      <td><a href="BTL_Talent.html#34"><span class="nobr">ジュエルマイスター</span></a></td>
+      <td><span class="nobr">田中</span> <span class="nobr">理恵</span></td>
+      <td>Hannah Morrish</td>
+      <td><span class="nobr">米山</span> <span class="nobr">舞</span></td>
+      <td>35</td>
+      <td>0</td>
+      <td><a href="FLD_ConditionList.html#14638">14638</a></td>
+      <td><a href="QST_List.html#291"><span class="nobr">遺される想い</span></a></td>
+      <td><span class="nobr">メインストーリーを進行する</span></td>
+      <td><span class="nobr">マティアとシティーの休息地へ行き</span><br /><span class="nobr">「遺される想い」を完了させる</span></td>
+      <td>033_326_05_01</td>
+      <td>033_310_01_01</td>
+      <td>033_101_02_01_ui</td>
+      <td>033_115_01_02_ui</td>
+      <td>033_126_01_01_ui</td>
+      <td>033_126_01_02_ui</td>
+      <td>033_126_01_03_ui</td>
+      <td>033_126_01_04_ui</td>
+      <td>033_126_01_05_ui</td>
+      <td>033_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#731"><span class="nobr">ブレスドエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#732"><span class="nobr">ゴールデンハート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#733"><span class="nobr">ソリッドシルバー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#734"><span class="nobr">マジェスティックゾーン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#735"><span class="nobr">プラチナムシュレッド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#743"><span class="nobr">プレシャステリトリー</span></a></td>
+      <td>34</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>&lt;DEB503EB&gt;</td>
+      <td><a href="CHR_PC.html#34"><span class="nobr">シュルク</span></a></td>
+      <td><a href="BTL_Talent.html#35"><span class="nobr">グランドソルジャー</span></a></td>
+      <td><span class="nobr">浅沼</span> <span class="nobr">晋太郎</span></td>
+      <td>Adam Howden</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span><br /><span class="nobr">モノリスソフト</span></td>
+      <td>40</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>034_130_04_01_ui</td>
+      <td>034_259_01_12_ui</td>
+      <td>034_116_01_01_ui</td>
+      <td>034_104_04_02_ui</td>
+      <td>034_126_01_01_ui</td>
+      <td>034_126_01_02_ui</td>
+      <td>034_126_01_03_ui</td>
+      <td>034_126_01_04_ui</td>
+      <td>034_126_01_05_ui</td>
+      <td>034_126_01_08_ui</td>
+      <td><a href="BTL_Arts_PC.html#814"><span class="nobr">ストリームエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#815"><span class="nobr">ヘヴィラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#816"><span class="nobr">スリットエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#817"><span class="nobr">モナドレイジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#818"><span class="nobr">モナドアーマー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#820"><span class="nobr">モナドバスター</span></a></td>
+      <td>35</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>&lt;98A518E4&gt;</td>
+      <td><a href="CHR_PC.html#35"><span class="nobr">レックス</span></a></td>
+      <td><a href="BTL_Talent.html#36"><span class="nobr">マスタードライバー</span></a></td>
+      <td><span class="nobr">下野</span> <span class="nobr">紘</span></td>
+      <td>Fergus O'Donnell</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span><br /><span class="nobr">モノリスソフト</span></td>
+      <td>41</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>035_101_01_02_ui</td>
+      <td>035_115_01_01_ui</td>
+      <td>035_116_01_01_ui</td>
+      <td>035_132_03_01_ui</td>
+      <td>035_126_01_01_ui</td>
+      <td>035_126_01_02_ui</td>
+      <td>035_126_01_03_ui</td>
+      <td>035_126_01_04_ui</td>
+      <td>035_126_01_05_ui</td>
+      <td>035_126_01_07_ui</td>
+      <td><a href="BTL_Arts_PC.html#823"><span class="nobr">アンカーショット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#824"><span class="nobr">ダブルスピンエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#825"><span class="nobr">デュアルブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#826"><span class="nobr">クロスブレイズ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#827"><span class="nobr">ローリングスマッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#829"><span class="nobr">インフィニットブレイド</span></a></td>
+      <td>36</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>&lt;109AED9B&gt;</td>
+      <td><a href="CHR_PC.html#36"><span class="nobr">マシュー</span></a></td>
+      <td><a href="BTL_Talent.html#37"><span class="nobr">マーシャルアーティスト</span></a></td>
+      <td><span class="nobr">榎木</span> <span class="nobr">淳弥</span></td>
+      <td>Rory Alexander</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span><br /><span class="nobr">モノリスソフト</span></td>
+      <td>36</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>036_101_01_01_ui</td>
+      <td>036_122_08_01_ui</td>
+      <td>036_129_03_02_ui</td>
+      <td>036_341_02_02_ui</td>
+      <td>036_126_01_01_ui</td>
+      <td>036_126_01_02_ui</td>
+      <td>036_126_01_03_ui</td>
+      <td>036_126_01_04_ui</td>
+      <td>036_126_01_05_ui</td>
+      <td>036_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#750"><span class="nobr">バックスピンナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#751"><span class="nobr">マイティストライク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#752"><span class="nobr">リボルトアッパー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#753"><span class="nobr">デトネーションヒット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#754"><span class="nobr">レイジングフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#755"><span class="nobr">エナジーブースト</span></a></td>
+      <td>37</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>&lt;CF8BFB21&gt;</td>
+      <td><a href="CHR_PC.html#37"><span class="nobr">エイ</span></a></td>
+      <td><a href="BTL_Talent.html#38"><span class="nobr">モナドフェンサー</span></a></td>
+      <td><span class="nobr">佐藤</span> <span class="nobr">利奈</span></td>
+      <td>Rosie Day</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span><br /><span class="nobr">モノリスソフト</span></td>
+      <td>42</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>037_101_01_02_ui</td>
+      <td>037_116_03_01_ui</td>
+      <td>037_116_07_03_ui</td>
+      <td>037_145_01_01_ui</td>
+      <td>037_126_01_02_ui</td>
+      <td>037_126_01_01_ui</td>
+      <td>037_126_01_03_ui</td>
+      <td>037_126_01_04_ui</td>
+      <td>037_126_01_05_ui</td>
+      <td>037_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#760"><span class="nobr">クロスレイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#759"><span class="nobr">シェイカーエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#761"><span class="nobr">ライトフィールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#762"><span class="nobr">ソードミラージュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#763"><span class="nobr">ロストレイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#764"><span class="nobr">スカイフォール</span></a></td>
+      <td>38</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>&lt;904C1F84&gt;</td>
+      <td><a href="CHR_PC.html#38"><span class="nobr">ニコル</span></a></td>
+      <td><a href="BTL_Talent.html#39"><span class="nobr">マシニスト</span></a></td>
+      <td><span class="nobr">小野</span> <span class="nobr">将夢</span></td>
+      <td>Joe Jameson</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span><br /><span class="nobr">モノリスソフト</span></td>
+      <td>38</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>038_101_01_01_ui</td>
+      <td>038_103_04_01_ui</td>
+      <td>038_117_01_01_ui</td>
+      <td>038_341_01_02_ui</td>
+      <td>038_126_01_02_ui</td>
+      <td>038_126_01_03_ui</td>
+      <td>038_126_01_01_ui</td>
+      <td>038_126_01_04_ui</td>
+      <td>038_126_01_05_ui</td>
+      <td>038_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#770"><span class="nobr">ワールウインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#771"><span class="nobr">ストロングアサルト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#769"><span class="nobr">モーターレイザー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#772"><span class="nobr">ブリッツパンチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#773"><span class="nobr">スマートボム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#774"><span class="nobr">マシンクラップ</span></a></td>
+      <td>39</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>&lt;ADB5855C&gt;</td>
+      <td><a href="CHR_PC.html#39"><span class="nobr">カギロイ</span></a></td>
+      <td><a href="BTL_Talent.html#40"><span class="nobr">奏炎士</span></a></td>
+      <td><span class="nobr">下地</span> <span class="nobr">紫野</span></td>
+      <td>Georgina Sadler</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span><br /><span class="nobr">モノリスソフト</span></td>
+      <td>39</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>039_101_01_02_ui</td>
+      <td>039_116_03_02_ui</td>
+      <td>039_123_08_01_ui</td>
+      <td>039_341_01_01_ui</td>
+      <td>039_126_01_01_ui</td>
+      <td>039_126_01_02_ui</td>
+      <td>039_126_01_03_ui</td>
+      <td>039_126_01_04_ui</td>
+      <td>039_126_01_05_ui</td>
+      <td>039_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#778"><span class="nobr">彼岸花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#779"><span class="nobr">大花輪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#780"><span class="nobr">赫炎の奏</span></a></td>
+      <td><a href="BTL_Arts_PC.html#781"><span class="nobr">払暁の奏</span></a></td>
+      <td><a href="BTL_Arts_PC.html#782"><span class="nobr">火天の奏</span></a></td>
+      <td><a href="BTL_Arts_PC.html#783"><span class="nobr">流星火</span></a></td>
+      <td>40</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>&lt;1CD14AF0&gt;</td>
+      <td><a href="CHR_PC.html#40"><span class="nobr">シュルク</span></a></td>
+      <td><a href="BTL_Talent.html#41"><span class="nobr">グランドソルジャー</span></a></td>
+      <td><span class="nobr">浅沼</span> <span class="nobr">晋太郎</span></td>
+      <td>Adam Howden</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span><br /><span class="nobr">モノリスソフト</span></td>
+      <td>40</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>040_130_04_01_ui</td>
+      <td>040_259_01_12_ui</td>
+      <td>040_116_01_01_ui</td>
+      <td>040_104_04_02_ui</td>
+      <td>040_126_01_01_ui</td>
+      <td>040_126_01_02_ui</td>
+      <td>040_126_01_03_ui</td>
+      <td>040_126_01_04_ui</td>
+      <td>040_126_01_05_ui</td>
+      <td>040_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#787"><span class="nobr">ストリームエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#788"><span class="nobr">ヘヴィラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#789"><span class="nobr">スリットエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#790"><span class="nobr">モナドレイジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#791"><span class="nobr">モナドアーマー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#792"><span class="nobr">モナドブレイカー</span></a></td>
+      <td>35</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>&lt;5033C496&gt;</td>
+      <td><a href="CHR_PC.html#41"><span class="nobr">レックス</span></a></td>
+      <td><a href="BTL_Talent.html#42"><span class="nobr">マスタードライバー</span></a></td>
+      <td><span class="nobr">下野</span> <span class="nobr">紘</span></td>
+      <td>Fergus O'Donnell</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span><br /><span class="nobr">モノリスソフト</span></td>
+      <td>41</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>041_101_01_02_ui</td>
+      <td>041_115_01_01_ui</td>
+      <td>041_116_01_01_ui</td>
+      <td>041_132_03_01_ui</td>
+      <td>041_126_01_01_ui</td>
+      <td>041_126_01_02_ui</td>
+      <td>041_126_01_03_ui</td>
+      <td>041_126_01_04_ui</td>
+      <td>041_126_01_05_ui</td>
+      <td>041_126_01_06_ui</td>
+      <td><a href="BTL_Arts_PC.html#796"><span class="nobr">アンカーショット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#797"><span class="nobr">ダブルスピンエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#798"><span class="nobr">デュアルブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#799"><span class="nobr">クロスブレイズ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#800"><span class="nobr">ローリングスマッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#801"><span class="nobr">ソードバッシュ</span></a></td>
+      <td>36</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>&lt;E9830D11&gt;</td>
+      <td><a href="CHR_PC.html#42"><span class="nobr">ナエル</span></a></td>
+      <td><a href="BTL_Talent.html#43"><span class="nobr">ウォーメイジ</span></a></td>
+      <td><span class="nobr">鬼頭</span> <span class="nobr">明里</span></td>
+      <td>Ellie Kendrick</td>
+      <td><span class="nobr">齋藤</span> <span class="nobr">将嗣</span><br /><span class="nobr">モノリスソフト</span></td>
+      <td>37</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>042_101_01_02_ui</td>
+      <td>042_122_08_01_ui</td>
+      <td>042_129_03_01_ui</td>
+      <td>042_149_04_01_ui</td>
+      <td>042_126_01_01_ui</td>
+      <td>042_126_01_02_ui</td>
+      <td>042_126_01_03_ui</td>
+      <td>042_126_01_06_ui</td>
+      <td>042_126_01_05_ui</td>
+      <td>042_126_01_04_ui</td>
+      <td><a href="BTL_Arts_PC.html#805"><span class="nobr">デトネーションウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#806"><span class="nobr">ライトニングバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#807"><span class="nobr">デモリッシュバレット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#810"><span class="nobr">マルチプルフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#809"><span class="nobr">サーキュラーレイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#808"><span class="nobr">ダブルインパルス</span></a></td>
+      <td>43</td>
+      <td>1</td>
+      <td></td>
+    </tr>
+  </table>
+</body>
+</html>

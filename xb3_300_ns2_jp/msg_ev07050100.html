@@ -1,0 +1,690 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>msg_ev07050100</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>msg_ev07050100</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 0)">style</th>
+      <th onclick="sortColumn(this, 4, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>ev07050100_0010</td>
+      <td>124</td>
+      <td><span class="nobr">あれを[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>ev07050100_0020</td>
+      <td>124</td>
+      <td><span class="nobr">あの大海の渦の底に</span>　<span class="nobr">オリジンはあります</span></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>ev07050100_0030</td>
+      <td>124</td>
+      <td><span class="nobr">何だって</span></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>ev07050100_0035</td>
+      <td>124</td>
+      <td>[ML:undisp ][ML:line len=1 ][ML:line len=1 ]</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>ev07050100_0040</td>
+      <td>124</td>
+      <td><span class="nobr">何人も寄せ付けないあの海の底で</span></td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>ev07050100_0045</td>
+      <td>124</td>
+      <td><span class="nobr">ゼットは世界を支配しているのです</span></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>ev07050100_0050</td>
+      <td>124</td>
+      <td><span class="nobr">ということは</span><br /><span class="nobr">ケヴェスの女王様もまたあそこに？</span></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>ev07050100_0060</td>
+      <td>124</td>
+      <td><span class="nobr">何てこった[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>ev07050100_0070</td>
+      <td>124</td>
+      <td><span class="nobr">ケヴェスの女王を助けるにしたって</span></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>ev07050100_0075</td>
+      <td>124</td>
+      <td><span class="nobr">どうやってあそこまで行けってんだよ</span></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>ev07050100_0080</td>
+      <td>124</td>
+      <td><span class="nobr">近づいただけで</span>　<span class="nobr">バラバラになっちまうぜ</span></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>ev07050100_0090</td>
+      <td>124</td>
+      <td><span class="nobr">けどさ</span>　<span class="nobr">女王様なら知ってんだろ？</span></td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>ev07050100_0095</td>
+      <td>124</td>
+      <td><span class="nobr">行く方法</span></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>ev07050100_0100</td>
+      <td>124</td>
+      <td><span class="nobr">何たって</span>　<span class="nobr">そのオリジンとやらを</span><br /><span class="nobr">作った張本人なんだから</span></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>ev07050100_0110</td>
+      <td>124</td>
+      <td>[ML:undisp ][ML:line len=1 ][ML:line len=1 ]</td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>ev07050100_0120</td>
+      <td>124</td>
+      <td><span class="nobr">さぁ[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>ev07050100_0125</td>
+      <td>124</td>
+      <td><span class="nobr">私にも</span>　<span class="nobr">わかりません[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>ev07050100_0130</td>
+      <td>124</td>
+      <td><span class="nobr">じ</span>　<span class="nobr">女王様だろ？</span></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>ev07050100_0135</td>
+      <td>124</td>
+      <td><span class="nobr">そんなこともわからないのか？</span></td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>ev07050100_0140</td>
+      <td>124</td>
+      <td><span class="nobr">マジかよ[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>ev07050100_0150</td>
+      <td>124</td>
+      <td><span class="nobr">何ということだ</span></td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>ev07050100_0155</td>
+      <td>124</td>
+      <td><span class="nobr">僕は失望を禁じ得ない</span></td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>ev07050100_0160</td>
+      <td>124</td>
+      <td><span class="nobr">そ[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>ev07050100_0165</td>
+      <td>124</td>
+      <td><span class="nobr">そんなこと言われたってさ[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>ev07050100_0170</td>
+      <td>124</td>
+      <td><span class="nobr">君達</span>　<span class="nobr">ちょっと言い過ぎ</span></td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>ev07050100_0180</td>
+      <td>124</td>
+      <td><span class="nobr">ん？</span>　<span class="nobr">待てよ？</span></td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>ev07050100_0190</td>
+      <td>124</td>
+      <td>[ML:undisp ]？</td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>ev07050100_0200</td>
+      <td>124</td>
+      <td><span class="nobr">ミオ</span>　<span class="nobr">お前さん</span><br /><span class="nobr">メビウスの力</span>　<span class="nobr">使えたよな？</span></td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>ev07050100_0210</td>
+      <td>124</td>
+      <td><span class="nobr">え？</span>　<span class="nobr">え</span>　<span class="nobr">ええと[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>ev07050100_0220</td>
+      <td>124</td>
+      <td><span class="nobr">だったら行けんじゃねぇか？</span><br /><span class="nobr">ビュンッ</span>　<span class="nobr">てさ</span></td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>ev07050100_0230</td>
+      <td>124</td>
+      <td><span class="nobr">いつもやってたろ</span>　<span class="nobr">あいつら</span></td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>ev07050100_0240</td>
+      <td>124</td>
+      <td><span class="nobr">それが[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>ev07050100_0250</td>
+      <td>124</td>
+      <td><span class="nobr">どした？</span></td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>ev07050100_0260</td>
+      <td>124</td>
+      <td><span class="nobr">今は</span>　<span class="nobr">使えないんだ[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>ev07050100_0265</td>
+      <td>124</td>
+      <td><span class="nobr">メビウスの力</span></td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>ev07050100_0270</td>
+      <td>124</td>
+      <td><span class="nobr">はい？</span></td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>ev07050100_0280</td>
+      <td>124</td>
+      <td><span class="nobr">気づいたのは</span><br /><span class="nobr">キャッスルを解放してからすぐ</span></td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>ev07050100_0290</td>
+      <td>124</td>
+      <td><span class="nobr">自分でも何故かわからないの</span><br /><span class="nobr">急にだったから</span></td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>ev07050100_0300</td>
+      <td>124</td>
+      <td><span class="nobr">あーっ</span></td>
+    </tr>
+    <tr id="40">
+      <td class="side">40</td>
+      <td></td>
+      <td>ev07050100_0305</td>
+      <td>124</td>
+      <td><span class="nobr">もしかして</span><br /><span class="nobr">女王に直接聞けってそういう[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="41">
+      <td class="side">41</td>
+      <td></td>
+      <td>ev07050100_0310</td>
+      <td>124</td>
+      <td><span class="nobr">ご</span>　<span class="nobr">ごめん[ML:line</span> len=1 ]　<span class="nobr">ユーニ</span></td>
+    </tr>
+    <tr id="42">
+      <td class="side">42</td>
+      <td></td>
+      <td>ev07050100_0320</td>
+      <td>124</td>
+      <td><span class="nobr">お前[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="43">
+      <td class="side">43</td>
+      <td></td>
+      <td>ev07050100_0330</td>
+      <td>124</td>
+      <td><span class="nobr">恐らく</span>　<span class="nobr">ゼットでしょう</span></td>
+    </tr>
+    <tr id="44">
+      <td class="side">44</td>
+      <td></td>
+      <td>ev07050100_0340</td>
+      <td>124</td>
+      <td><span class="nobr">え？</span></td>
+    </tr>
+    <tr id="45">
+      <td class="side">45</td>
+      <td></td>
+      <td>ev07050100_0350</td>
+      <td>124</td>
+      <td><span class="nobr">メビウスの力も</span><br /><span class="nobr">理という流れの内にあります</span></td>
+    </tr>
+    <tr id="46">
+      <td class="side">46</td>
+      <td></td>
+      <td>ev07050100_0360</td>
+      <td>124</td>
+      <td><span class="nobr">何を許可し</span>　<span class="nobr">何を許可しないかは</span></td>
+    </tr>
+    <tr id="47">
+      <td class="side">47</td>
+      <td></td>
+      <td>ev07050100_0365</td>
+      <td>124</td>
+      <td><span class="nobr">ゼットの思惑次第</span></td>
+    </tr>
+    <tr id="48">
+      <td class="side">48</td>
+      <td></td>
+      <td>ev07050100_0370</td>
+      <td>124</td>
+      <td><span class="nobr">オリジンについても</span><br /><span class="nobr">存在を知るメビウスは限られるのですから</span></td>
+    </tr>
+    <tr id="49">
+      <td class="side">49</td>
+      <td></td>
+      <td>ev07050100_0380</td>
+      <td>124</td>
+      <td><span class="nobr">ウロボロスの力は使えたのに[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="50">
+      <td class="side">50</td>
+      <td></td>
+      <td>ev07050100_0390</td>
+      <td>124</td>
+      <td><span class="nobr">今のあなた達の力は</span>　<span class="nobr">言わば流れの外の力</span></td>
+    </tr>
+    <tr id="51">
+      <td class="side">51</td>
+      <td></td>
+      <td>ev07050100_0395</td>
+      <td>124</td>
+      <td><span class="nobr">ゼットといえど</span>　<span class="nobr">外の力に手は出せません</span></td>
+    </tr>
+    <tr id="52">
+      <td class="side">52</td>
+      <td></td>
+      <td>ev07050100_0400</td>
+      <td>124</td>
+      <td><span class="nobr">だからこその希望なのです</span></td>
+    </tr>
+    <tr id="53">
+      <td class="side">53</td>
+      <td></td>
+      <td>ev07050100_0410</td>
+      <td>124</td>
+      <td>[ML:undisp ][ML:line len=1 ][ML:line len=1 ]</td>
+    </tr>
+    <tr id="54">
+      <td class="side">54</td>
+      <td></td>
+      <td>ev07050100_0420</td>
+      <td>124</td>
+      <td><span class="nobr">しかし参ったな</span></td>
+    </tr>
+    <tr id="55">
+      <td class="side">55</td>
+      <td></td>
+      <td>ev07050100_0425</td>
+      <td>124</td>
+      <td><span class="nobr">場所がわかっても</span><br /><span class="nobr">行く方法がわからないんじゃなぁ</span></td>
+    </tr>
+    <tr id="56">
+      <td class="side">56</td>
+      <td></td>
+      <td>ev07050100_0430</td>
+      <td>124</td>
+      <td><span class="nobr">問題はあの渦[ML:line</span> len=1 ]　<span class="nobr">か</span></td>
+    </tr>
+    <tr id="57">
+      <td class="side">57</td>
+      <td></td>
+      <td>ev07050100_0435</td>
+      <td>124</td>
+      <td>[ML:undisp <span class="nobr">]ハッと気づくアドリブ</span></td>
+    </tr>
+    <tr id="58">
+      <td class="side">58</td>
+      <td></td>
+      <td>ev07050100_0440</td>
+      <td>124</td>
+      <td><span class="nobr">サモンさん[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="59">
+      <td class="side">59</td>
+      <td></td>
+      <td>ev07050100_0450</td>
+      <td>124</td>
+      <td><span class="nobr">サモンさんって</span><br /><span class="nobr">あのシティーにいたノポン？</span></td>
+    </tr>
+    <tr id="60">
+      <td class="side">60</td>
+      <td></td>
+      <td>ev07050100_0460</td>
+      <td>124</td>
+      <td><span class="nobr">うん</span></td>
+    </tr>
+    <tr id="61">
+      <td class="side">61</td>
+      <td></td>
+      <td>ev07050100_0470</td>
+      <td>124</td>
+      <td><span class="nobr">言ってなかったか？</span></td>
+    </tr>
+    <tr id="62">
+      <td class="side">62</td>
+      <td></td>
+      <td>ev07050100_0475</td>
+      <td>124</td>
+      <td><span class="nobr">大海の渦を突破できる船のこと</span></td>
+    </tr>
+    <tr id="63">
+      <td class="side">63</td>
+      <td></td>
+      <td>ev07050100_9010</td>
+      <td>124</td>
+      <td><span class="nobr">究極の</span>　<span class="nobr">船？</span></td>
+    </tr>
+    <tr id="64">
+      <td class="side">64</td>
+      <td></td>
+      <td>ev07050100_9020</td>
+      <td>124</td>
+      <td><span class="nobr">そうも</span></td>
+    </tr>
+    <tr id="65">
+      <td class="side">65</td>
+      <td></td>
+      <td>ev07050100_9030</td>
+      <td>124</td>
+      <td><span class="nobr">大海の渦だろうとモノともしないで突き進む</span><br /><span class="nobr">いまだかつてないすんごい船も</span></td>
+    </tr>
+    <tr id="66">
+      <td class="side">66</td>
+      <td></td>
+      <td>ev07050100_9040</td>
+      <td>124</td>
+      <td><span class="nobr">まだ建造途中だけど</span><br /><span class="nobr">いつか必ず完成させてみせるも</span></td>
+    </tr>
+    <tr id="67">
+      <td class="side">67</td>
+      <td></td>
+      <td>ev07050100_9050</td>
+      <td>124</td>
+      <td><span class="nobr">漢の夢も</span></td>
+    </tr>
+    <tr id="68">
+      <td class="side">68</td>
+      <td></td>
+      <td>ev07050100_0480</td>
+      <td>124</td>
+      <td><span class="nobr">確かに言ってた</span></td>
+    </tr>
+    <tr id="69">
+      <td class="side">69</td>
+      <td></td>
+      <td>ev07050100_0485</td>
+      <td>124</td>
+      <td><span class="nobr">渦を突破できる船があるとか何とか</span></td>
+    </tr>
+    <tr id="70">
+      <td class="side">70</td>
+      <td></td>
+      <td>ev07050100_0490</td>
+      <td>124</td>
+      <td><span class="nobr">いや</span>　<span class="nobr">船造ってるところ</span>　<span class="nobr">だろ？</span></td>
+    </tr>
+    <tr id="71">
+      <td class="side">71</td>
+      <td></td>
+      <td>ev07050100_0500</td>
+      <td>124</td>
+      <td><span class="nobr">設計している途中じゃなかったか？</span></td>
+    </tr>
+    <tr id="72">
+      <td class="side">72</td>
+      <td></td>
+      <td>ev07050100_0510</td>
+      <td>124</td>
+      <td><span class="nobr">とにかくサモンさんは</span><br /><span class="nobr">船について熱く語ってた</span></td>
+    </tr>
+    <tr id="73">
+      <td class="side">73</td>
+      <td></td>
+      <td>ev07050100_0520</td>
+      <td>124</td>
+      <td>[ML:line len=1 <span class="nobr">]てことは</span></td>
+    </tr>
+    <tr id="74">
+      <td class="side">74</td>
+      <td></td>
+      <td>ev07050100_0530</td>
+      <td>124</td>
+      <td><span class="nobr">オリジンに行く方法</span>　<span class="nobr">あるね</span></td>
+    </tr>
+    <tr id="75">
+      <td class="side">75</td>
+      <td></td>
+      <td>ev07050100_0540</td>
+      <td>124</td>
+      <td><span class="nobr">行こう</span>　<span class="nobr">シティーに</span></td>
+    </tr>
+    <tr id="76">
+      <td class="side">76</td>
+      <td></td>
+      <td>ev07050100_0550</td>
+      <td>124</td>
+      <td><span class="nobr">ああ</span></td>
+    </tr>
+    <tr id="77">
+      <td class="side">77</td>
+      <td></td>
+      <td>ev07050100_0560</td>
+      <td>124</td>
+      <td><span class="nobr">希望が見えてきたぜ</span></td>
+    </tr>
+    <tr id="78">
+      <td class="side">78</td>
+      <td></td>
+      <td>ev07050100_0570</td>
+      <td>124</td>
+      <td><span class="nobr">ここまで来た甲斐あったね</span></td>
+    </tr>
+    <tr id="79">
+      <td class="side">79</td>
+      <td></td>
+      <td>ev07050100_0580</td>
+      <td>124</td>
+      <td><span class="nobr">急ごう</span></td>
+    </tr>
+    <tr id="80">
+      <td class="side">80</td>
+      <td></td>
+      <td>ev07050100_0590</td>
+      <td>124</td>
+      <td><span class="nobr">メビウス達がこのまま静観するとは思えない</span></td>
+    </tr>
+    <tr id="81">
+      <td class="side">81</td>
+      <td></td>
+      <td>ev07050100_0600</td>
+      <td>124</td>
+      <td><span class="nobr">だな</span></td>
+    </tr>
+    <tr id="82">
+      <td class="side">82</td>
+      <td></td>
+      <td>ev07050100_0610</td>
+      <td>124</td>
+      <td><span class="nobr">女王様</span></td>
+    </tr>
+    <tr id="83">
+      <td class="side">83</td>
+      <td></td>
+      <td>ev07050100_0620</td>
+      <td>124</td>
+      <td><span class="nobr">え？</span></td>
+    </tr>
+    <tr id="84">
+      <td class="side">84</td>
+      <td></td>
+      <td>ev07050100_0630</td>
+      <td>124</td>
+      <td><span class="nobr">ありがとう</span><br /><span class="nobr">何とかなりそうだ</span></td>
+    </tr>
+    <tr id="85">
+      <td class="side">85</td>
+      <td></td>
+      <td>ev07050100_0640</td>
+      <td>124</td>
+      <td><span class="nobr">お</span>　<span class="nobr">おう[ML:line</span> len=1 ]</td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,1250 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CHR_UroBody</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>CHR_UroBody</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">ID</th>
+      <th onclick="sortColumn(this, 3, 2)">Name</th>
+      <th onclick="sortColumn(this, 4, 2)">DebugName</th>
+      <th onclick="sortColumn(this, 5, 0)">ReleaseCond</th>
+      <th onclick="sortColumn(this, 6, 0)">Atr</th>
+      <th onclick="sortColumn(this, 7, 0)">Gender</th>
+      <th onclick="sortColumn(this, 8, 2)">Model</th>
+      <th onclick="sortColumn(this, 9, 2)">Motion</th>
+      <th onclick="sortColumn(this, 10, 0)">IK</th>
+      <th onclick="sortColumn(this, 11, 2)">Effect</th>
+      <th onclick="sortColumn(this, 12, 2)">Still</th>
+      <th onclick="sortColumn(this, 13, 2)">Voice</th>
+      <th onclick="sortColumn(this, 14, 0)">AiID</th>
+      <th onclick="sortColumn(this, 15, 0)">ChestHeight</th>
+      <th onclick="sortColumn(this, 16, 0)">LandingHeight</th>
+      <th onclick="sortColumn(this, 17, 0)">Radius</th>
+      <th onclick="sortColumn(this, 18, 0)">FootStep</th>
+      <th onclick="sortColumn(this, 19, 0)">EffConvert</th>
+      <th onclick="sortColumn(this, 20, 0)">FootPrintDetection</th>
+      <th onclick="sortColumn(this, 21, 0)">UniqueDirection</th>
+      <th onclick="sortColumn(this, 22, 0)">Role</th>
+      <th onclick="sortColumn(this, 23, 0)">AiRole</th>
+      <th onclick="sortColumn(this, 24, 0)">AiPosition1</th>
+      <th onclick="sortColumn(this, 25, 0)">AiPosition2</th>
+      <th onclick="sortColumn(this, 26, 0)">AiPosition3</th>
+      <th onclick="sortColumn(this, 27, 0)">AiCycle</th>
+      <th onclick="sortColumn(this, 28, 0)">HpMaxLv1</th>
+      <th onclick="sortColumn(this, 29, 0)">StrengthLv1</th>
+      <th onclick="sortColumn(this, 30, 0)">PowHealLv1</th>
+      <th onclick="sortColumn(this, 31, 0)">DexLv1</th>
+      <th onclick="sortColumn(this, 32, 0)">AgilityLv1</th>
+      <th onclick="sortColumn(this, 33, 0)">HpMaxLv99</th>
+      <th onclick="sortColumn(this, 34, 0)">StrengthLv99</th>
+      <th onclick="sortColumn(this, 35, 0)">PowHealLv99</th>
+      <th onclick="sortColumn(this, 36, 0)">DexLv99</th>
+      <th onclick="sortColumn(this, 37, 0)">AgilityLv99</th>
+      <th onclick="sortColumn(this, 38, 0)">PowEtherLv1</th>
+      <th onclick="sortColumn(this, 39, 0)">PowEtherLv99</th>
+      <th onclick="sortColumn(this, 40, 0)">SpMax</th>
+      <th onclick="sortColumn(this, 41, 0)">CoolDown</th>
+      <th onclick="sortColumn(this, 42, 0)">PArmor</th>
+      <th onclick="sortColumn(this, 43, 0)">EArmor</th>
+      <th onclick="sortColumn(this, 44, 0)">Arts1</th>
+      <th onclick="sortColumn(this, 45, 0)">Arts2</th>
+      <th onclick="sortColumn(this, 46, 0)">Arts3</th>
+      <th onclick="sortColumn(this, 47, 0)">Arts4</th>
+      <th onclick="sortColumn(this, 48, 0)">Arts5</th>
+      <th onclick="sortColumn(this, 49, 0)">Arts6</th>
+      <th onclick="sortColumn(this, 50, 0)">TalentArts1</th>
+      <th onclick="sortColumn(this, 51, 0)">TalentArts2</th>
+      <th onclick="sortColumn(this, 52, 0)">TalentArts3</th>
+      <th onclick="sortColumn(this, 53, 0)">Skill1</th>
+      <th onclick="sortColumn(this, 54, 0)">Skill2</th>
+      <th onclick="sortColumn(this, 55, 0)">Skill3</th>
+      <th onclick="sortColumn(this, 56, 0)">Skill4</th>
+      <th onclick="sortColumn(this, 57, 0)">Skill5</th>
+      <th onclick="sortColumn(this, 58, 0)">Skill6</th>
+      <th onclick="sortColumn(this, 59, 0)">DefHate</th>
+      <th onclick="sortColumn(this, 60, 2)">WpnParam</th>
+      <th onclick="sortColumn(this, 61, 0)">EffScale</th>
+      <th onclick="sortColumn(this, 62, 0)">EffType</th>
+      <th onclick="sortColumn(this, 63, 0)">EffAtr</th>
+      <th onclick="sortColumn(this, 64, 0)">MeatType</th>
+      <th onclick="sortColumn(this, 65, 0)">GuardEff</th>
+      <th onclick="sortColumn(this, 66, 2)">GuardSE</th>
+      <th onclick="sortColumn(this, 67, 0)">OffsetID</th>
+      <th onclick="sortColumn(this, 68, 2)">BoneCamera</th>
+      <th onclick="sortColumn(this, 69, 0)">ChainOrder</th>
+      <th onclick="sortColumn(this, 70, 0)">Flag_ShareSlot</th>
+      <th onclick="sortColumn(this, 71, 0)">Value1</th>
+      <th onclick="sortColumn(this, 72, 0)">Value2</th>
+      <th onclick="sortColumn(this, 73, 0)">Value3</th>
+      <th onclick="sortColumn(this, 74, 0)">Value4</th>
+      <th onclick="sortColumn(this, 75, 0)">Dlc</th>
+      <th onclick="sortColumn(this, 76, 0)">UniqueDirection2</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td>
+        <details>
+          <summary>6 refs</summary>
+               <a href="CHR_PC.html#1">CHR_PC#ノア</a>
+          <br/><a href="CHR_PC.html#30">CHR_PC#ノア</a>
+          <br/><a href="MNU_UroSkillList.html#1">MNU_UroSkillList#1</a>
+          <br/><a href="MNU_UroSkillList.html#2">MNU_UroSkillList#2</a>
+          <br/><a href="MNU_UroSkillList.html#3">MNU_UroSkillList#3</a>
+          <br/><a href="MNU_UroSkillList.html#4">MNU_UroSkillList#4</a>
+        </details>
+      </td>
+      <td>&lt;EE420A99&gt;</td>
+      <td>NOAH</td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>ch02000110</td>
+      <td>ch02000110</td>
+      <td><a href="RSC_IK.html#13">13</a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>200</td>
+      <td>0</td>
+      <td>1</td>
+      <td>2</td>
+      <td><a href="SYS_EffConvert.html#2">2</a></td>
+      <td>6</td>
+      <td>66</td>
+      <td>2</td>
+      <td>4</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15</td>
+      <td>450</td>
+      <td>25</td>
+      <td>22</td>
+      <td>39</td>
+      <td>27</td>
+      <td>9000</td>
+      <td>502</td>
+      <td>444</td>
+      <td>388</td>
+      <td>269</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>2700</td>
+      <td>50</td>
+      <td>50</td>
+      <td><a href="BTL_Arts_PC.html#474"><span class="nobr">ファントムスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#475"><span class="nobr">ドラゴンテイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#479"><span class="nobr">ユニゾンストライク</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#480"><span class="nobr">メガスピンエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#481"><span class="nobr">オリジンブレイド</span></a></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>BTL_WpnParamU1</td>
+      <td>50</td>
+      <td>2</td>
+      <td>5</td>
+      <td>1</td>
+      <td>90</td>
+      <td>light_shield</td>
+      <td>31</td>
+      <td></td>
+      <td><a href="D9B88F26.html#28"><span class="nobr">極限解放</span></a></td>
+      <td>5016</td>
+      <td>5</td>
+      <td>5</td>
+      <td>1</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td>
+        <details>
+          <summary>6 refs</summary>
+               <a href="CHR_PC.html#2">CHR_PC#ミオ</a>
+          <br/><a href="CHR_PC.html#31">CHR_PC#ミオ</a>
+          <br/><a href="MNU_UroSkillList.html#5">MNU_UroSkillList#5</a>
+          <br/><a href="MNU_UroSkillList.html#6">MNU_UroSkillList#6</a>
+          <br/><a href="MNU_UroSkillList.html#7">MNU_UroSkillList#7</a>
+          <br/><a href="MNU_UroSkillList.html#8">MNU_UroSkillList#8</a>
+        </details>
+      </td>
+      <td>&lt;9B29D7E8&gt;</td>
+      <td>MIO</td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>1</td>
+      <td>ch02000210</td>
+      <td>ch02000210</td>
+      <td><a href="RSC_IK.html#13">13</a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>200</td>
+      <td>0</td>
+      <td>1</td>
+      <td>2</td>
+      <td><a href="SYS_EffConvert.html#2">2</a></td>
+      <td>7</td>
+      <td>70</td>
+      <td>1</td>
+      <td>2</td>
+      <td>5</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15</td>
+      <td>431</td>
+      <td>23</td>
+      <td>22</td>
+      <td>39</td>
+      <td>30</td>
+      <td>8625</td>
+      <td>466</td>
+      <td>444</td>
+      <td>387</td>
+      <td>302</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>2700</td>
+      <td>50</td>
+      <td>50</td>
+      <td><a href="BTL_Arts_PC.html#485"><span class="nobr">デッドリースクリュー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#488"><span class="nobr">シャイニングハイロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#489"><span class="nobr">ジャガースクラッチ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#490"><span class="nobr">レゾナンスエッジ</span></a></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>BTL_WpnParamU2</td>
+      <td>50</td>
+      <td>1</td>
+      <td>5</td>
+      <td>1</td>
+      <td>90</td>
+      <td>light_shield</td>
+      <td>32</td>
+      <td></td>
+      <td><a href="D9B88F26.html#29"><span class="nobr">転瞬千撃</span></a></td>
+      <td>5017</td>
+      <td>4</td>
+      <td>5</td>
+      <td>1</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td>
+        <details>
+          <summary>5 refs</summary>
+               <a href="CHR_PC.html#3">CHR_PC#ユーニ</a>
+          <br/><a href="MNU_UroSkillList.html#9">MNU_UroSkillList#9</a>
+          <br/><a href="MNU_UroSkillList.html#10">MNU_UroSkillList#10</a>
+          <br/><a href="MNU_UroSkillList.html#11">MNU_UroSkillList#11</a>
+          <br/><a href="MNU_UroSkillList.html#12">MNU_UroSkillList#12</a>
+        </details>
+      </td>
+      <td>&lt;DE36208B&gt;</td>
+      <td>EUNIE</td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>1</td>
+      <td>ch02000310</td>
+      <td>ch02000310</td>
+      <td><a href="RSC_IK.html#13">13</a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>200</td>
+      <td>0</td>
+      <td>1</td>
+      <td>7</td>
+      <td></td>
+      <td>8</td>
+      <td>74</td>
+      <td>3</td>
+      <td>5</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15</td>
+      <td>413</td>
+      <td>22</td>
+      <td>26</td>
+      <td>41</td>
+      <td>27</td>
+      <td>8250</td>
+      <td>444</td>
+      <td>524</td>
+      <td>408</td>
+      <td>270</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>2700</td>
+      <td>50</td>
+      <td>50</td>
+      <td><a href="BTL_Arts_PC.html#493"><span class="nobr">ライトニングアロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#495"><span class="nobr">タイフーンフィールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#497"><span class="nobr">ラプターレイド</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#499"><span class="nobr">セイクリッドキャノン</span></a></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>BTL_WpnParamU3</td>
+      <td>50</td>
+      <td>3</td>
+      <td>5</td>
+      <td>1</td>
+      <td>90</td>
+      <td>light_shield</td>
+      <td>33</td>
+      <td></td>
+      <td><a href="D9B88F26.html#30"><span class="nobr">光翼天衝</span></a></td>
+      <td>5018</td>
+      <td>4</td>
+      <td>5</td>
+      <td>4</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td>
+        <details>
+          <summary>5 refs</summary>
+               <a href="CHR_PC.html#4">CHR_PC#タイオン</a>
+          <br/><a href="MNU_UroSkillList.html#13">MNU_UroSkillList#13</a>
+          <br/><a href="MNU_UroSkillList.html#14">MNU_UroSkillList#14</a>
+          <br/><a href="MNU_UroSkillList.html#15">MNU_UroSkillList#15</a>
+          <br/><a href="MNU_UroSkillList.html#16">MNU_UroSkillList#16</a>
+        </details>
+      </td>
+      <td>&lt;AC301BA3&gt;</td>
+      <td>TAION</td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>ch02000410</td>
+      <td>ch02000410</td>
+      <td><a href="RSC_IK.html#14">14</a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>200</td>
+      <td>0</td>
+      <td>1</td>
+      <td>7</td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>3</td>
+      <td>6</td>
+      <td>7</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15</td>
+      <td>413</td>
+      <td>23</td>
+      <td>25</td>
+      <td>42</td>
+      <td>25</td>
+      <td>8250</td>
+      <td>463</td>
+      <td>502</td>
+      <td>423</td>
+      <td>254</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>2700</td>
+      <td>50</td>
+      <td>50</td>
+      <td><a href="BTL_Arts_PC.html#502"><span class="nobr">送り鴉</span></a></td>
+      <td><a href="BTL_Arts_PC.html#503"><span class="nobr">土蜘蛛</span></a></td>
+      <td><a href="BTL_Arts_PC.html#507"><span class="nobr">微塵隠れ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#508"><span class="nobr">八相発破</span></a></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>BTL_WpnParamU4</td>
+      <td>50</td>
+      <td>3</td>
+      <td>5</td>
+      <td>1</td>
+      <td>90</td>
+      <td>light_shield</td>
+      <td>34</td>
+      <td></td>
+      <td><a href="D9B88F26.html#31"><span class="nobr">浄眼天心</span></a></td>
+      <td>5019</td>
+      <td>4</td>
+      <td>5</td>
+      <td>3</td>
+      <td>5</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td>
+        <details>
+          <summary>5 refs</summary>
+               <a href="CHR_PC.html#5">CHR_PC#ランツ</a>
+          <br/><a href="MNU_UroSkillList.html#17">MNU_UroSkillList#17</a>
+          <br/><a href="MNU_UroSkillList.html#18">MNU_UroSkillList#18</a>
+          <br/><a href="MNU_UroSkillList.html#19">MNU_UroSkillList#19</a>
+          <br/><a href="MNU_UroSkillList.html#20">MNU_UroSkillList#20</a>
+        </details>
+      </td>
+      <td>&lt;18EE8417&gt;</td>
+      <td>LANZ</td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>ch02000510</td>
+      <td>ch02000510</td>
+      <td><a href="RSC_IK.html#13">13</a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>200</td>
+      <td>0</td>
+      <td>1</td>
+      <td>2</td>
+      <td><a href="SYS_EffConvert.html#2">2</a></td>
+      <td>9</td>
+      <td>81</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15</td>
+      <td>488</td>
+      <td>24</td>
+      <td>22</td>
+      <td>39</td>
+      <td>25</td>
+      <td>9750</td>
+      <td>482</td>
+      <td>442</td>
+      <td>388</td>
+      <td>254</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>2700</td>
+      <td>50</td>
+      <td>50</td>
+      <td><a href="BTL_Arts_PC.html#511"><span class="nobr">パニッシュメントレイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#512"><span class="nobr">サドンインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#516"><span class="nobr">バーニングレイン</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#517"><span class="nobr">ウィニングラッシュ</span></a></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>BTL_WpnParamU5</td>
+      <td>50</td>
+      <td>2</td>
+      <td>5</td>
+      <td>1</td>
+      <td>90</td>
+      <td>light_shield</td>
+      <td>35</td>
+      <td></td>
+      <td><a href="D9B88F26.html#32"><span class="nobr">悪鬼粉砕</span></a></td>
+      <td>5020</td>
+      <td>4</td>
+      <td>5</td>
+      <td>1</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td>
+        <details>
+          <summary>5 refs</summary>
+               <a href="CHR_PC.html#6">CHR_PC#セナ</a>
+          <br/><a href="MNU_UroSkillList.html#21">MNU_UroSkillList#21</a>
+          <br/><a href="MNU_UroSkillList.html#22">MNU_UroSkillList#22</a>
+          <br/><a href="MNU_UroSkillList.html#23">MNU_UroSkillList#23</a>
+          <br/><a href="MNU_UroSkillList.html#24">MNU_UroSkillList#24</a>
+        </details>
+      </td>
+      <td>&lt;8B725907&gt;</td>
+      <td>SENA</td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>1</td>
+      <td>ch02000610</td>
+      <td>ch02000610</td>
+      <td><a href="RSC_IK.html#13">13</a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>200</td>
+      <td>0</td>
+      <td>1</td>
+      <td>2</td>
+      <td><a href="SYS_EffConvert.html#2">2</a></td>
+      <td>10</td>
+      <td>85</td>
+      <td>2</td>
+      <td>3</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15</td>
+      <td>450</td>
+      <td>26</td>
+      <td>22</td>
+      <td>37</td>
+      <td>27</td>
+      <td>9000</td>
+      <td>522</td>
+      <td>441</td>
+      <td>371</td>
+      <td>269</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>2700</td>
+      <td>50</td>
+      <td>50</td>
+      <td><a href="BTL_Arts_PC.html#520"><span class="nobr">アースクラッシャー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#522"><span class="nobr">モータルバレット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#525"><span class="nobr">ダイノアッパー</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#526"><span class="nobr">ハンマーレボリューション</span></a></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>BTL_WpnParamU6</td>
+      <td>50</td>
+      <td>2</td>
+      <td>5</td>
+      <td>1</td>
+      <td>90</td>
+      <td>light_shield</td>
+      <td>36</td>
+      <td></td>
+      <td><a href="D9B88F26.html#33"><span class="nobr">全力爆縮</span></a></td>
+      <td>5021</td>
+      <td>5</td>
+      <td>5</td>
+      <td>1</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>&lt;C23E0B91&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>ch42000210</td>
+      <td>ch42000210</td>
+      <td><a href="RSC_IK.html#13">13</a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>200</td>
+      <td>0</td>
+      <td>1</td>
+      <td>2</td>
+      <td><a href="SYS_EffConvert.html#2">2</a></td>
+      <td>0</td>
+      <td>0</td>
+      <td>2</td>
+      <td>4</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15</td>
+      <td>450</td>
+      <td>25</td>
+      <td>22</td>
+      <td>39</td>
+      <td>27</td>
+      <td>9000</td>
+      <td>502</td>
+      <td>444</td>
+      <td>388</td>
+      <td>269</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>2700</td>
+      <td>50</td>
+      <td>50</td>
+      <td><a href="BTL_Arts_PC.html#474"><span class="nobr">ファントムスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#475"><span class="nobr">ドラゴンテイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#479"><span class="nobr">ユニゾンストライク</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>BTL_WpnParamU1</td>
+      <td>50</td>
+      <td>2</td>
+      <td>16</td>
+      <td>1</td>
+      <td>90</td>
+      <td>light_shield</td>
+      <td>31</td>
+      <td></td>
+      <td><a href="D9B88F26.html#28"><span class="nobr">極限解放</span></a></td>
+      <td>0</td>
+      <td>5</td>
+      <td>5</td>
+      <td>1</td>
+      <td>3</td>
+      <td>4</td>
+      <td>194</td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>&lt;99CE1EEC&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>ch42000210</td>
+      <td>ch42000210</td>
+      <td><a href="RSC_IK.html#13">13</a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>200</td>
+      <td>0</td>
+      <td>1</td>
+      <td>2</td>
+      <td><a href="SYS_EffConvert.html#2">2</a></td>
+      <td>0</td>
+      <td>0</td>
+      <td>2</td>
+      <td>4</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15</td>
+      <td>450</td>
+      <td>25</td>
+      <td>22</td>
+      <td>39</td>
+      <td>27</td>
+      <td>9000</td>
+      <td>502</td>
+      <td>444</td>
+      <td>388</td>
+      <td>269</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>2700</td>
+      <td>50</td>
+      <td>50</td>
+      <td><a href="BTL_Arts_PC.html#474"><span class="nobr">ファントムスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#475"><span class="nobr">ドラゴンテイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#479"><span class="nobr">ユニゾンストライク</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>BTL_WpnParamU1</td>
+      <td>50</td>
+      <td>2</td>
+      <td>17</td>
+      <td>1</td>
+      <td>90</td>
+      <td>light_shield</td>
+      <td>31</td>
+      <td></td>
+      <td><a href="D9B88F26.html#28"><span class="nobr">極限解放</span></a></td>
+      <td>0</td>
+      <td>5</td>
+      <td>5</td>
+      <td>1</td>
+      <td>3</td>
+      <td>4</td>
+      <td>239</td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>&lt;AD023189&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>ch42000210</td>
+      <td>ch42000210</td>
+      <td><a href="RSC_IK.html#13">13</a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>200</td>
+      <td>0</td>
+      <td>1</td>
+      <td>2</td>
+      <td><a href="SYS_EffConvert.html#2">2</a></td>
+      <td>0</td>
+      <td>0</td>
+      <td>2</td>
+      <td>4</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15</td>
+      <td>450</td>
+      <td>25</td>
+      <td>22</td>
+      <td>39</td>
+      <td>27</td>
+      <td>9000</td>
+      <td>502</td>
+      <td>444</td>
+      <td>388</td>
+      <td>269</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>2700</td>
+      <td>50</td>
+      <td>50</td>
+      <td><a href="BTL_Arts_PC.html#474"><span class="nobr">ファントムスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#475"><span class="nobr">ドラゴンテイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#479"><span class="nobr">ユニゾンストライク</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>BTL_WpnParamU1</td>
+      <td>50</td>
+      <td>2</td>
+      <td>18</td>
+      <td>1</td>
+      <td>90</td>
+      <td>light_shield</td>
+      <td>31</td>
+      <td></td>
+      <td><a href="D9B88F26.html#28"><span class="nobr">極限解放</span></a></td>
+      <td>0</td>
+      <td>5</td>
+      <td>5</td>
+      <td>1</td>
+      <td>3</td>
+      <td>4</td>
+      <td>203</td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>&lt;B840330C&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>ch42000210</td>
+      <td>ch42000210</td>
+      <td><a href="RSC_IK.html#13">13</a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>200</td>
+      <td>0</td>
+      <td>1</td>
+      <td>2</td>
+      <td><a href="SYS_EffConvert.html#2">2</a></td>
+      <td>0</td>
+      <td>0</td>
+      <td>2</td>
+      <td>4</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15</td>
+      <td>450</td>
+      <td>25</td>
+      <td>22</td>
+      <td>39</td>
+      <td>27</td>
+      <td>9000</td>
+      <td>502</td>
+      <td>444</td>
+      <td>388</td>
+      <td>269</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>2700</td>
+      <td>50</td>
+      <td>50</td>
+      <td><a href="BTL_Arts_PC.html#474"><span class="nobr">ファントムスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#475"><span class="nobr">ドラゴンテイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#479"><span class="nobr">ユニゾンストライク</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>BTL_WpnParamU1</td>
+      <td>50</td>
+      <td>2</td>
+      <td>19</td>
+      <td>1</td>
+      <td>90</td>
+      <td>light_shield</td>
+      <td>31</td>
+      <td></td>
+      <td><a href="D9B88F26.html#28"><span class="nobr">極限解放</span></a></td>
+      <td>0</td>
+      <td>5</td>
+      <td>5</td>
+      <td>1</td>
+      <td>3</td>
+      <td>4</td>
+      <td>212</td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>&lt;C3ACF86C&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>ch42000210</td>
+      <td>ch42000210</td>
+      <td><a href="RSC_IK.html#13">13</a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>200</td>
+      <td>0</td>
+      <td>1</td>
+      <td>2</td>
+      <td><a href="SYS_EffConvert.html#2">2</a></td>
+      <td>0</td>
+      <td>0</td>
+      <td>2</td>
+      <td>4</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15</td>
+      <td>450</td>
+      <td>25</td>
+      <td>22</td>
+      <td>39</td>
+      <td>27</td>
+      <td>9000</td>
+      <td>502</td>
+      <td>444</td>
+      <td>388</td>
+      <td>269</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>2700</td>
+      <td>50</td>
+      <td>50</td>
+      <td><a href="BTL_Arts_PC.html#474"><span class="nobr">ファントムスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#475"><span class="nobr">ドラゴンテイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#479"><span class="nobr">ユニゾンストライク</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>BTL_WpnParamU1</td>
+      <td>50</td>
+      <td>2</td>
+      <td>20</td>
+      <td>1</td>
+      <td>90</td>
+      <td>light_shield</td>
+      <td>31</td>
+      <td></td>
+      <td><a href="D9B88F26.html#28"><span class="nobr">極限解放</span></a></td>
+      <td>0</td>
+      <td>5</td>
+      <td>5</td>
+      <td>1</td>
+      <td>3</td>
+      <td>4</td>
+      <td>221</td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>&lt;4B6B1DE7&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>ch42000210</td>
+      <td>ch42000210</td>
+      <td><a href="RSC_IK.html#13">13</a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>200</td>
+      <td>0</td>
+      <td>1</td>
+      <td>2</td>
+      <td><a href="SYS_EffConvert.html#2">2</a></td>
+      <td>0</td>
+      <td>0</td>
+      <td>2</td>
+      <td>4</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15</td>
+      <td>450</td>
+      <td>25</td>
+      <td>22</td>
+      <td>39</td>
+      <td>27</td>
+      <td>9000</td>
+      <td>502</td>
+      <td>444</td>
+      <td>388</td>
+      <td>269</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>2700</td>
+      <td>50</td>
+      <td>50</td>
+      <td><a href="BTL_Arts_PC.html#474"><span class="nobr">ファントムスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#475"><span class="nobr">ドラゴンテイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#479"><span class="nobr">ユニゾンストライク</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>BTL_WpnParamU1</td>
+      <td>50</td>
+      <td>2</td>
+      <td>21</td>
+      <td>1</td>
+      <td>90</td>
+      <td>light_shield</td>
+      <td>31</td>
+      <td></td>
+      <td><a href="D9B88F26.html#28"><span class="nobr">極限解放</span></a></td>
+      <td>0</td>
+      <td>5</td>
+      <td>5</td>
+      <td>1</td>
+      <td>3</td>
+      <td>4</td>
+      <td>230</td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>&lt;AD3E868C&gt;</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>ch42000210</td>
+      <td>ch42000210</td>
+      <td><a href="RSC_IK.html#13">13</a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>200</td>
+      <td>0</td>
+      <td>1</td>
+      <td>2</td>
+      <td><a href="SYS_EffConvert.html#2">2</a></td>
+      <td>0</td>
+      <td>0</td>
+      <td>2</td>
+      <td>4</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15</td>
+      <td>450</td>
+      <td>55</td>
+      <td>22</td>
+      <td>39</td>
+      <td>27</td>
+      <td>9000</td>
+      <td>563</td>
+      <td>444</td>
+      <td>388</td>
+      <td>269</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>2700</td>
+      <td>50</td>
+      <td>50</td>
+      <td><a href="BTL_Arts_PC.html#474"><span class="nobr">ファントムスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#475"><span class="nobr">ドラゴンテイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#479"><span class="nobr">ユニゾンストライク</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>BTL_WpnParamU1</td>
+      <td>50</td>
+      <td>2</td>
+      <td>22</td>
+      <td>1</td>
+      <td>90</td>
+      <td>light_shield</td>
+      <td>31</td>
+      <td></td>
+      <td><a href="D9B88F26.html#28"><span class="nobr">極限解放</span></a></td>
+      <td>0</td>
+      <td>5</td>
+      <td>5</td>
+      <td>1</td>
+      <td>3</td>
+      <td>4</td>
+      <td>248</td>
+    </tr>
+  </table>
+</body>
+</html>

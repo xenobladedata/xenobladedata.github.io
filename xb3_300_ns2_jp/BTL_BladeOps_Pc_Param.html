@@ -1,0 +1,2013 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>BTL_BladeOps_Pc_Param</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>BTL_BladeOps_Pc_Param</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">ID</th>
+      <th onclick="sortColumn(this, 3, 0)">PcID</th>
+      <th onclick="sortColumn(this, 4, 0)">field_0657F8AB</th>
+      <th onclick="sortColumn(this, 5, 0)">field_E6EB11FD</th>
+      <th onclick="sortColumn(this, 6, 1)">Interval1</th>
+      <th onclick="sortColumn(this, 7, 0)">field_39E3A345</th>
+      <th onclick="sortColumn(this, 8, 0)">field_6547FEDB</th>
+      <th onclick="sortColumn(this, 9, 1)">Interval2</th>
+      <th onclick="sortColumn(this, 10, 0)">field_BD0133FF</th>
+      <th onclick="sortColumn(this, 11, 0)">field_8CBFED92</th>
+      <th onclick="sortColumn(this, 12, 1)">Interval3</th>
+      <th onclick="sortColumn(this, 13, 0)">field_16B232AC</th>
+      <th onclick="sortColumn(this, 14, 0)">field_2EFA6197</th>
+      <th onclick="sortColumn(this, 15, 1)">Interval4</th>
+      <th onclick="sortColumn(this, 16, 0)">field_18E2D5FB</th>
+      <th onclick="sortColumn(this, 17, 0)">field_7854BBFC</th>
+      <th onclick="sortColumn(this, 18, 1)">Interval5</th>
+      <th onclick="sortColumn(this, 19, 0)">field_42551B9C</th>
+      <th onclick="sortColumn(this, 20, 0)">field_A78E24FB</th>
+      <th onclick="sortColumn(this, 21, 1)">Interval6</th>
+      <th onclick="sortColumn(this, 22, 0)">ArtsBullet</th>
+      <th onclick="sortColumn(this, 23, 0)">ArtsID</th>
+      <th onclick="sortColumn(this, 24, 0)">ArtsSlotNo</th>
+      <th onclick="sortColumn(this, 25, 0)">ArtsRecast</th>
+      <th onclick="sortColumn(this, 26, 2)">field_D811A4FA</th>
+      <th onclick="sortColumn(this, 27, 1)">ArtsEndTime</th>
+      <th onclick="sortColumn(this, 28, 1)">field_0660523C</th>
+      <th onclick="sortColumn(this, 29, 1)">field_B17149B0</th>
+      <th onclick="sortColumn(this, 30, 1)">field_F91ED5EC</th>
+      <th onclick="sortColumn(this, 31, 1)">field_C37D7FCB</th>
+      <th onclick="sortColumn(this, 32, 1)">field_236CC863</th>
+      <th onclick="sortColumn(this, 33, 1)">field_C5FEBED7</th>
+      <th onclick="sortColumn(this, 34, 1)">field_FD3D439E</th>
+      <th onclick="sortColumn(this, 35, 1)">field_F42229EF</th>
+      <th onclick="sortColumn(this, 36, 1)">field_D18BAFF4</th>
+      <th onclick="sortColumn(this, 37, 1)">field_F8071B63</th>
+      <th onclick="sortColumn(this, 38, 1)">field_68A470E6</th>
+      <th onclick="sortColumn(this, 39, 1)">field_FA0985CB</th>
+      <th onclick="sortColumn(this, 40, 1)">field_EBDFDD7A</th>
+      <th onclick="sortColumn(this, 41, 1)">field_FDEF4BDB</th>
+      <th onclick="sortColumn(this, 42, 0)">field_0C9A87A3</th>
+      <th onclick="sortColumn(this, 43, 0)">field_22E1E4E6</th>
+      <th onclick="sortColumn(this, 44, 0)">field_51EDB105</th>
+      <th onclick="sortColumn(this, 45, 1)">field_88E86E31</th>
+      <th onclick="sortColumn(this, 46, 2)">field_BED7055D</th>
+      <th onclick="sortColumn(this, 47, 2)">ArtsCaption</th>
+      <th onclick="sortColumn(this, 48, 2)">WeaponCaption</th>
+      <th onclick="sortColumn(this, 49, 2)">field_9865BE05</th>
+      <th onclick="sortColumn(this, 50, 2)">Name</th>
+      <th onclick="sortColumn(this, 51, 2)">DebugName</th>
+      <th onclick="sortColumn(this, 52, 2)">field_BDEDA0B9</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>&lt;0ECDDAE2&gt;</td>
+      <td><a href="CHR_PC.html#1"><span class="nobr">ノア</span></a></td>
+      <td>29</td>
+      <td>29</td>
+      <td>2.1</td>
+      <td>31</td>
+      <td>31</td>
+      <td>2.05</td>
+      <td>34</td>
+      <td>34</td>
+      <td>2</td>
+      <td>37</td>
+      <td>37</td>
+      <td>1.95</td>
+      <td>37</td>
+      <td>37</td>
+      <td>1.9</td>
+      <td>37</td>
+      <td>37</td>
+      <td>1.85</td>
+      <td>911</td>
+      <td>17</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_noa_wp01_ta01</td>
+      <td>1.45</td>
+      <td>550</td>
+      <td>2200</td>
+      <td>35</td>
+      <td>140</td>
+      <td>18</td>
+      <td>36</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>30</td>
+      <td>30</td>
+      <td>5</td>
+      <td>5</td>
+      <td>2</td>
+      <td>103</td>
+      <td>1</td>
+      <td>10</td>
+      <td>116</td>
+      <td>109</td>
+      <td>78</td>
+      <td>125</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops001</td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>&lt;C9A8F348&gt;</td>
+      <td><a href="CHR_PC.html#2"><span class="nobr">ミオ</span></a></td>
+      <td>40</td>
+      <td>41</td>
+      <td>2.2</td>
+      <td>42</td>
+      <td>49</td>
+      <td>2.15</td>
+      <td>50</td>
+      <td>61</td>
+      <td>2.1</td>
+      <td>62</td>
+      <td>73</td>
+      <td>2.05</td>
+      <td>62</td>
+      <td>73</td>
+      <td>2</td>
+      <td>62</td>
+      <td>73</td>
+      <td>1.95</td>
+      <td>913</td>
+      <td>38</td>
+      <td>0</td>
+      <td>21</td>
+      <td>btl_mio_wp02_ta01</td>
+      <td>3</td>
+      <td>720</td>
+      <td>2880</td>
+      <td>28</td>
+      <td>112</td>
+      <td>32</td>
+      <td>40</td>
+      <td>3</td>
+      <td>12</td>
+      <td>0.945</td>
+      <td>0.945</td>
+      <td>10</td>
+      <td>10</td>
+      <td>20</td>
+      <td>20</td>
+      <td>1</td>
+      <td>29</td>
+      <td>5</td>
+      <td>10</td>
+      <td>130</td>
+      <td>112</td>
+      <td>79</td>
+      <td>122</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops002</td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>&lt;A76B87D1&gt;</td>
+      <td><a href="CHR_PC.html#3"><span class="nobr">ユーニ</span></a></td>
+      <td>74</td>
+      <td>77</td>
+      <td>2</td>
+      <td>78</td>
+      <td>83</td>
+      <td>1.95</td>
+      <td>84</td>
+      <td>93</td>
+      <td>1.9</td>
+      <td>94</td>
+      <td>103</td>
+      <td>1.85</td>
+      <td>94</td>
+      <td>103</td>
+      <td>1.8</td>
+      <td>94</td>
+      <td>103</td>
+      <td>1.75</td>
+      <td>915</td>
+      <td>54</td>
+      <td>0</td>
+      <td>27</td>
+      <td>btl_eunie_wp03_ta01</td>
+      <td>2</td>
+      <td>440</td>
+      <td>1760</td>
+      <td>25</td>
+      <td>100</td>
+      <td>13</td>
+      <td>26</td>
+      <td>27</td>
+      <td>108</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>20</td>
+      <td>20</td>
+      <td>5</td>
+      <td>5</td>
+      <td>4</td>
+      <td>30</td>
+      <td>6</td>
+      <td>5</td>
+      <td>118</td>
+      <td>114</td>
+      <td>80</td>
+      <td>122</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops003</td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>&lt;2D0E2299&gt;</td>
+      <td><a href="CHR_PC.html#4"><span class="nobr">タイオン</span></a></td>
+      <td>104</td>
+      <td>105</td>
+      <td>2</td>
+      <td>108</td>
+      <td>110</td>
+      <td>1.95</td>
+      <td>114</td>
+      <td>116</td>
+      <td>1.9</td>
+      <td>120</td>
+      <td>122</td>
+      <td>1.85</td>
+      <td>120</td>
+      <td>122</td>
+      <td>1.8</td>
+      <td>120</td>
+      <td>122</td>
+      <td>1.75</td>
+      <td>917</td>
+      <td>75</td>
+      <td>0</td>
+      <td>27</td>
+      <td>btl_taion_wp04_ta01</td>
+      <td>2</td>
+      <td>450</td>
+      <td>1800</td>
+      <td>24</td>
+      <td>96</td>
+      <td>14</td>
+      <td>28</td>
+      <td>30</td>
+      <td>120</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>15</td>
+      <td>15</td>
+      <td>5</td>
+      <td>5</td>
+      <td>3</td>
+      <td>30</td>
+      <td>6</td>
+      <td>5</td>
+      <td>118</td>
+      <td>114</td>
+      <td>81</td>
+      <td>122</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops004</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>&lt;2E86F7F5&gt;</td>
+      <td><a href="CHR_PC.html#5"><span class="nobr">ランツ</span></a></td>
+      <td>126</td>
+      <td>126</td>
+      <td>2.2</td>
+      <td>128</td>
+      <td>129</td>
+      <td>2.15</td>
+      <td>133</td>
+      <td>135</td>
+      <td>2.1</td>
+      <td>140</td>
+      <td>142</td>
+      <td>2.05</td>
+      <td>140</td>
+      <td>142</td>
+      <td>2</td>
+      <td>140</td>
+      <td>142</td>
+      <td>1.95</td>
+      <td>919</td>
+      <td>92</td>
+      <td>0</td>
+      <td>21</td>
+      <td>btl_p01_wp19_ta01</td>
+      <td>3</td>
+      <td>840</td>
+      <td>3360</td>
+      <td>30</td>
+      <td>120</td>
+      <td>35</td>
+      <td>40</td>
+      <td>3</td>
+      <td>12</td>
+      <td>0.855</td>
+      <td>0.855</td>
+      <td>10</td>
+      <td>10</td>
+      <td>20</td>
+      <td>20</td>
+      <td>6</td>
+      <td>29</td>
+      <td>2</td>
+      <td>5</td>
+      <td>117</td>
+      <td>112</td>
+      <td>82</td>
+      <td>122</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops005</td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>&lt;34F0CC2B&gt;</td>
+      <td><a href="CHR_PC.html#6"><span class="nobr">セナ</span></a></td>
+      <td>147</td>
+      <td>148</td>
+      <td>2.1</td>
+      <td>149</td>
+      <td>150</td>
+      <td>2.05</td>
+      <td>152</td>
+      <td>155</td>
+      <td>2</td>
+      <td>158</td>
+      <td>161</td>
+      <td>1.95</td>
+      <td>158</td>
+      <td>161</td>
+      <td>1.9</td>
+      <td>158</td>
+      <td>161</td>
+      <td>1.85</td>
+      <td>921</td>
+      <td>110</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_sena_wp06_ta01</td>
+      <td>1.2</td>
+      <td>550</td>
+      <td>2200</td>
+      <td>22</td>
+      <td>88</td>
+      <td>18</td>
+      <td>36</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>15</td>
+      <td>15</td>
+      <td>5</td>
+      <td>5</td>
+      <td>5</td>
+      <td>130</td>
+      <td>14</td>
+      <td>45</td>
+      <td>119</td>
+      <td>110</td>
+      <td>83</td>
+      <td>123</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops006</td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>&lt;A06B717E&gt;</td>
+      <td><a href="CHR_PC.html#7"><span class="nobr">エセル</span></a></td>
+      <td>164</td>
+      <td>165</td>
+      <td>2.1</td>
+      <td>168</td>
+      <td>169</td>
+      <td>2.05</td>
+      <td>172</td>
+      <td>175</td>
+      <td>2</td>
+      <td>180</td>
+      <td>183</td>
+      <td>1.95</td>
+      <td>180</td>
+      <td>183</td>
+      <td>1.9</td>
+      <td>180</td>
+      <td>183</td>
+      <td>1.85</td>
+      <td>923</td>
+      <td>126</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_p01_wp07_ta01</td>
+      <td>1.3</td>
+      <td>540</td>
+      <td>2160</td>
+      <td>20</td>
+      <td>80</td>
+      <td>18</td>
+      <td>36</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.945</td>
+      <td>0.945</td>
+      <td>35</td>
+      <td>35</td>
+      <td>5</td>
+      <td>5</td>
+      <td>12</td>
+      <td>130</td>
+      <td>14</td>
+      <td>45</td>
+      <td>119</td>
+      <td>110</td>
+      <td>84</td>
+      <td>123</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops007</td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>&lt;44FCBD54&gt;</td>
+      <td><a href="CHR_PC.html#8"><span class="nobr">リク＆マナナ</span></a></td>
+      <td>188</td>
+      <td>188</td>
+      <td>2.1</td>
+      <td>189</td>
+      <td>191</td>
+      <td>2.05</td>
+      <td>192</td>
+      <td>197</td>
+      <td>2</td>
+      <td>198</td>
+      <td>203</td>
+      <td>1.95</td>
+      <td>198</td>
+      <td>203</td>
+      <td>1.9</td>
+      <td>198</td>
+      <td>203</td>
+      <td>1.85</td>
+      <td>925</td>
+      <td>151</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_p08_wp08_ca01</td>
+      <td>2.95</td>
+      <td>490</td>
+      <td>1960</td>
+      <td>22</td>
+      <td>88</td>
+      <td>18</td>
+      <td>36</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.855</td>
+      <td>0.855</td>
+      <td>15</td>
+      <td>15</td>
+      <td>10</td>
+      <td>10</td>
+      <td>1</td>
+      <td>130</td>
+      <td>14</td>
+      <td>46</td>
+      <td>120</td>
+      <td>111</td>
+      <td>85</td>
+      <td>123</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops008</td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>&lt;13ABBEF9&gt;</td>
+      <td><a href="CHR_PC.html#9"><span class="nobr">マナナ</span></a></td>
+      <td>204</td>
+      <td>204</td>
+      <td>2.1</td>
+      <td>205</td>
+      <td>207</td>
+      <td>2.05</td>
+      <td>208</td>
+      <td>212</td>
+      <td>2</td>
+      <td>213</td>
+      <td>217</td>
+      <td>1.95</td>
+      <td>213</td>
+      <td>217</td>
+      <td>1.9</td>
+      <td>213</td>
+      <td>217</td>
+      <td>1.85</td>
+      <td>927</td>
+      <td>152</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_p08_wp08_ca01</td>
+      <td>0</td>
+      <td>490</td>
+      <td>1960</td>
+      <td>22</td>
+      <td>88</td>
+      <td>18</td>
+      <td>36</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.855</td>
+      <td>0.855</td>
+      <td>15</td>
+      <td>15</td>
+      <td>10</td>
+      <td>10</td>
+      <td>0</td>
+      <td>0</td>
+      <td>14</td>
+      <td>46</td>
+      <td>120</td>
+      <td>111</td>
+      <td>85</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>&lt;DC85689A&gt;</td>
+      <td><a href="CHR_PC.html#10"><span class="nobr">イスルギ</span></a></td>
+      <td>218</td>
+      <td>221</td>
+      <td>2</td>
+      <td>223</td>
+      <td>226</td>
+      <td>1.95</td>
+      <td>229</td>
+      <td>236</td>
+      <td>1.9</td>
+      <td>239</td>
+      <td>246</td>
+      <td>1.85</td>
+      <td>239</td>
+      <td>246</td>
+      <td>1.8</td>
+      <td>239</td>
+      <td>246</td>
+      <td>1.75</td>
+      <td>928</td>
+      <td>172</td>
+      <td>0</td>
+      <td>27</td>
+      <td>btl_p01_wp09_ta01</td>
+      <td>3</td>
+      <td>440</td>
+      <td>1760</td>
+      <td>24</td>
+      <td>96</td>
+      <td>15</td>
+      <td>30</td>
+      <td>27</td>
+      <td>108</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>15</td>
+      <td>15</td>
+      <td>5</td>
+      <td>5</td>
+      <td>4</td>
+      <td>75</td>
+      <td>15</td>
+      <td>2</td>
+      <td>121</td>
+      <td>114</td>
+      <td>86</td>
+      <td>118</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops010</td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>&lt;3C945678&gt;</td>
+      <td><a href="CHR_PC.html#11"><span class="nobr">ミヤビ</span></a></td>
+      <td>249</td>
+      <td>252</td>
+      <td>2</td>
+      <td>253</td>
+      <td>258</td>
+      <td>1.95</td>
+      <td>260</td>
+      <td>267</td>
+      <td>1.9</td>
+      <td>269</td>
+      <td>276</td>
+      <td>1.85</td>
+      <td>269</td>
+      <td>276</td>
+      <td>1.8</td>
+      <td>269</td>
+      <td>276</td>
+      <td>1.75</td>
+      <td>930</td>
+      <td>191</td>
+      <td>0</td>
+      <td>27</td>
+      <td>btl_p02_wp26_ta01</td>
+      <td>5</td>
+      <td>450</td>
+      <td>1800</td>
+      <td>23</td>
+      <td>92</td>
+      <td>12</td>
+      <td>24</td>
+      <td>30</td>
+      <td>120</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>20</td>
+      <td>20</td>
+      <td>5</td>
+      <td>5</td>
+      <td>2</td>
+      <td>75</td>
+      <td>12</td>
+      <td>10</td>
+      <td>129</td>
+      <td>114</td>
+      <td>87</td>
+      <td>118</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops011</td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>&lt;75F862A8&gt;</td>
+      <td><a href="CHR_PC.html#12"><span class="nobr">カムナビ</span></a></td>
+      <td>278</td>
+      <td>278</td>
+      <td>2.1</td>
+      <td>280</td>
+      <td>281</td>
+      <td>2.05</td>
+      <td>284</td>
+      <td>285</td>
+      <td>2</td>
+      <td>288</td>
+      <td>289</td>
+      <td>1.95</td>
+      <td>288</td>
+      <td>289</td>
+      <td>1.9</td>
+      <td>288</td>
+      <td>289</td>
+      <td>1.85</td>
+      <td>932</td>
+      <td>209</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_p01_wp11_ta01</td>
+      <td>3</td>
+      <td>480</td>
+      <td>1920</td>
+      <td>25</td>
+      <td>100</td>
+      <td>18</td>
+      <td>36</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>30</td>
+      <td>30</td>
+      <td>5</td>
+      <td>5</td>
+      <td>7</td>
+      <td>213</td>
+      <td>14</td>
+      <td>46</td>
+      <td>120</td>
+      <td>111</td>
+      <td>88</td>
+      <td>116</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops012</td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>&lt;AD2B4047&gt;</td>
+      <td><a href="CHR_PC.html#13"><span class="nobr">モニカ</span></a></td>
+      <td>292</td>
+      <td>293</td>
+      <td>2.2</td>
+      <td>294</td>
+      <td>297</td>
+      <td>2.15</td>
+      <td>298</td>
+      <td>301</td>
+      <td>2.1</td>
+      <td>303</td>
+      <td>306</td>
+      <td>2.05</td>
+      <td>303</td>
+      <td>306</td>
+      <td>2</td>
+      <td>303</td>
+      <td>306</td>
+      <td>1.95</td>
+      <td>934</td>
+      <td>227</td>
+      <td>0</td>
+      <td>21</td>
+      <td>btl_p01_wp12_ta01</td>
+      <td>2.1</td>
+      <td>720</td>
+      <td>2880</td>
+      <td>22</td>
+      <td>88</td>
+      <td>34</td>
+      <td>40</td>
+      <td>3</td>
+      <td>12</td>
+      <td>0.855</td>
+      <td>0.855</td>
+      <td>15</td>
+      <td>15</td>
+      <td>20</td>
+      <td>20</td>
+      <td>26</td>
+      <td>130</td>
+      <td>14</td>
+      <td>45</td>
+      <td>119</td>
+      <td>113</td>
+      <td>89</td>
+      <td>123</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops013</td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>&lt;94AB6299&gt;</td>
+      <td><a href="CHR_PC.html#15"><span class="nobr">ニア</span></a></td>
+      <td>308</td>
+      <td>311</td>
+      <td>2</td>
+      <td>312</td>
+      <td>319</td>
+      <td>1.95</td>
+      <td>320</td>
+      <td>332</td>
+      <td>1.9</td>
+      <td>333</td>
+      <td>345</td>
+      <td>1.85</td>
+      <td>333</td>
+      <td>345</td>
+      <td>1.8</td>
+      <td>333</td>
+      <td>345</td>
+      <td>1.75</td>
+      <td>936</td>
+      <td>244</td>
+      <td>0</td>
+      <td>27</td>
+      <td>btl_p02_wp14_ta01</td>
+      <td>2.9</td>
+      <td>460</td>
+      <td>1840</td>
+      <td>30</td>
+      <td>120</td>
+      <td>10</td>
+      <td>20</td>
+      <td>24</td>
+      <td>96</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>15</td>
+      <td>15</td>
+      <td>20</td>
+      <td>20</td>
+      <td>35</td>
+      <td>75</td>
+      <td>8</td>
+      <td>10</td>
+      <td>124</td>
+      <td>114</td>
+      <td>90</td>
+      <td>118</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops015</td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>&lt;833D320B&gt;</td>
+      <td><a href="CHR_PC.html#16"><span class="nobr">メリア</span></a></td>
+      <td>346</td>
+      <td>348</td>
+      <td>2.1</td>
+      <td>350</td>
+      <td>356</td>
+      <td>2.05</td>
+      <td>358</td>
+      <td>368</td>
+      <td>2</td>
+      <td>370</td>
+      <td>380</td>
+      <td>1.95</td>
+      <td>370</td>
+      <td>380</td>
+      <td>1.9</td>
+      <td>370</td>
+      <td>380</td>
+      <td>1.85</td>
+      <td>938</td>
+      <td>261</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_p01_wp19_ta01</td>
+      <td>2.5</td>
+      <td>650</td>
+      <td>2600</td>
+      <td>40</td>
+      <td>160</td>
+      <td>22</td>
+      <td>40</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.855</td>
+      <td>0.855</td>
+      <td>30</td>
+      <td>30</td>
+      <td>5</td>
+      <td>5</td>
+      <td>34</td>
+      <td>103</td>
+      <td>13</td>
+      <td>10</td>
+      <td>122</td>
+      <td>109</td>
+      <td>91</td>
+      <td>125</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops016</td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>&lt;77A72AB7&gt;</td>
+      <td><a href="CHR_PC.html#17"><span class="nobr">ルディ</span></a></td>
+      <td>382</td>
+      <td>383</td>
+      <td>2</td>
+      <td>385</td>
+      <td>387</td>
+      <td>1.95</td>
+      <td>389</td>
+      <td>392</td>
+      <td>1.9</td>
+      <td>394</td>
+      <td>397</td>
+      <td>1.85</td>
+      <td>394</td>
+      <td>397</td>
+      <td>1.8</td>
+      <td>394</td>
+      <td>397</td>
+      <td>1.75</td>
+      <td>940</td>
+      <td>277</td>
+      <td>0</td>
+      <td>27</td>
+      <td>btl_p01_wp16_ta01</td>
+      <td>3.1</td>
+      <td>440</td>
+      <td>1760</td>
+      <td>25</td>
+      <td>100</td>
+      <td>13</td>
+      <td>26</td>
+      <td>30</td>
+      <td>120</td>
+      <td>0.855</td>
+      <td>0.855</td>
+      <td>15</td>
+      <td>15</td>
+      <td>5</td>
+      <td>5</td>
+      <td>20</td>
+      <td>75</td>
+      <td>15</td>
+      <td>2</td>
+      <td>121</td>
+      <td>114</td>
+      <td>92</td>
+      <td>118</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops017</td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>&lt;350E41EE&gt;</td>
+      <td><a href="CHR_PC.html#18"><span class="nobr">ゼオン</span></a></td>
+      <td>399</td>
+      <td>400</td>
+      <td>2.2</td>
+      <td>401</td>
+      <td>402</td>
+      <td>2.15</td>
+      <td>404</td>
+      <td>407</td>
+      <td>2.1</td>
+      <td>409</td>
+      <td>412</td>
+      <td>2.05</td>
+      <td>409</td>
+      <td>412</td>
+      <td>2</td>
+      <td>409</td>
+      <td>412</td>
+      <td>1.95</td>
+      <td>942</td>
+      <td>295</td>
+      <td>0</td>
+      <td>21</td>
+      <td>btl_p01_wp17_ta01</td>
+      <td>2</td>
+      <td>840</td>
+      <td>3360</td>
+      <td>27</td>
+      <td>108</td>
+      <td>33</td>
+      <td>40</td>
+      <td>3</td>
+      <td>12</td>
+      <td>0.855</td>
+      <td>0.855</td>
+      <td>5</td>
+      <td>5</td>
+      <td>20</td>
+      <td>20</td>
+      <td>21</td>
+      <td>109</td>
+      <td>2</td>
+      <td>5</td>
+      <td>117</td>
+      <td>112</td>
+      <td>93</td>
+      <td>128</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops018</td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>&lt;3ACBD491&gt;</td>
+      <td><a href="CHR_PC.html#19"><span class="nobr">シドウ</span></a></td>
+      <td>414</td>
+      <td>415</td>
+      <td>2</td>
+      <td>417</td>
+      <td>418</td>
+      <td>1.95</td>
+      <td>421</td>
+      <td>422</td>
+      <td>1.9</td>
+      <td>425</td>
+      <td>426</td>
+      <td>1.85</td>
+      <td>425</td>
+      <td>426</td>
+      <td>1.8</td>
+      <td>425</td>
+      <td>426</td>
+      <td>1.75</td>
+      <td>944</td>
+      <td>313</td>
+      <td>0</td>
+      <td>27</td>
+      <td>btl_p01_wp18_ta01</td>
+      <td>4.1</td>
+      <td>420</td>
+      <td>1680</td>
+      <td>29</td>
+      <td>116</td>
+      <td>14</td>
+      <td>28</td>
+      <td>20</td>
+      <td>80</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>25</td>
+      <td>25</td>
+      <td>5</td>
+      <td>5</td>
+      <td>22</td>
+      <td>29</td>
+      <td>1</td>
+      <td>10</td>
+      <td>116</td>
+      <td>114</td>
+      <td>94</td>
+      <td>122</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops019</td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>&lt;CFCBDB1B&gt;</td>
+      <td><a href="CHR_PC.html#20"><span class="nobr">ニイナ</span></a></td>
+      <td>429</td>
+      <td>429</td>
+      <td>2.1</td>
+      <td>431</td>
+      <td>431</td>
+      <td>2.05</td>
+      <td>433</td>
+      <td>434</td>
+      <td>2</td>
+      <td>437</td>
+      <td>438</td>
+      <td>1.95</td>
+      <td>437</td>
+      <td>438</td>
+      <td>1.9</td>
+      <td>437</td>
+      <td>438</td>
+      <td>1.85</td>
+      <td>946</td>
+      <td>330</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_p01_wp19_ta01</td>
+      <td>2.7</td>
+      <td>540</td>
+      <td>2160</td>
+      <td>34</td>
+      <td>136</td>
+      <td>21</td>
+      <td>40</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>35</td>
+      <td>35</td>
+      <td>5</td>
+      <td>5</td>
+      <td>17</td>
+      <td>103</td>
+      <td>1</td>
+      <td>10</td>
+      <td>116</td>
+      <td>109</td>
+      <td>95</td>
+      <td>125</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops020</td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>&lt;95D9BBE4&gt;</td>
+      <td><a href="CHR_PC.html#21"><span class="nobr">ユズリハ</span></a></td>
+      <td>441</td>
+      <td>442</td>
+      <td>2.1</td>
+      <td>445</td>
+      <td>447</td>
+      <td>2.05</td>
+      <td>451</td>
+      <td>453</td>
+      <td>2</td>
+      <td>457</td>
+      <td>459</td>
+      <td>1.95</td>
+      <td>457</td>
+      <td>459</td>
+      <td>1.9</td>
+      <td>457</td>
+      <td>459</td>
+      <td>1.85</td>
+      <td>948</td>
+      <td>345</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_p01_wp20_ta01</td>
+      <td>3.3</td>
+      <td>540</td>
+      <td>2160</td>
+      <td>23</td>
+      <td>92</td>
+      <td>21</td>
+      <td>40</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.945</td>
+      <td>0.945</td>
+      <td>25</td>
+      <td>25</td>
+      <td>5</td>
+      <td>5</td>
+      <td>18</td>
+      <td>213</td>
+      <td>14</td>
+      <td>45</td>
+      <td>119</td>
+      <td>110</td>
+      <td>96</td>
+      <td>116</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops021</td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>&lt;BAD8F772&gt;</td>
+      <td><a href="CHR_PC.html#22"><span class="nobr">アシェラ</span></a></td>
+      <td>463</td>
+      <td>464</td>
+      <td>2.2</td>
+      <td>465</td>
+      <td>468</td>
+      <td>2.15</td>
+      <td>469</td>
+      <td>475</td>
+      <td>2.1</td>
+      <td>477</td>
+      <td>483</td>
+      <td>2.05</td>
+      <td>477</td>
+      <td>483</td>
+      <td>2</td>
+      <td>477</td>
+      <td>483</td>
+      <td>1.95</td>
+      <td>950</td>
+      <td>367</td>
+      <td>0</td>
+      <td>21</td>
+      <td>btl_p02_wp21_ta01</td>
+      <td>3.6</td>
+      <td>720</td>
+      <td>2880</td>
+      <td>27</td>
+      <td>108</td>
+      <td>31</td>
+      <td>40</td>
+      <td>3</td>
+      <td>12</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>30</td>
+      <td>30</td>
+      <td>20</td>
+      <td>20</td>
+      <td>3</td>
+      <td>213</td>
+      <td>13</td>
+      <td>10</td>
+      <td>122</td>
+      <td>112</td>
+      <td>97</td>
+      <td>116</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops022</td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>&lt;1715BAC7&gt;</td>
+      <td><a href="CHR_PC.html#23"><span class="nobr">トライデン</span></a></td>
+      <td>485</td>
+      <td>485</td>
+      <td>2.1</td>
+      <td>487</td>
+      <td>490</td>
+      <td>2.05</td>
+      <td>493</td>
+      <td>500</td>
+      <td>2</td>
+      <td>504</td>
+      <td>511</td>
+      <td>1.95</td>
+      <td>504</td>
+      <td>511</td>
+      <td>1.9</td>
+      <td>504</td>
+      <td>511</td>
+      <td>1.85</td>
+      <td>952</td>
+      <td>531</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_p01_wp22_ta01</td>
+      <td>1.9</td>
+      <td>490</td>
+      <td>1960</td>
+      <td>25</td>
+      <td>100</td>
+      <td>22</td>
+      <td>40</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>15</td>
+      <td>15</td>
+      <td>20</td>
+      <td>20</td>
+      <td>5</td>
+      <td>130</td>
+      <td>14</td>
+      <td>45</td>
+      <td>119</td>
+      <td>110</td>
+      <td>98</td>
+      <td>123</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops023</td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>&lt;C193FBD2&gt;</td>
+      <td><a href="CHR_PC.html#24"><span class="nobr">マシロ</span></a></td>
+      <td>515</td>
+      <td>518</td>
+      <td>2</td>
+      <td>519</td>
+      <td>525</td>
+      <td>1.95</td>
+      <td>526</td>
+      <td>537</td>
+      <td>1.9</td>
+      <td>538</td>
+      <td>549</td>
+      <td>1.85</td>
+      <td>538</td>
+      <td>549</td>
+      <td>1.8</td>
+      <td>538</td>
+      <td>549</td>
+      <td>1.75</td>
+      <td>954</td>
+      <td>385</td>
+      <td>0</td>
+      <td>27</td>
+      <td>btl_p01_wp23_ta01</td>
+      <td>2</td>
+      <td>420</td>
+      <td>1680</td>
+      <td>24</td>
+      <td>96</td>
+      <td>12</td>
+      <td>24</td>
+      <td>35</td>
+      <td>140</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>20</td>
+      <td>20</td>
+      <td>10</td>
+      <td>10</td>
+      <td>5</td>
+      <td>47</td>
+      <td>6</td>
+      <td>5</td>
+      <td>118</td>
+      <td>114</td>
+      <td>99</td>
+      <td>127</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops024</td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>&lt;CBEDC167&gt;</td>
+      <td><a href="CHR_PC.html#25"><span class="nobr">ナギリ</span></a></td>
+      <td>550</td>
+      <td>550</td>
+      <td>3</td>
+      <td>553</td>
+      <td>558</td>
+      <td>2.95</td>
+      <td>561</td>
+      <td>568</td>
+      <td>2.9</td>
+      <td>571</td>
+      <td>578</td>
+      <td>2.85</td>
+      <td>571</td>
+      <td>578</td>
+      <td>2.8</td>
+      <td>571</td>
+      <td>578</td>
+      <td>2.75</td>
+      <td>956</td>
+      <td>401</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_p25_wp24_ca01</td>
+      <td>3.2</td>
+      <td>620</td>
+      <td>2480</td>
+      <td>22</td>
+      <td>88</td>
+      <td>20</td>
+      <td>40</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.945</td>
+      <td>0.945</td>
+      <td>20</td>
+      <td>20</td>
+      <td>10</td>
+      <td>10</td>
+      <td>6</td>
+      <td>130</td>
+      <td>14</td>
+      <td>46</td>
+      <td>120</td>
+      <td>111</td>
+      <td>100</td>
+      <td>123</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops025</td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>&lt;B5992383&gt;</td>
+      <td><a href="CHR_PC.html#26"><span class="nobr">ゴンドウ</span></a></td>
+      <td>581</td>
+      <td>581</td>
+      <td>2.1</td>
+      <td>583</td>
+      <td>585</td>
+      <td>2.05</td>
+      <td>588</td>
+      <td>593</td>
+      <td>2</td>
+      <td>598</td>
+      <td>603</td>
+      <td>1.95</td>
+      <td>598</td>
+      <td>603</td>
+      <td>1.9</td>
+      <td>598</td>
+      <td>603</td>
+      <td>1.85</td>
+      <td>958</td>
+      <td>418</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_p02_wp25_ta01</td>
+      <td>3</td>
+      <td>540</td>
+      <td>2160</td>
+      <td>33</td>
+      <td>132</td>
+      <td>23</td>
+      <td>40</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.945</td>
+      <td>0.945</td>
+      <td>35</td>
+      <td>35</td>
+      <td>5</td>
+      <td>5</td>
+      <td>13</td>
+      <td>36</td>
+      <td>1</td>
+      <td>10</td>
+      <td>116</td>
+      <td>109</td>
+      <td>101</td>
+      <td>126</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops026</td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>&lt;95A6CA84&gt;</td>
+      <td><a href="CHR_PC.html#27"><span class="nobr">グレイ</span></a></td>
+      <td>608</td>
+      <td>615</td>
+      <td>2.1</td>
+      <td>616</td>
+      <td>629</td>
+      <td>2.05</td>
+      <td>630</td>
+      <td>650</td>
+      <td>2</td>
+      <td>652</td>
+      <td>672</td>
+      <td>1.95</td>
+      <td>652</td>
+      <td>672</td>
+      <td>1.9</td>
+      <td>652</td>
+      <td>672</td>
+      <td>1.85</td>
+      <td>960</td>
+      <td>439</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_p01_wp26_ta01</td>
+      <td>3</td>
+      <td>540</td>
+      <td>2160</td>
+      <td>38</td>
+      <td>152</td>
+      <td>22</td>
+      <td>40</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.945</td>
+      <td>0.945</td>
+      <td>20</td>
+      <td>20</td>
+      <td>5</td>
+      <td>5</td>
+      <td>13</td>
+      <td>29</td>
+      <td>8</td>
+      <td>10</td>
+      <td>124</td>
+      <td>109</td>
+      <td>102</td>
+      <td>122</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops027</td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>&lt;081BF665&gt;</td>
+      <td><a href="CHR_PC.html#29"><span class="nobr">ムンバ</span></a></td>
+      <td>674</td>
+      <td>674</td>
+      <td>2.1</td>
+      <td>677</td>
+      <td>678</td>
+      <td>2.05</td>
+      <td>681</td>
+      <td>683</td>
+      <td>2</td>
+      <td>686</td>
+      <td>688</td>
+      <td>1.95</td>
+      <td>686</td>
+      <td>688</td>
+      <td>1.9</td>
+      <td>686</td>
+      <td>688</td>
+      <td>1.85</td>
+      <td>962</td>
+      <td>471</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_p01_wp16_ta01</td>
+      <td>1.6</td>
+      <td>550</td>
+      <td>2200</td>
+      <td>32</td>
+      <td>128</td>
+      <td>22</td>
+      <td>40</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>35</td>
+      <td>35</td>
+      <td>5</td>
+      <td>5</td>
+      <td>18</td>
+      <td>213</td>
+      <td>4</td>
+      <td>10</td>
+      <td>125</td>
+      <td>109</td>
+      <td>103</td>
+      <td>116</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops029</td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>&lt;977F1920&gt;</td>
+      <td><a href="CHR_PC.html#44"><span class="nobr">カグヤ</span></a></td>
+      <td>691</td>
+      <td>694</td>
+      <td>2.1</td>
+      <td>696</td>
+      <td>702</td>
+      <td>2.05</td>
+      <td>704</td>
+      <td>716</td>
+      <td>2</td>
+      <td>718</td>
+      <td>730</td>
+      <td>1.95</td>
+      <td>718</td>
+      <td>730</td>
+      <td>1.9</td>
+      <td>718</td>
+      <td>730</td>
+      <td>1.85</td>
+      <td>964</td>
+      <td>952</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_p02_wp48_ta01</td>
+      <td>3.1</td>
+      <td>660</td>
+      <td>2640</td>
+      <td>36</td>
+      <td>144</td>
+      <td>21</td>
+      <td>40</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.945</td>
+      <td>0.945</td>
+      <td>35</td>
+      <td>35</td>
+      <td>5</td>
+      <td>5</td>
+      <td>2</td>
+      <td>103</td>
+      <td>1</td>
+      <td>10</td>
+      <td>116</td>
+      <td>109</td>
+      <td>104</td>
+      <td>125</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops030</td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>&lt;1D5BAC92&gt;</td>
+      <td>2706</td>
+      <td>732</td>
+      <td>733</td>
+      <td>2.1</td>
+      <td>734</td>
+      <td>737</td>
+      <td>2.05</td>
+      <td>738</td>
+      <td>745</td>
+      <td>2</td>
+      <td>746</td>
+      <td>753</td>
+      <td>1.95</td>
+      <td>746</td>
+      <td>753</td>
+      <td>1.9</td>
+      <td>746</td>
+      <td>753</td>
+      <td>1.85</td>
+      <td>966</td>
+      <td>0</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_noa_wp01_ta01</td>
+      <td>1</td>
+      <td>440</td>
+      <td>1760</td>
+      <td>25</td>
+      <td>100</td>
+      <td>21</td>
+      <td>40</td>
+      <td>3</td>
+      <td>12</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>25</td>
+      <td>25</td>
+      <td>5</td>
+      <td>5</td>
+      <td>7</td>
+      <td>29</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>122</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops048</td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>&lt;63DCCBD2&gt;</td>
+      <td>2745</td>
+      <td>754</td>
+      <td>754</td>
+      <td>2.2</td>
+      <td>755</td>
+      <td>758</td>
+      <td>2.15</td>
+      <td>760</td>
+      <td>768</td>
+      <td>2.1</td>
+      <td>770</td>
+      <td>778</td>
+      <td>2.05</td>
+      <td>770</td>
+      <td>778</td>
+      <td>2</td>
+      <td>770</td>
+      <td>778</td>
+      <td>1.95</td>
+      <td>968</td>
+      <td>0</td>
+      <td>0</td>
+      <td>21</td>
+      <td>btl_noa_wp01_ta01</td>
+      <td>2</td>
+      <td>630</td>
+      <td>2520</td>
+      <td>23</td>
+      <td>92</td>
+      <td>28</td>
+      <td>40</td>
+      <td>3</td>
+      <td>12</td>
+      <td>0.855</td>
+      <td>0.855</td>
+      <td>10</td>
+      <td>10</td>
+      <td>20</td>
+      <td>20</td>
+      <td>12</td>
+      <td>47</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>127</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops049</td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>&lt;2444F1A4&gt;</td>
+      <td><a href="CHR_PC.html#32"><span class="nobr">イノ</span></a></td>
+      <td>780</td>
+      <td>782</td>
+      <td>2.2</td>
+      <td>784</td>
+      <td>790</td>
+      <td>2.15</td>
+      <td>792</td>
+      <td>805</td>
+      <td>2.1</td>
+      <td>808</td>
+      <td>821</td>
+      <td>2.05</td>
+      <td>808</td>
+      <td>821</td>
+      <td>2</td>
+      <td>808</td>
+      <td>821</td>
+      <td>1.95</td>
+      <td>970</td>
+      <td>722</td>
+      <td>0</td>
+      <td>21</td>
+      <td>btl_p02_wp31_ta01</td>
+      <td>3.2</td>
+      <td>910</td>
+      <td>3640</td>
+      <td>30</td>
+      <td>120</td>
+      <td>30</td>
+      <td>40</td>
+      <td>3</td>
+      <td>12</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>15</td>
+      <td>15</td>
+      <td>20</td>
+      <td>20</td>
+      <td>8</td>
+      <td>29</td>
+      <td>2</td>
+      <td>10</td>
+      <td>117</td>
+      <td>112</td>
+      <td>105</td>
+      <td>122</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops031</td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>&lt;0947C449&gt;</td>
+      <td><a href="CHR_PC.html#33"><span class="nobr">マティア</span></a></td>
+      <td>824</td>
+      <td>825</td>
+      <td>2</td>
+      <td>829</td>
+      <td>832</td>
+      <td>1.95</td>
+      <td>836</td>
+      <td>841</td>
+      <td>1.9</td>
+      <td>845</td>
+      <td>850</td>
+      <td>1.85</td>
+      <td>845</td>
+      <td>850</td>
+      <td>1.8</td>
+      <td>845</td>
+      <td>850</td>
+      <td>1.75</td>
+      <td>972</td>
+      <td>743</td>
+      <td>0</td>
+      <td>27</td>
+      <td>btl_p01_wp32_ta01</td>
+      <td>4.2</td>
+      <td>510</td>
+      <td>2040</td>
+      <td>20</td>
+      <td>80</td>
+      <td>15</td>
+      <td>30</td>
+      <td>24</td>
+      <td>96</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>25</td>
+      <td>25</td>
+      <td>5</td>
+      <td>5</td>
+      <td>13</td>
+      <td>75</td>
+      <td>14</td>
+      <td>46</td>
+      <td>120</td>
+      <td>115</td>
+      <td>106</td>
+      <td>118</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops032</td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>&lt;FCB1080D&gt;</td>
+      <td><a href="CHR_PC.html#34"><span class="nobr">シュルク</span></a></td>
+      <td>854</td>
+      <td>855</td>
+      <td>2.2</td>
+      <td>856</td>
+      <td>860</td>
+      <td>2.15</td>
+      <td>861</td>
+      <td>869</td>
+      <td>2.1</td>
+      <td>870</td>
+      <td>878</td>
+      <td>2.05</td>
+      <td>870</td>
+      <td>878</td>
+      <td>2</td>
+      <td>870</td>
+      <td>878</td>
+      <td>1.95</td>
+      <td>974</td>
+      <td>820</td>
+      <td>0</td>
+      <td>21</td>
+      <td>btl_noa_wp01_ta01</td>
+      <td>4</td>
+      <td>960</td>
+      <td>3840</td>
+      <td>23</td>
+      <td>92</td>
+      <td>29</td>
+      <td>40</td>
+      <td>3</td>
+      <td>12</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>10</td>
+      <td>10</td>
+      <td>20</td>
+      <td>20</td>
+      <td>16</td>
+      <td>151</td>
+      <td>14</td>
+      <td>45</td>
+      <td>119</td>
+      <td>113</td>
+      <td>107</td>
+      <td>124</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops045</td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>&lt;ABEB5E2F&gt;</td>
+      <td><a href="CHR_PC.html#35"><span class="nobr">レックス</span></a></td>
+      <td>879</td>
+      <td>881</td>
+      <td>2.1</td>
+      <td>882</td>
+      <td>888</td>
+      <td>2.05</td>
+      <td>889</td>
+      <td>899</td>
+      <td>2</td>
+      <td>900</td>
+      <td>910</td>
+      <td>1.95</td>
+      <td>900</td>
+      <td>910</td>
+      <td>1.9</td>
+      <td>900</td>
+      <td>910</td>
+      <td>1.85</td>
+      <td>976</td>
+      <td>829</td>
+      <td>0</td>
+      <td>24</td>
+      <td>btl_noa_wp01_ta01</td>
+      <td>2.45</td>
+      <td>660</td>
+      <td>2640</td>
+      <td>39</td>
+      <td>156</td>
+      <td>22</td>
+      <td>40</td>
+      <td>5</td>
+      <td>20</td>
+      <td>0.9</td>
+      <td>0.9</td>
+      <td>35</td>
+      <td>35</td>
+      <td>5</td>
+      <td>5</td>
+      <td>15</td>
+      <td>103</td>
+      <td>1</td>
+      <td>10</td>
+      <td>116</td>
+      <td>109</td>
+      <td>108</td>
+      <td>125</td>
+      <td>0</td>
+      <td></td>
+      <td>strm_bladeops046</td>
+    </tr>
+  </table>
+</body>
+</html>

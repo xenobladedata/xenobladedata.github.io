@@ -1,0 +1,1276 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>msg_tq002307f</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>msg_tq002307f</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 2)">talker</th>
+      <th onclick="sortColumn(this, 4, 0)">talkattr</th>
+      <th onclick="sortColumn(this, 5, 0)">talkattr2</th>
+      <th onclick="sortColumn(this, 6, 0)">talkattr3</th>
+      <th onclick="sortColumn(this, 7, 0)">style</th>
+      <th onclick="sortColumn(this, 8, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>tq002307_msg0001</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ほんとに今動くのか？</span></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>tq002307_msg0002</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ケヴェスの奴らだって</span><br /><span class="nobr">まだこの辺をウロついて[ML:line</span> ]</td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>tq002307_msg0003</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">何がウロついてるって？</span></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>tq002307_msg0004</td>
+      <td>xf1</td>
+      <td>0x8102</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……！？　<span class="nobr">でかっ！</span></td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>tq002307_msg0005</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">若干モメてたろ</span>　<span class="nobr">大丈夫か？</span></td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>tq002307_msg0006</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">大丈夫です！</span><br /><span class="nobr">ねっ</span>　<span class="nobr">タロー？</span></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>tq002307_msg0007</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">う</span>　<span class="nobr">うす</span><br /><span class="nobr">モメては</span>……　<span class="nobr">ないっす</span></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>tq002307_msg0008</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">あ？</span></td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>tq002307_msg0009</td>
+      <td>xf1</td>
+      <td>0x8101</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">な</span>　<span class="nobr">何でもないっす！</span></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>tq002307_msg0010</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……？　<span class="nobr">そうか？</span></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>tq002307_msg0011</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">時間が惜しい</span><br /><span class="nobr">早速だが本題に入ろう</span></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>tq002307_msg0012</td>
+      <td>2</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">何から話そっか[ML:line</span> ]</td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>tq002307_msg0013</td>
+      <td></td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>19</td>
+      <td><span class="nobr">何を聞こう？</span></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>tq002307_msg0100</td>
+      <td></td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>19</td>
+      <td><span class="nobr">偽物の命の火時計について</span></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>tq002307_msg0101</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">コロニーの火時計だけど</span><br /><span class="nobr">偽物ってどういう意味なんだ？</span></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>tq002307_msg0102</td>
+      <td>Wg1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ぶっちゃけちゃうとだね</span></td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>tq002307_msg0103</td>
+      <td>Wg1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">実は偽物ってこと以外</span><br /><span class="nobr">うちらもよくわかってないよね</span></td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>tq002307_msg0104</td>
+      <td>@f1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">全然使わないもんね～？</span></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>tq002307_msg0105</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">枯れそうになったら</span>　<span class="nobr">執政官から</span><br /><span class="nobr">戦えって指示が来るしな</span></td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>tq002307_msg0106</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">じゃあ</span>　<span class="nobr">何のためにあんだよ？</span></td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>tq002307_msg0107</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">やっぱり</span>　<span class="nobr">何か良いことが</span><br /><span class="nobr">あるんじゃ</span>……？</td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>tq002307_msg0108</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">本当はコロニーランクが高いのに</span><br /><span class="nobr">あえて弱く見せて</span>　<span class="nobr">敵を油断させてるとか</span></td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>tq002307_msg0109</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">それなら</span>　<span class="nobr">逆もあるかもな</span></td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>tq002307_msg0110</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ほんとはすっごく低ランクなのに</span><br /><span class="nobr">高ランクに見せて</span>　<span class="nobr">威圧してるとか</span></td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>tq002307_msg0111</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そっか！</span>　<span class="nobr">そうかも</span></td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>tq002307_msg0112</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">いや</span>　<span class="nobr">実際の戦力は変わんねーし</span><br /><span class="nobr">戦ったらバレんだろ</span>……？</td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>tq002307_msg0113</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">それに</span>　<span class="nobr">キャッスルからの物資は</span><br /><span class="nobr">ランクに基づいて支給される</span></td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>tq002307_msg0114</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">支給物資を見ることはできるかな</span><br /><span class="nobr">ある程度</span>　<span class="nobr">ランクを推測できるはずだ</span></td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>tq002307_msg0115</td>
+      <td>@f1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ニコ</span>　<span class="nobr">倉庫係だよ～！</span><br /><span class="nobr">それじゃ</span>　<span class="nobr">わかるようにしておくねっ</span></td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>tq002307_msg0200</td>
+      <td></td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>19</td>
+      <td><span class="nobr">本物の火時計の場所について</span></td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>tq002307_msg0201</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">本物の火時計の場所は</span><br /><span class="nobr">執政官しか知らないんだよな？</span></td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>tq002307_msg0202</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">どうやって探すんだ？</span></td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>tq002307_msg0203</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">執政官に聞いてみる</span>……　<span class="nobr">のは</span><br /><span class="nobr">無理</span>　<span class="nobr">だよな</span>……？</td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>tq002307_msg0204</td>
+      <td>yf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">はぁ</span></td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>tq002307_msg0205</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そ</span>　<span class="nobr">そんなデカいため息つくなよ！</span></td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>tq002307_msg0206</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">所在不明と言っても</span><br /><span class="nobr">本来あるものをなかったことにはできない</span></td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>tq002307_msg0207</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">戦えば火時計は必ず溜まる</span><br /><span class="nobr">仮に</span>　<span class="nobr">削られた命が大量に出れば</span>……</td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>tq002307_msg0208</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……！　<span class="nobr">本物の火時計に流れる！</span></td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>tq002307_msg0209</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">これまで君達が経験した</span><br /><span class="nobr">規模の大きな戦闘について調べたい</span></td>
+    </tr>
+    <tr id="40">
+      <td class="side">40</td>
+      <td></td>
+      <td>tq002307_msg0210</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">上手くすれば</span><br /><span class="nobr">命の火時計の軌跡を見た者が</span><br /><span class="nobr">いるかもしれない</span></td>
+    </tr>
+    <tr id="41">
+      <td class="side">41</td>
+      <td></td>
+      <td>tq002307_msg0211</td>
+      <td>2</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">過去の戦績って</span><br /><span class="nobr">見せてもらっても大丈夫？</span></td>
+    </tr>
+    <tr id="42">
+      <td class="side">42</td>
+      <td></td>
+      <td>tq002307_msg0212</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">もちろんです</span><br /><span class="nobr">すぐ手配するよう伝えます！</span></td>
+    </tr>
+    <tr id="43">
+      <td class="side">43</td>
+      <td></td>
+      <td>tq002307_msg0300</td>
+      <td></td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>19</td>
+      <td><span class="nobr">コロニーのランクについて</span></td>
+    </tr>
+    <tr id="44">
+      <td class="side">44</td>
+      <td></td>
+      <td>tq002307_msg0301</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">命の火時計が偽物ってことは</span><br /><span class="nobr">ランクが上がったらどうなるんだ？</span></td>
+    </tr>
+    <tr id="45">
+      <td class="side">45</td>
+      <td></td>
+      <td>tq002307_msg0302</td>
+      <td>yf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">私の知る限りだけど</span>……<br /><span class="nobr">たぶん</span>　<span class="nobr">一度も経験してないわ</span></td>
+    </tr>
+    <tr id="46">
+      <td class="side">46</td>
+      <td></td>
+      <td>tq002307_msg0303</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">マジか！？</span><br /><span class="nobr">ずっと現状維持かよ？</span></td>
+    </tr>
+    <tr id="47">
+      <td class="side">47</td>
+      <td></td>
+      <td>tq002307_msg0304</td>
+      <td>@f1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ニコ</span>　<span class="nobr">前に執政官から</span><br /><span class="nobr">言われたことあるよ</span></td>
+    </tr>
+    <tr id="48">
+      <td class="side">48</td>
+      <td></td>
+      <td>tq002307_msg0305</td>
+      <td>@f1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">指示した通りに</span><br /><span class="nobr">一生懸命戦ってれば大丈夫って</span></td>
+    </tr>
+    <tr id="49">
+      <td class="side">49</td>
+      <td></td>
+      <td>tq002307_msg0306</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">私は別のこと言われたよ</span></td>
+    </tr>
+    <tr id="50">
+      <td class="side">50</td>
+      <td></td>
+      <td>tq002307_msg0307</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">『人は見たいものしか見ない』</span>……<br /><span class="nobr">だったかな？</span></td>
+    </tr>
+    <tr id="51">
+      <td class="side">51</td>
+      <td></td>
+      <td>tq002307_msg0308</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">どういう意味だ？</span></td>
+    </tr>
+    <tr id="52">
+      <td class="side">52</td>
+      <td></td>
+      <td>tq002307_msg0309</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">火時計の残量なんか</span><br /><span class="nobr">見たくもねーだろって話？</span></td>
+    </tr>
+    <tr id="53">
+      <td class="side">53</td>
+      <td></td>
+      <td>tq002307_msg0310</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">まぁ</span>　<span class="nobr">分かってたら色々</span><br /><span class="nobr">プレッシャーになりそうだしな</span></td>
+    </tr>
+    <tr id="54">
+      <td class="side">54</td>
+      <td></td>
+      <td>tq002307_msg0311</td>
+      <td>yf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ターキン頭のタローには</span><br /><span class="nobr">ちょうどいいかもね</span></td>
+    </tr>
+    <tr id="55">
+      <td class="side">55</td>
+      <td></td>
+      <td>tq002307_msg0312</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">うお！？</span><br /><span class="nobr">今何で悪口言った！？</span></td>
+    </tr>
+    <tr id="56">
+      <td class="side">56</td>
+      <td></td>
+      <td>tq002307_msg0313</td>
+      <td>yf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">気分</span></td>
+    </tr>
+    <tr id="57">
+      <td class="side">57</td>
+      <td></td>
+      <td>tq002307_msg0314</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ひどくね！？</span></td>
+    </tr>
+    <tr id="58">
+      <td class="side">58</td>
+      <td></td>
+      <td>tq002307_msg0315</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">執政官の真意はわからないが</span>……</td>
+    </tr>
+    <tr id="59">
+      <td class="side">59</td>
+      <td></td>
+      <td>tq002307_msg0316</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ここまで大がかりな仕掛けである以上</span><br /><span class="nobr">明確な目的があるはずだ</span></td>
+    </tr>
+    <tr id="60">
+      <td class="side">60</td>
+      <td></td>
+      <td>tq002307_msg0400</td>
+      <td></td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>19</td>
+      <td><span class="nobr">執政官について</span></td>
+    </tr>
+    <tr id="61">
+      <td class="side">61</td>
+      <td></td>
+      <td>tq002307_msg0401</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">執政官は不在と聞いたが</span><br /><span class="nobr">いつ戻ってくる？</span></td>
+    </tr>
+    <tr id="62">
+      <td class="side">62</td>
+      <td></td>
+      <td>tq002307_msg0402</td>
+      <td>Wg1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ぶっちゃけ</span><br /><span class="nobr">うちらもよくわかってない</span></td>
+    </tr>
+    <tr id="63">
+      <td class="side">63</td>
+      <td></td>
+      <td>tq002307_msg0403</td>
+      <td>@f1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">特別な任務がある～とかで</span><br /><span class="nobr">ふらっといなくなるんだよ～</span></td>
+    </tr>
+    <tr id="64">
+      <td class="side">64</td>
+      <td></td>
+      <td>tq002307_msg0404</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">となると</span>　<span class="nobr">いつ戻ってきても</span><br /><span class="nobr">おかしくないことになるが</span>……</td>
+    </tr>
+    <tr id="65">
+      <td class="side">65</td>
+      <td></td>
+      <td>tq002307_msg0405</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">役に立てなくてごめんなさい</span>……</td>
+    </tr>
+    <tr id="66">
+      <td class="side">66</td>
+      <td></td>
+      <td>tq002307_msg0406</td>
+      <td>2</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">大事なことだと思うんだけど</span><br /><span class="nobr">皆はそれで平気なの？</span></td>
+    </tr>
+    <tr id="67">
+      <td class="side">67</td>
+      <td></td>
+      <td>tq002307_msg0407</td>
+      <td>Wg1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">まぁ</span>　<span class="nobr">ずっとこれでやってるし</span>……<br /><span class="nobr">基本あんまり話さないしね</span></td>
+    </tr>
+    <tr id="68">
+      <td class="side">68</td>
+      <td></td>
+      <td>tq002307_msg0408</td>
+      <td>yf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">あいつらを倒せとか</span>　<span class="nobr">遠征して来いとか</span><br /><span class="nobr">大まかな指示が下りてくるだけ</span></td>
+    </tr>
+    <tr id="69">
+      <td class="side">69</td>
+      <td></td>
+      <td>tq002307_msg0409</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">あん時くらいじゃね？</span><br /><span class="nobr">普通に話したの</span></td>
+    </tr>
+    <tr id="70">
+      <td class="side">70</td>
+      <td></td>
+      <td>tq002307_msg0410</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ほら</span>　<span class="nobr">マシロが軍務長になった時</span></td>
+    </tr>
+    <tr id="71">
+      <td class="side">71</td>
+      <td></td>
+      <td>tq002307_msg0411</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">うっ</span>……　<span class="nobr">その話は</span>……</td>
+    </tr>
+    <tr id="72">
+      <td class="side">72</td>
+      <td></td>
+      <td>tq002307_msg0412</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">何かあったのか？</span></td>
+    </tr>
+    <tr id="73">
+      <td class="side">73</td>
+      <td></td>
+      <td>tq002307_msg0413</td>
+      <td>yf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">前任の軍務長が死んだ時</span><br /><span class="nobr">マシロが執政官にかみついたのよ</span></td>
+    </tr>
+    <tr id="74">
+      <td class="side">74</td>
+      <td></td>
+      <td>tq002307_msg0414</td>
+      <td>yf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">こんな戦い方</span><br /><span class="nobr">皆がかわいそうだって</span></td>
+    </tr>
+    <tr id="75">
+      <td class="side">75</td>
+      <td></td>
+      <td>tq002307_msg0415</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">で</span>　<span class="nobr">何か口論みたくなって</span></td>
+    </tr>
+    <tr id="76">
+      <td class="side">76</td>
+      <td></td>
+      <td>tq002307_msg0416</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ならお前が変えてみろって</span><br /><span class="nobr">軍務長に指名されてさ</span></td>
+    </tr>
+    <tr id="77">
+      <td class="side">77</td>
+      <td></td>
+      <td>tq002307_msg0417</td>
+      <td>6</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そんなことで</span>……！？</td>
+    </tr>
+    <tr id="78">
+      <td class="side">78</td>
+      <td></td>
+      <td>tq002307_msg0418</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">逆らった罰なのはわかるんです</span><br /><span class="nobr">なのに</span>　<span class="nobr">みんなまで巻き込んで</span>……</td>
+    </tr>
+    <tr id="79">
+      <td class="side">79</td>
+      <td></td>
+      <td>tq002307_msg0419</td>
+      <td>@f1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">でも！</span>　<span class="nobr">シロちゃんが</span><br /><span class="nobr">一番ニコ達を大事にしてるよ？</span></td>
+    </tr>
+    <tr id="80">
+      <td class="side">80</td>
+      <td></td>
+      <td>tq002307_msg0420</td>
+      <td>Wg1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">一番無茶するしね</span></td>
+    </tr>
+    <tr id="81">
+      <td class="side">81</td>
+      <td></td>
+      <td>tq002307_msg0421</td>
+      <td>yf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">だからうちらも支えたいって思う</span><br /><span class="nobr">マシロはそれでいいんだよ</span></td>
+    </tr>
+    <tr id="82">
+      <td class="side">82</td>
+      <td></td>
+      <td>tq002307_msg0422</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">うん</span>……　<span class="nobr">ありがとう</span></td>
+    </tr>
+    <tr id="83">
+      <td class="side">83</td>
+      <td></td>
+      <td>tq002307_msg0423</td>
+      <td>1</td>
+      <td>0x8102</td>
+      <td>0x10004081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">罰で軍務長に？</span><br /><span class="nobr">そんなことがあり得るのか</span>……？</td>
+    </tr>
+    <tr id="84">
+      <td class="side">84</td>
+      <td></td>
+      <td>tq002307_msg0500</td>
+      <td></td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>19</td>
+      <td><span class="nobr">火時計を壊すことについて</span></td>
+    </tr>
+    <tr id="85">
+      <td class="side">85</td>
+      <td></td>
+      <td>tq002307_msg0501</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">まぁ</span>　<span class="nobr">急にこんなことになったしよ</span><br /><span class="nobr">あんた達の気持ちってのも聞いときたい</span></td>
+    </tr>
+    <tr id="86">
+      <td class="side">86</td>
+      <td></td>
+      <td>tq002307_msg0502</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">マシロはともかくとして</span><br /><span class="nobr">これからのこと</span>　<span class="nobr">本当に納得してんのか？</span></td>
+    </tr>
+    <tr id="87">
+      <td class="side">87</td>
+      <td></td>
+      <td>tq002307_msg0503</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>[ML:line <span class="nobr">]正直オレは</span><br /><span class="nobr">マシロにこれ以上背負わせたくない</span></td>
+    </tr>
+    <tr id="88">
+      <td class="side">88</td>
+      <td></td>
+      <td>tq002307_msg0504</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">タロー</span>……</td>
+    </tr>
+    <tr id="89">
+      <td class="side">89</td>
+      <td></td>
+      <td>tq002307_msg0505</td>
+      <td>yf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">今と同じことをしていても</span><br /><span class="nobr">誰かは死ぬわ</span></td>
+    </tr>
+    <tr id="90">
+      <td class="side">90</td>
+      <td></td>
+      <td>tq002307_msg0506</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>“<span class="nobr">自分の失敗で死ぬ</span>” <span class="nobr">んだぞ</span><br /><span class="nobr">全然同じじゃねーよ</span></td>
+    </tr>
+    <tr id="91">
+      <td class="side">91</td>
+      <td></td>
+      <td>tq002307_msg0507</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">オレ達のために振るう旗が</span><br /><span class="nobr">オレ達のせいで重くなるんだ</span></td>
+    </tr>
+    <tr id="92">
+      <td class="side">92</td>
+      <td></td>
+      <td>tq002307_msg0508</td>
+      <td>yf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">その重さが</span>　<span class="nobr">前に進む力にも</span><br /><span class="nobr">なってるって言ってるの</span></td>
+    </tr>
+    <tr id="93">
+      <td class="side">93</td>
+      <td></td>
+      <td>tq002307_msg0509</td>
+      <td>yf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">この期に及んで</span><br /><span class="nobr">マシロが濁るようなこと言わないで</span></td>
+    </tr>
+    <tr id="94">
+      <td class="side">94</td>
+      <td></td>
+      <td>tq002307_msg0510</td>
+      <td>Wg1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">はいはい</span>　<span class="nobr">落ち着いて</span></td>
+    </tr>
+    <tr id="95">
+      <td class="side">95</td>
+      <td></td>
+      <td>tq002307_msg0511</td>
+      <td>@f1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">なかよし</span>　<span class="nobr">なかよし</span></td>
+    </tr>
+    <tr id="96">
+      <td class="side">96</td>
+      <td></td>
+      <td>tq002307_msg0512</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">心配してくれて嬉しいよ</span><br /><span class="nobr">ありがとね</span></td>
+    </tr>
+    <tr id="97">
+      <td class="side">97</td>
+      <td></td>
+      <td>tq002307_msg0513</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">まぁ[ML:line</span> ]　<span class="nobr">実際なんとかなるだろ</span><br /><span class="nobr">俺達だってついてるしな</span></td>
+    </tr>
+    <tr id="98">
+      <td class="side">98</td>
+      <td></td>
+      <td>tq002307_msg0514</td>
+      <td>3</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">言うじゃん</span>　<span class="nobr">ランツ</span></td>
+    </tr>
+    <tr id="99">
+      <td class="side">99</td>
+      <td></td>
+      <td>tq002307_msg0515</td>
+      <td>5</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">誰だって</span>　<span class="nobr">仲間に生きてて欲しいだろ</span><br />……<span class="nobr">それがわかるってだけだよ</span></td>
+    </tr>
+    <tr id="100">
+      <td class="side">100</td>
+      <td></td>
+      <td>tq002307_msg0600</td>
+      <td></td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>19</td>
+      <td><span class="nobr">大体わかった</span></td>
+    </tr>
+    <tr id="101">
+      <td class="side">101</td>
+      <td></td>
+      <td>tq002307_msg0601</td>
+      <td>2</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">大体</span>　<span class="nobr">話は聞けたかな？</span></td>
+    </tr>
+    <tr id="102">
+      <td class="side">102</td>
+      <td></td>
+      <td>tq002307_msg0602</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ああ</span>　<span class="nobr">早速だけど</span><br /><span class="nobr">手がかりになりそうな場所を回ろう</span></td>
+    </tr>
+    <tr id="103">
+      <td class="side">103</td>
+      <td></td>
+      <td>tq002307_msg0603</td>
+      <td>2</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">倉庫にある支給品と</span><br /><span class="nobr">コロニーの戦績データの確認だね</span></td>
+    </tr>
+    <tr id="104">
+      <td class="side">104</td>
+      <td></td>
+      <td>tq002307_msg0604</td>
+      <td>O</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">みんなに声をかけておきます！</span></td>
+    </tr>
+    <tr id="105">
+      <td class="side">105</td>
+      <td></td>
+      <td>tq002307_msg0605</td>
+      <td>yf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">他に見落としているものがないか</span><br /><span class="nobr">私達も探ってみるわ</span></td>
+    </tr>
+    <tr id="106">
+      <td class="side">106</td>
+      <td></td>
+      <td>tq002307_msg0606</td>
+      <td>xf1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">何かわかったら知らせるからな！</span></td>
+    </tr>
+    <tr id="107">
+      <td class="side">107</td>
+      <td></td>
+      <td>tq002307_msg0700</td>
+      <td></td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>19</td>
+      <td><span class="nobr">聞くことはない</span></td>
+    </tr>
+  </table>
+</body>
+</html>

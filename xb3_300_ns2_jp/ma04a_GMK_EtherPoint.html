@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ma04a_GMK_EtherPoint</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>ma04a_GMK_EtherPoint</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">ID</th>
+      <th onclick="sortColumn(this, 3, 0)">Condition</th>
+      <th onclick="sortColumn(this, 4, 0)">FirstTry</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td>
+        <details>
+          <summary>39 refs</summary>
+               <a href="SYS_GimmickLocation_dlc04.html#24673">SYS_GimmickLocation_dlc04#<4A5A4CAE></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24674">SYS_GimmickLocation_dlc04#<839B000E></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24675">SYS_GimmickLocation_dlc04#<95786957></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24676">SYS_GimmickLocation_dlc04#<E299E9AB></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24677">SYS_GimmickLocation_dlc04#<FBDD0E1A></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24678">SYS_GimmickLocation_dlc04#<09E2D054></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24682">SYS_GimmickLocation_dlc04#<B0B4605E></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24683">SYS_GimmickLocation_dlc04#<04D9A235></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24684">SYS_GimmickLocation_dlc04#<957104B1></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24685">SYS_GimmickLocation_dlc04#<551870B3></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24686">SYS_GimmickLocation_dlc04#<FB8E9EFD></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24687">SYS_GimmickLocation_dlc04#<EDA59DAF></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24688">SYS_GimmickLocation_dlc04#<4C5BFF9F></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24689">SYS_GimmickLocation_dlc04#<6B924802></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24692">SYS_GimmickLocation_dlc04#<6CC8F9BA></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24693">SYS_GimmickLocation_dlc04#<08667E07></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24694">SYS_GimmickLocation_dlc04#<252B5F0A></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24695">SYS_GimmickLocation_dlc04#<D7B9B3AE></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24696">SYS_GimmickLocation_dlc04#<6B78B5B6></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24697">SYS_GimmickLocation_dlc04#<08086E3F></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24698">SYS_GimmickLocation_dlc04#<1EB2F7F6></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24699">SYS_GimmickLocation_dlc04#<3F0D5A9D></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24700">SYS_GimmickLocation_dlc04#<0DF9C098></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24701">SYS_GimmickLocation_dlc04#<272A7CCB></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24702">SYS_GimmickLocation_dlc04#<CD3D810F></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24705">SYS_GimmickLocation_dlc04#<8A21118F></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24706">SYS_GimmickLocation_dlc04#<D863C3F4></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24707">SYS_GimmickLocation_dlc04#<F14850D1></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24708">SYS_GimmickLocation_dlc04#<A6BB2B2B></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24709">SYS_GimmickLocation_dlc04#<E64EA1E1></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24710">SYS_GimmickLocation_dlc04#<E665BD27></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24711">SYS_GimmickLocation_dlc04#<339BDEF2></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24714">SYS_GimmickLocation_dlc04#<6803CA94></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24715">SYS_GimmickLocation_dlc04#<857FAB99></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24716">SYS_GimmickLocation_dlc04#<33DF69E1></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24717">SYS_GimmickLocation_dlc04#<3E51A688></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24718">SYS_GimmickLocation_dlc04#<EC07CF0B></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24719">SYS_GimmickLocation_dlc04#<D0378CA9></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24720">SYS_GimmickLocation_dlc04#<69B48935></a>
+        </details>
+      </td>
+      <td>&lt;15A7600E&gt;</td>
+      <td></td>
+      <td>2</td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td>
+        <details>
+          <summary>11 refs</summary>
+               <a href="SYS_GimmickLocation_dlc04.html#24679">SYS_GimmickLocation_dlc04#<86ECABE5></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24680">SYS_GimmickLocation_dlc04#<EBBC90EB></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24681">SYS_GimmickLocation_dlc04#<824202FD></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24690">SYS_GimmickLocation_dlc04#<7F8CD7A8></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24691">SYS_GimmickLocation_dlc04#<1718FCD6></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24703">SYS_GimmickLocation_dlc04#<990C1E6C></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24704">SYS_GimmickLocation_dlc04#<40BD6949></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24712">SYS_GimmickLocation_dlc04#<19227F21></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24713">SYS_GimmickLocation_dlc04#<9501DA89></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24721">SYS_GimmickLocation_dlc04#<0F84C8FA></a>
+          <br/><a href="SYS_GimmickLocation_dlc04.html#24722">SYS_GimmickLocation_dlc04#<C4A0A7C4></a>
+        </details>
+      </td>
+      <td>&lt;19227F21&gt;</td>
+      <td></td>
+      <td>3</td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="SYS_GimmickLocation_dlc04.html#24723">SYS_GimmickLocation_dlc04#<8CB005DB></a>
+        </details>
+      </td>
+      <td>&lt;8CB005DB&gt;</td>
+      <td></td>
+      <td>4</td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="SYS_GimmickLocation_dlc04.html#24724">SYS_GimmickLocation_dlc04#<235CAF66></a>
+        </details>
+      </td>
+      <td>&lt;235CAF66&gt;</td>
+      <td></td>
+      <td>5</td>
+    </tr>
+  </table>
+</body>
+</html>

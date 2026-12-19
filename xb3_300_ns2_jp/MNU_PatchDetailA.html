@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>MNU_PatchDetailA</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>MNU_PatchDetailA</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">ID</th>
+      <th onclick="sortColumn(this, 3, 2)">DetailIndexText</th>
+      <th onclick="sortColumn(this, 4, 2)">DetailInfoText</th>
+      <th onclick="sortColumn(this, 5, 2)">field_444EEAFE</th>
+      <th onclick="sortColumn(this, 6, 0)">ImageNo</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="MNU_PatchInfo.html#1">MNU_PatchInfo#1</a>
+        </details>
+      </td>
+      <td>&lt;FA627C10&gt;</td>
+      <td>Ver. <span class="nobr">1.1.0にアップデートしました</span></td>
+      <td><span class="nobr">・配信アイテムを受け取る機能を追加しました</span><br />　<span class="nobr">エキスパンション・パスをダウンロードすると</span><br />　<span class="nobr">メインメニューの「Expansion</span> <span class="nobr">Pass」の項目から</span><br />　<span class="nobr">配信アイテムを受け取ることができます</span><br /><br /><span class="nobr">・ゲームを快適に遊べるように、いくつかの問題を修正しました</span></td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="MNU_PatchInfo.html#2">MNU_PatchInfo#2</a>
+        </details>
+      </td>
+      <td>&lt;A054CB87&gt;</td>
+      <td><span class="nobr">追加コンテンツvol.1の配信を開始しました</span></td>
+      <td><span class="nobr">エキスパンション・パスをご購入の場合、以下の要素を</span><br /><span class="nobr">受け取れるようになります</span><br /><br /><span class="nobr">・冒険に役立つ消費アイテムとアクセサリー</span><br /><span class="nobr">・ノア達の新規ファッション</span></td>
+      <td>※<span class="nobr">コンテンツの受け取り・ご購入は</span><br /><span class="nobr">メインメニュー＞Expansion</span> <span class="nobr">Passから行えます</span></td>
+      <td>1</td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="MNU_PatchInfo.html#3">MNU_PatchInfo#3</a>
+        </details>
+      </td>
+      <td>&lt;95A6063A&gt;</td>
+      <td>Ver. <span class="nobr">1.1.1にアップデートしました</span></td>
+      <td><span class="nobr">・アエティア地方のユニークモンスター「禍ツ翼のリュウホウ」の</span><br />　<span class="nobr">行動パターンを変更しました</span><br /><br /><span class="nobr">・上記以外にもゲームを快適に遊べるように</span><br />　<span class="nobr">いくつかの問題を修正しました</span></td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="MNU_PatchInfo.html#4">MNU_PatchInfo#4</a>
+        </details>
+      </td>
+      <td>&lt;A85313D5&gt;</td>
+      <td>Ver. <span class="nobr">1.2.0にアップデートしました</span></td>
+      <td><span class="nobr">・パーティ編成保存機能を追加しました</span><br />　<span class="nobr">各キャラクターに設定したクラス、アーツ、装備などを</span><br />　<span class="nobr">セーブ/ロードすることができます</span><br />　<span class="nobr">メインメニューで[ML:icon</span> icon=btn_plus <span class="nobr">]を押すことで</span><br />　<span class="nobr">パーティ編成保存機能が利用できます</span><br /><br /><span class="nobr">・ゲームを快適に遊べるように、いくつかの問題を修正しました</span></td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="MNU_PatchInfo.html#5">MNU_PatchInfo#5</a>
+        </details>
+      </td>
+      <td>&lt;940564AE&gt;</td>
+      <td><span class="nobr">追加コンテンツvol.2の配信を開始しました</span></td>
+      <td><span class="nobr">エキスパンション・パスをご購入の場合、以下の要素を</span><br /><span class="nobr">受け取れるようになります</span><br /><br /><span class="nobr">・新たなヒーロー</span><br /><span class="nobr">・チャレンジバトル</span></td>
+      <td>※<span class="nobr">コンテンツの受け取り・ご購入は</span><br /><span class="nobr">メインメニュー＞Expansion</span> <span class="nobr">Passから行えます</span></td>
+      <td>2</td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="MNU_PatchInfo.html#6">MNU_PatchInfo#6</a>
+        </details>
+      </td>
+      <td>&lt;50CC2297&gt;</td>
+      <td>Ver. <span class="nobr">1.2.1にアップデートしました</span></td>
+      <td><span class="nobr">・ゲームを快適に遊べるように、いくつかの問題を修正しました</span></td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="MNU_PatchInfo.html#7">MNU_PatchInfo#7</a>
+        </details>
+      </td>
+      <td>&lt;8E7AA7FF&gt;</td>
+      <td>Ver. <span class="nobr">1.3.0にアップデートしました</span></td>
+      <td><span class="nobr">・ゲームを快適に遊べるように、いくつかの問題を修正しました</span></td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="MNU_PatchInfo.html#8">MNU_PatchInfo#8</a>
+        </details>
+      </td>
+      <td>&lt;DDE8586D&gt;</td>
+      <td><span class="nobr">追加コンテンツvol.3の配信を開始しました</span></td>
+      <td><span class="nobr">エキスパンション・パスをご購入の場合、以下の要素を</span><br /><span class="nobr">受け取れるようになります</span><br /><br /><span class="nobr">・新たなヒーロー</span><br /><span class="nobr">・チャレンジバトルの新ルール</span></td>
+      <td>※<span class="nobr">コンテンツの受け取り・ご購入は</span><br /><span class="nobr">メインメニュー＞Expansion</span> <span class="nobr">Passから行えます</span></td>
+      <td>2</td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="MNU_PatchInfo.html#9">MNU_PatchInfo#9</a>
+        </details>
+      </td>
+      <td>&lt;5FE43624&gt;</td>
+      <td>Ver. <span class="nobr">2.0.0にアップデートしました</span></td>
+      <td><span class="nobr">・ゲームを快適に遊べるように、いくつかの問題を修正しました</span></td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="MNU_PatchInfo.html#10">MNU_PatchInfo#10</a>
+        </details>
+      </td>
+      <td>&lt;9FCBDE71&gt;</td>
+      <td><span class="nobr">追加コンテンツvol.4の配信を開始しました</span></td>
+      <td><span class="nobr">エキスパンション・パスをご購入の場合、本編タイトル画面から</span><br /><span class="nobr">追加シナリオ「新たなる未来」を遊べるようになります</span><br /><br /><span class="nobr">チャレンジバトル・タイムアタックにチャレンジが1つ追加されました</span></td>
+      <td>※<span class="nobr">コンテンツのご購入は</span><br /><span class="nobr">メインメニュー＞Expansion</span> <span class="nobr">Passから行えます</span></td>
+      <td>1</td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="MNU_PatchInfo.html#11">MNU_PatchInfo#11</a>
+        </details>
+      </td>
+      <td>&lt;900FF58B&gt;</td>
+      <td>Ver. <span class="nobr">2.1.0アップデート</span></td>
+      <td><span class="nobr">・ホムラとヒカリのamiiboに対応しました</span><br />　<span class="nobr">amiiboをタッチするとそれぞれ特別なファッション装備を</span><br />　<span class="nobr">入手できます</span><br /><br /><span class="nobr">・フォーニス地方</span>　<span class="nobr">ネウス湖の休息地に</span><br />　<span class="nobr">特別なノポン、ミボミーが現れました</span><br />　<span class="nobr">条件を満たすことでミボミーから同様のファッション装備を</span><br />　<span class="nobr">受け取ることができます</span></td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="MNU_PatchInfo.html#12">MNU_PatchInfo#12</a>
+        </details>
+      </td>
+      <td>&lt;AD7B126B&gt;</td>
+      <td>Ver. <span class="nobr">2.2.0アップデート</span></td>
+      <td><span class="nobr">・ノアとミオのamiiboに対応しました</span><br />　<span class="nobr">amiiboをタッチするとそれぞれ特別なファッション装備を</span><br />　<span class="nobr">入手できます</span><br /><br /><span class="nobr">・条件を満たすことで、フォーニス地方</span>　<span class="nobr">ネウス湖の休息地にいる</span><br />　<span class="nobr">ミボミーから同様のファッション装備を受け取ることができます</span></td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td>
+        <details>
+          <summary>1 refs</summary>
+               <a href="MNU_PatchInfo.html#13">MNU_PatchInfo#13</a>
+        </details>
+      </td>
+      <td>&lt;EC7788E3&gt;</td>
+      <td>Nintendo Switch 2 <span class="nobr">Editionが発売されました</span></td>
+      <td><span class="nobr">本作のNintendo</span> Switch 2 <span class="nobr">Editionをご購入の場合、</span><br /><span class="nobr">以下の要素が追加されます</span><br /><br /><span class="nobr">・新ヒーロー</span>　<span class="nobr">カグヤ参戦</span><br /><span class="nobr">・新モード</span>　<span class="nobr">ヒーローズ・レコード</span><br /><span class="nobr">・イベントがパワーアップ</span></td>
+      <td></td>
+      <td>1</td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>&lt;345B6CD2&gt;</td>
+      <td>37</td>
+      <td>38</td>
+      <td></td>
+      <td>0</td>
+    </tr>
+  </table>
+</body>
+</html>

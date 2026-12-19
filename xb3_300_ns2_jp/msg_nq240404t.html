@@ -1,0 +1,902 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>msg_nq240404t</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>msg_nq240404t</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 2)">talker</th>
+      <th onclick="sortColumn(this, 4, 0)">talkattr</th>
+      <th onclick="sortColumn(this, 5, 0)">talkattr2</th>
+      <th onclick="sortColumn(this, 6, 0)">talkattr3</th>
+      <th onclick="sortColumn(this, 7, 0)">style</th>
+      <th onclick="sortColumn(this, 8, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>nq240404_msg0001</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">おお</span>……　<span class="nobr">何とも眉目秀麗な方だ</span><br /><span class="nobr">ぜひ次の次の作品のモデルをお願いしたい！</span></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>nq240404_msg0002</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そう</span>　<span class="nobr">今回ではなく次の次です！</span></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>nq240404_msg0003</td>
+      <td>7</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ふっ</span>　<span class="nobr">そうか</span><br /><span class="nobr">ならば</span>　<span class="nobr">その次の次とやらを</span><br /><span class="nobr">楽しみにしておくとしよう</span></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>nq240404_msg0201</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">おや</span>　<span class="nobr">ノポンの二人組ですか[ML:line</span> len=1 ]</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>nq240404_msg0202</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">残念ながら</span>　<span class="nobr">私はノポンの見分けが</span><br /><span class="nobr">どうにも苦手でして</span>……</td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>nq240404_msg0203</td>
+      <td>8</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">こんなチンチクリンと</span><br /><span class="nobr">見分けがつかないなんて</span>　<span class="nobr">シツレーな奴も</span></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>nq240404_msg0204</td>
+      <td>9</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">もも？</span>　<span class="nobr">チンチクリンって何デスも？</span></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>nq240404_msg0301</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">むむ！？</span>　<span class="nobr">なんとも知性溢れる策略家！</span><br /><span class="nobr">といった面持ちの方ですが</span>……<br /><span class="nobr">私の描きたい人物像とは違うようです</span></td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>nq240404_msg0302</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">私など</span>　<span class="nobr">今のタイオンに比べれば</span><br /><span class="nobr">策略家などとは呼べんさ</span></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>nq240404_msg0303</td>
+      <td>A</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">だが</span>　“<span class="nobr">肖像画</span>” <span class="nobr">というものには</span><br /><span class="nobr">少し興味があったから</span>　<span class="nobr">残念だよ</span></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>nq240404_msg0401</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">おお！？</span>　<span class="nobr">私のイメージと近いですぞ！</span><br /><span class="nobr">しかし</span>　<span class="nobr">もう少しだけ</span><br /><span class="nobr">仲間を鼓舞できるような強さが欲しいですな</span></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>nq240404_msg0402</td>
+      <td>B</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ご</span>　<span class="nobr">ごめんなさい</span>……！</td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>nq240404_msg0501</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">この豪胆さ</span>……<br /><span class="nobr">ビビりな私とは正反対な方ですね</span></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>nq240404_msg0502</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">この方の本質を正しく描けるのは</span><br /><span class="nobr">残念ながら私ではないでしょうな</span></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>nq240404_msg0503</td>
+      <td>C</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">よくはわからんが</span><br /><span class="nobr">その時が訪れるまで精進するとしよう</span></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>nq240404_msg0601</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">おや？</span>　<span class="nobr">この方は</span><br /><span class="nobr">ケヴェスの軍人ではないようですが</span><br /><span class="nobr">いかにも歴戦といった風格をお持ちですね</span></td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>nq240404_msg0602</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ですが</span>　<span class="nobr">私はもっと華奢な人物を</span><br /><span class="nobr">イメージしておりました</span></td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>nq240404_msg0603</td>
+      <td>D</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そうか</span>　<span class="nobr">それは残念だ</span></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>nq240404_msg0604</td>
+      <td>D</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">だが</span>　<span class="nobr">シティーの外で生まれる文化に</span><br /><span class="nobr">私は大いに期待しているよ</span></td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>nq240404_msg0701</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">これは</span>　<span class="nobr">とても高貴なアグヌスの方ですね</span><br /><span class="nobr">しかし</span>　<span class="nobr">立ち振る舞いが</span><br /><span class="nobr">どことなくその</span>……</td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>nq240404_msg0702</td>
+      <td>F</td>
+      <td>0x8100</td>
+      <td>0x10004081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>…………</td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>nq240404_msg0703</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">あ</span>　<span class="nobr">あれ？</span><br /><span class="nobr">私</span>　<span class="nobr">何か睨まれてませんか？</span><br /><span class="nobr">こ</span>　<span class="nobr">今回はご縁がなかったということで！</span></td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>nq240404_msg0801</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">はて？</span>　<span class="nobr">その方はいつぞやにあなた方が</span><br /><span class="nobr">倒したという偽女王の新しい替え玉ですか？</span></td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>nq240404_msg0802</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">はっはっは</span>　<span class="nobr">偽者はだめですぞ偽者は</span></td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>nq240404_msg0803</td>
+      <td>G</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">これも長い間</span><br /><span class="nobr">女王の座を偽者に奪われていた結果か</span>……<br /><span class="nobr">まぁ</span>　<span class="nobr">やむを得まい</span></td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>nq240404_msg0901</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">おや</span>　<span class="nobr">その右手は軍の既製品ではなく</span><br /><span class="nobr">あなたのオリジナルでしょうか？</span></td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>nq240404_msg0902</td>
+      <td>H</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">へへっ</span><br /><span class="nobr">これはね</span>　<span class="nobr">師匠がくれたんだ！</span></td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>nq240404_msg0903</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">素人目に見ても</span><br /><span class="nobr">素晴らしいできだとわかりますが</span><br /><span class="nobr">レウニスに疎い私には描き切れないでしょう</span></td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>nq240404_msg0904</td>
+      <td>H</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そうなの？</span><br /><span class="nobr">よくわからないけど</span>……</td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>nq240404_msg0905</td>
+      <td>H</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">せっかく褒めてくれたのに</span><br /><span class="nobr">力になれなくてゴメンね</span></td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>nq240404_msg1001</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">この凛々しさ</span>……<br /><span class="nobr">正に軍務長！</span>　<span class="nobr">といった方ですが</span><br /><span class="nobr">今描きたいのは凛々しさではないのです！</span></td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>nq240404_msg1002</td>
+      <td>I</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">俺が凛々しい</span>……？<br /><span class="nobr">面白いことを言う奴だ</span></td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>nq240404_msg1003</td>
+      <td>I</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">力になれないのは残念だが</span><br /><span class="nobr">君の挑戦が実を結ぶことを願っているよ</span></td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>nq240404_msg1101</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">あ</span>　<span class="nobr">あの</span>……<br /><span class="nobr">その方の笑顔の奥に</span><br /><span class="nobr">何故かものすごい圧を感じるのですが</span>……</td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>nq240404_msg1102</td>
+      <td>J</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ははは</span><br /><span class="nobr">そんなことはありませんよ</span></td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>nq240404_msg1103</td>
+      <td>J</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">あなたさえよければ</span><br /><span class="nobr">ぜひ私に協力させてください</span></td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>nq240404_msg1104</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ビ</span>　<span class="nobr">ビビりの私には</span><br /><span class="nobr">とても耐えられそうにないので</span><br /><span class="nobr">今回はご遠慮ください！</span></td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>nq240404_msg1201</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">くう</span>……　<span class="nobr">その相手を惑わすような視線</span><br /><span class="nobr">これはたまらん！</span></td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>nq240404_msg1202</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">しかし！</span><br /><span class="nobr">次の作品は優しさを重要視したいのです！</span></td>
+    </tr>
+    <tr id="40">
+      <td class="side">40</td>
+      <td></td>
+      <td>nq240404_msg1203</td>
+      <td>K</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">私が優しくないみたいな言い方ね？</span><br /><span class="nobr">ちょっと傷ついたわ</span></td>
+    </tr>
+    <tr id="41">
+      <td class="side">41</td>
+      <td></td>
+      <td>nq240404_msg1204</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">誤解がないよう言っておくが</span>……<br /><span class="nobr">彼の望む人物像とは</span><br /><span class="nobr">違っていたというだけだ</span></td>
+    </tr>
+    <tr id="42">
+      <td class="side">42</td>
+      <td></td>
+      <td>nq240404_msg1205</td>
+      <td>K</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">じゃあ私も補足するけど</span><br /><span class="nobr">冗談で言っただけよ？</span></td>
+    </tr>
+    <tr id="43">
+      <td class="side">43</td>
+      <td></td>
+      <td>nq240404_msg1206</td>
+      <td>K</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>“<span class="nobr">優しさ</span>” <span class="nobr">ならタイオンを参考に</span><br /><span class="nobr">すればいいのに[ML:line</span> len=1 ]　<span class="nobr">見る目がないわね？</span></td>
+    </tr>
+    <tr id="44">
+      <td class="side">44</td>
+      <td></td>
+      <td>nq240404_msg1301</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そ</span>　<span class="nobr">その方は</span>……！<br /><span class="nobr">まさしく私の描きたい人物の理想像</span>……！</td>
+    </tr>
+    <tr id="45">
+      <td class="side">45</td>
+      <td></td>
+      <td>nq240404_msg1302</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">お</span>　<span class="nobr">やったか</span>……！？</td>
+    </tr>
+    <tr id="46">
+      <td class="side">46</td>
+      <td></td>
+      <td>nq240404_msg1303</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>[ML:line len=1 <span class="nobr">]なのですが！</span><br /><span class="nobr">ん～～～！</span>　<span class="nobr">その頭の耳がちょっと！</span><br /><span class="nobr">モチーフにそぐわないと言いますか</span>……！</td>
+    </tr>
+    <tr id="47">
+      <td class="side">47</td>
+      <td></td>
+      <td>nq240404_msg1304</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">不躾で申し訳ありませんが</span><br /><span class="nobr">その耳</span>……　<span class="nobr">とれますかね？</span></td>
+    </tr>
+    <tr id="48">
+      <td class="side">48</td>
+      <td></td>
+      <td>nq240404_msg1305</td>
+      <td>L</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">無理ですね</span><br /><span class="nobr">あきらめてください</span></td>
+    </tr>
+    <tr id="49">
+      <td class="side">49</td>
+      <td></td>
+      <td>nq240404_msg1306</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">はい</span></td>
+    </tr>
+    <tr id="50">
+      <td class="side">50</td>
+      <td></td>
+      <td>nq240404_msg1401</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">げえっ！？</span><br />“<span class="nobr">死にたがりの戦闘狂</span>” ！</td>
+    </tr>
+    <tr id="51">
+      <td class="side">51</td>
+      <td></td>
+      <td>nq240404_msg1402</td>
+      <td>M</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">はい</span>　<span class="nobr">どーも</span><br />“<span class="nobr">死にたがりの戦闘狂</span>” <span class="nobr">ですよ</span></td>
+    </tr>
+    <tr id="52">
+      <td class="side">52</td>
+      <td></td>
+      <td>nq240404_msg1403</td>
+      <td>M</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">で</span>　<span class="nobr">どうだい私は？</span><br /><span class="nobr">君のお眼鏡に適いそうかい？</span></td>
+    </tr>
+    <tr id="53">
+      <td class="side">53</td>
+      <td></td>
+      <td>nq240404_msg1404</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">無理です無理です！</span>　<span class="nobr">私のようなビビりが</span><br /><span class="nobr">あなたをモデルに肖像画を描くなんて</span><br /><span class="nobr">こちらの心臓が持ちません！</span></td>
+    </tr>
+    <tr id="54">
+      <td class="side">54</td>
+      <td></td>
+      <td>nq240404_msg1501</td>
+      <td>N</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ハッハッハ！</span><br /><span class="nobr">この俺がモデルを務めるなんざァ</span><br /><span class="nobr">安かァねぇぜ？</span></td>
+    </tr>
+    <tr id="55">
+      <td class="side">55</td>
+      <td></td>
+      <td>nq240404_msg1502</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">どことなく雰囲気が</span><br /><span class="nobr">ケイ様に似ていますね[ML:line</span> ]</td>
+    </tr>
+    <tr id="56">
+      <td class="side">56</td>
+      <td></td>
+      <td>nq240404_msg1503</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">少し前の私なら喜んで描いたでしょうが</span><br /><span class="nobr">今の私は</span>　<span class="nobr">前とは違う作品を</span><br /><span class="nobr">作り上げたいのです</span></td>
+    </tr>
+    <tr id="57">
+      <td class="side">57</td>
+      <td></td>
+      <td>nq240404_msg1504</td>
+      <td>N</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ケイよりも強くて絵になる男だと</span><br /><span class="nobr">思うんだがなァ[ML:line</span> ]</td>
+    </tr>
+    <tr id="58">
+      <td class="side">58</td>
+      <td></td>
+      <td>nq240404_msg1601</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">これは意外な</span>……<br /><span class="nobr">まさかレウニスを連れてくるとは</span><br /><span class="nobr">しかも見たことのない型ですね</span></td>
+    </tr>
+    <tr id="59">
+      <td class="side">59</td>
+      <td></td>
+      <td>nq240404_msg1602</td>
+      <td>P</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">肯定します</span></td>
+    </tr>
+    <tr id="60">
+      <td class="side">60</td>
+      <td></td>
+      <td>nq240404_msg1603</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">おや？</span>　<span class="nobr">中からどことなく</span><br /><span class="nobr">空虚でありつつも愛らしい声が</span>……</td>
+    </tr>
+    <tr id="61">
+      <td class="side">61</td>
+      <td></td>
+      <td>nq240404_msg1604</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">はっ！</span><br /><span class="nobr">これが外見と中身のギャップ！</span><br /><span class="nobr">その発想はあるようでなかった</span>……！</td>
+    </tr>
+    <tr id="62">
+      <td class="side">62</td>
+      <td></td>
+      <td>nq240404_msg1605</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">悔しいですが</span>　<span class="nobr">今の私の</span><br /><span class="nobr">インスピレーション以上の存在です！</span><br /><span class="nobr">肖像画に描き切る事は難しいでしょう</span>……！</td>
+    </tr>
+    <tr id="63">
+      <td class="side">63</td>
+      <td></td>
+      <td>nq240404_msg1701</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ふうむ</span>　<span class="nobr">珍しい衣服を着た方ですね</span><br /><span class="nobr">その雰囲気から察するに</span>　<span class="nobr">気位も高そうだ</span></td>
+    </tr>
+    <tr id="64">
+      <td class="side">64</td>
+      <td></td>
+      <td>nq240404_msg1702</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">しかし</span>　<span class="nobr">ガサツなのが致命的です</span><br /><span class="nobr">私のイメージに合わないのは明白</span>……<br /><span class="nobr">どうぞお引き取りください</span></td>
+    </tr>
+    <tr id="65">
+      <td class="side">65</td>
+      <td></td>
+      <td>nq240404_msg1703</td>
+      <td>Q</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ああ</span>　<span class="nobr">帰らせてもらうぜ</span>……<br /><span class="nobr">一発ブン殴ってからな！！</span></td>
+    </tr>
+    <tr id="66">
+      <td class="side">66</td>
+      <td></td>
+      <td>nq240404_msg1704</td>
+      <td>6</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ゴンドウ！</span>　<span class="nobr">おさえて！</span></td>
+    </tr>
+    <tr id="67">
+      <td class="side">67</td>
+      <td></td>
+      <td>nq240404_msg1801</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">怪しい</span>……<br /><span class="nobr">挙動不審な私が言うのもなんですが</span><br /><span class="nobr">この方は</span>　<span class="nobr">輪をかけて怪しい</span>……</td>
+    </tr>
+    <tr id="68">
+      <td class="side">68</td>
+      <td></td>
+      <td>nq240404_msg1802</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">しかし</span>　<span class="nobr">それだけではない</span>……<br /><span class="nobr">十年ではとても足りない</span><br /><span class="nobr">経験を経たような</span>　<span class="nobr">複雑な印象を受けます</span></td>
+    </tr>
+    <tr id="69">
+      <td class="side">69</td>
+      <td></td>
+      <td>nq240404_msg1803</td>
+      <td>R</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>[ML:line len=1 <span class="nobr">]いい読みだ</span>　<span class="nobr">とだけ言っておこう</span></td>
+    </tr>
+    <tr id="70">
+      <td class="side">70</td>
+      <td></td>
+      <td>nq240404_msg1804</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">この不思議な感覚は貴重ですが</span><br /><span class="nobr">今</span>　<span class="nobr">私が描きたいイメージとは</span><br /><span class="nobr">違うようですね</span></td>
+    </tr>
+    <tr id="71">
+      <td class="side">71</td>
+      <td></td>
+      <td>nq240404_msg1901</td>
+      <td></td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td></td>
+    </tr>
+    <tr id="72">
+      <td class="side">72</td>
+      <td></td>
+      <td>nq240404_msg2001</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">おや</span>　<span class="nobr">新しい肖像画のモデルを</span><br /><span class="nobr">連れて来てくれるのではないのですか？</span></td>
+    </tr>
+    <tr id="73">
+      <td class="side">73</td>
+      <td></td>
+      <td>nq240404_msg2002</td>
+      <td>se1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ぜひ</span>　<span class="nobr">直接お会いしたいので</span><br /><span class="nobr">ここに連れて来てくださいね</span></td>
+    </tr>
+  </table>
+</body>
+</html>

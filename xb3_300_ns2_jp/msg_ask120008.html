@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>msg_ask120008</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>msg_ask120008</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">label</th>
+      <th onclick="sortColumn(this, 3, 2)">talker</th>
+      <th onclick="sortColumn(this, 4, 0)">talkattr</th>
+      <th onclick="sortColumn(this, 5, 0)">talkattr2</th>
+      <th onclick="sortColumn(this, 6, 0)">talkattr3</th>
+      <th onclick="sortColumn(this, 7, 0)">style</th>
+      <th onclick="sortColumn(this, 8, 2)">name</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>&lt;3C2A03E3&gt;</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>[ML:line <span class="nobr">]今から数年程前になる</span></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>&lt;1A9D5E27&gt;</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">かつて</span> “<span class="nobr">コロニーカイ</span>” <span class="nobr">は</span><br /><span class="nobr">アグヌスでも指折りの部隊として</span><br /><span class="nobr">名を馳せていた</span></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>&lt;3E11342F&gt;</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">カイは敵を一人として残らず殺戮し</span><br /><span class="nobr">敗残兵にも容赦ない追い打ちをかける</span><br />……<span class="nobr">とにかく苛烈なコロニーだった</span></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>&lt;CE31E9EA&gt;</td>
+      <td>4</td>
+      <td>0x8178</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">その勢いはとどまることを知らず</span><br />“<span class="nobr">黄金</span>” <span class="nobr">への昇格も目前だったが</span>……</td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>&lt;ADF33313&gt;</td>
+      <td>1</td>
+      <td>0x8148</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">そうはならなかった？</span></td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>&lt;54460D2B&gt;</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ああ</span>……　<span class="nobr">交戦記録によれば</span><br /><span class="nobr">カイは劇的な戦果をあげていったが[ML:line</span> ]</td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>&lt;87251880&gt;</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">戦果に比例するかのように</span><br /><span class="nobr">自軍の戦死者の数も増えていく一方だった</span></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>&lt;49560655&gt;</td>
+      <td>3</td>
+      <td>0x8150</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">捨て身ってやつか？</span><br /><span class="nobr">それでよく勝ち続けられたな</span></td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>&lt;44CF76CB&gt;</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そうやって兵士をふるいにかけていたのさ</span><br /><span class="nobr">結果的に優秀な兵士は生き残るからな</span></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>&lt;4499EC5A&gt;</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">実戦の中で弱者を排除し</span><br /><span class="nobr">強者によってのみ構成されたカイに</span><br /><span class="nobr">敵はなすすべもなく蹂躙された</span></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>&lt;BB31CC5B&gt;</td>
+      <td>5</td>
+      <td>0x8160</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">そいつはまた</span>……　<span class="nobr">容赦ないな</span></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>&lt;AD00A4AB&gt;</td>
+      <td>4</td>
+      <td>0x8128</td>
+      <td>0x8081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">敵にも味方にも容赦なく</span><br /><span class="nobr">力こそ絶対と信じて疑わない[ML:line</span> ]</td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>&lt;231DECB7&gt;</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">それがコロニーカイ</span>……<br /><span class="nobr">軍務長オウガイだ</span></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>&lt;7D2B16A8&gt;</td>
+      <td>6</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">オウガイ</span>……</td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>&lt;141AE0E3&gt;</td>
+      <td>3</td>
+      <td>0x8160</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">でも結局</span>　<span class="nobr">長続きしなかった訳か</span></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>&lt;C1F6803B&gt;</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ああ</span>　<span class="nobr">最後はロッツォ古戦場跡の戦いで</span><br /><span class="nobr">カイは複数のコロニーを道連れに全滅した</span></td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>&lt;BD647ADF&gt;</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">記録では</span>　<span class="nobr">その戦いでオウガイも</span><br /><span class="nobr">戦死したことになっていたが</span>……</td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>&lt;02A397A6&gt;</td>
+      <td>2</td>
+      <td>0x8128</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">オウガイ</span>……<br /><span class="nobr">シドウの本当の名前[ML:line</span> ]</td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>&lt;3FE69592&gt;</td>
+      <td>4</td>
+      <td>0x8128</td>
+      <td>0x8081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">今思えば</span>　<span class="nobr">軍務長が</span><br />“<span class="nobr">力</span>” <span class="nobr">への心構えを説くのは[ML:line</span> ]</td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>&lt;47635DF1&gt;</td>
+      <td>4</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">オウガイであった自分自身を</span><br /><span class="nobr">戒めるためでも</span><br /><span class="nobr">あったのかもしれないな</span>……</td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>&lt;E1C5D6AE&gt;</td>
+      <td>2</td>
+      <td>0x8100</td>
+      <td>0x10004081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>…………</td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>&lt;A489A478&gt;</td>
+      <td>1</td>
+      <td>0x8128</td>
+      <td>0x8081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">真実を知った上でどうするかは</span><br /><span class="nobr">俺達次第だとシドウは言った</span></td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>&lt;E9165041&gt;</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">でも</span>　<span class="nobr">俺の気持ちは変わらない</span><br /><span class="nobr">どんな過去があろうと</span><br /><span class="nobr">シドウは味方で</span>……　<span class="nobr">俺達の仲間だ</span></td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>&lt;9A2B015D&gt;</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">皆はどうだ？</span></td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>&lt;4C414C6F&gt;</td>
+      <td>5</td>
+      <td>0x8118</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">俺も前に言った通りだ</span><br /><span class="nobr">『強い奴は歓迎』ってな</span></td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>&lt;08DCAB72&gt;</td>
+      <td>3</td>
+      <td>0x8118</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">アタシも</span>　<span class="nobr">特にはって感じ</span><br /><span class="nobr">他人の過去にとやかく言う趣味はないし</span></td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>&lt;2E785D16&gt;</td>
+      <td>4</td>
+      <td>0x8118</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">軍務長は</span>　<span class="nobr">軍務長のやり方で</span><br /><span class="nobr">過去と向き合おうとしている</span><br />……<span class="nobr">あとは</span>　<span class="nobr">あの人次第だ</span></td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>&lt;990BB370&gt;</td>
+      <td>6</td>
+      <td>0x8118</td>
+      <td>0x8081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td>……<span class="nobr">シドウ軍務長は</span><br /><span class="nobr">コロニーシータから来た私とミオちゃんを</span><br /><span class="nobr">ずっと気遣ってくれた</span></td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>&lt;E57C9534&gt;</td>
+      <td>6</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">だから</span>　<span class="nobr">今さら疑ったりなんてしない</span><br /><span class="nobr">私も</span>……　<span class="nobr">シドウ軍務長を信じる</span></td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>&lt;CDCFA52B&gt;</td>
+      <td>2</td>
+      <td>0x8118</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">私もセナと同じ</span><br />……<span class="nobr">皆</span>　<span class="nobr">想いは一緒みたいね</span></td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>&lt;17B078EE&gt;</td>
+      <td>1</td>
+      <td>0x8118</td>
+      <td>0x8081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ああ</span>　<span class="nobr">タイオンの言った通り</span><br /><span class="nobr">あとはシドウ自身の問題だ</span></td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>&lt;4B35F8CA&gt;</td>
+      <td>1</td>
+      <td>0x8100</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">それでも</span>　<span class="nobr">今回みたいに</span><br /><span class="nobr">手助けが必要な時は</span><br /><span class="nobr">俺達でシドウを支えよう</span></td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>&lt;937E2D52&gt;</td>
+      <td>2</td>
+      <td>0x8118</td>
+      <td>0x4081</td>
+      <td>0x430</td>
+      <td>126</td>
+      <td><span class="nobr">ええ</span>　<span class="nobr">共に歩む仲間として[ML:line</span> ]　<span class="nobr">ね</span></td>
+    </tr>
+  </table>
+</body>
+</html>

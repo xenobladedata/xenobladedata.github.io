@@ -1,0 +1,3331 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>BTL_AutoSetArts</title>
+  <style type="text/css">
+    .nobr {white-space: nowrap;}
+    table, th, td {border: 1px solid #000000; border-collapse: collapse;}
+    table {border-width: 3px;}
+    th, td {padding: 0.1em 0.2em;}
+    tr.head th, tr.head td {border-bottom-width: 3px;}
+    th.colbreak, td.colbreak {border-right-width: 3px;}
+    th {text-align: center; position: sticky; top: -1px; background-color: #F0F0F0;}
+    .side {position: sticky; left: -1px; background-color: #F0F0F0;}
+    th.side {z-index: 3;}
+    td {text-align: left;}
+    td.right {text-align: right;}
+    .sortable tbody tr:nth-child(odd) {background: #F5F5F5;}
+    .sortable th {background: #E4E4E4; cursor: pointer; white-space: nowrap; vertical-align: middle;}
+    .sortable th.dir-d::after {content:" ▾"; vertical-align: inherit;}
+    .sortable th.dir-u::after {content:" ▴"; vertical-align: inherit;}
+    :target td {background-color: #CCCCCC !important;}
+  </style>
+  <script type="text/javascript">
+    function offsetAnchor() {
+      if (location.hash.length !== 0) {
+        window.scrollTo(window.scrollX, window.scrollY - document.getElementById("header").clientHeight);
+      }
+    }
+    window.addEventListener("hashchange", offsetAnchor);
+    window.setTimeout(offsetAnchor, 1);
+
+    // Sort helper to peek through an anchor tag when getting cell text.
+    function cellText(td) {
+      if (td.childElementCount == 1) {
+        return td.children[0].innerHTML;
+      } else {
+        return td.innerHTML;
+      }
+    }
+
+    // Sort a table.  Also updates column header sort indicators.
+    // table: <table> element of table to sort
+    // column: column index (zero-based)
+    // dataType: 0 = int, 1 = float, 2 = string
+    // dir: >0 to sort ascending, <0 to sort descending
+    function sortTable(table, column, numericType, dir) {
+      for (var c = 0; c < table.rows[0].cells.length; c++) {
+        var th = table.rows[0].cells[c];
+        th.classList.remove("dir-u");
+        th.classList.remove("dir-d");
+        if (c == column) {
+          th.classList.add(dir>0 ? "dir-u" : "dir-d");
+        }
+      }
+      var parse, cmp;
+      if (numericType == 0) {
+        parse = function(a) {return a=="" ? 0 : parseInt(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else if (numericType == 1) {
+        parse = function(a) {return a=="" ? 0 : parseFloat(a);}
+        cmp = function(a, b) {return a<b ? -dir : a>b ? dir : 0};
+      } else {
+        parse = function(a) {return a;}
+        var strcmp = Intl.Collator("ja").compare;;
+        cmp = function(a, b) {return dir * strcmp(a, b);}
+      }
+      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"), 1);
+      rows.sort(function(a, b) {return cmp(parse(cellText(a.cells[column])),
+                                           parse(cellText(b.cells[column])));});
+      rows.forEach(function(tr) {table.appendChild(tr);});
+    }
+
+    // Wrapper for use as column header click handler.
+    function sortColumn(th, column, dataType) {
+      sortTable(th.parentElement.parentElement, column,
+                dataType, th.classList.contains("dir-u") ? -1 : 1);
+    }
+  </script>
+</head>
+<body>
+  <table class="sortable">
+    <h2>BTL_AutoSetArts</h2>
+    <tr id="header">
+      <th class="side dir-u" onclick="sortColumn(this, 0, 0)">ID</th>
+      <th>Referenced By</th>
+      <th onclick="sortColumn(this, 2, 2)">ID</th>
+      <th onclick="sortColumn(this, 3, 0)">Talent01</th>
+      <th onclick="sortColumn(this, 4, 0)">Talent02</th>
+      <th onclick="sortColumn(this, 5, 0)">Talent03</th>
+      <th onclick="sortColumn(this, 6, 0)">Talent04</th>
+      <th onclick="sortColumn(this, 7, 0)">Talent05</th>
+      <th onclick="sortColumn(this, 8, 0)">Talent06</th>
+      <th onclick="sortColumn(this, 9, 0)">Talent07</th>
+      <th onclick="sortColumn(this, 10, 0)">Talent08</th>
+      <th onclick="sortColumn(this, 11, 0)">Talent09</th>
+      <th onclick="sortColumn(this, 12, 0)">Talent10</th>
+      <th onclick="sortColumn(this, 13, 0)">Talent11</th>
+      <th onclick="sortColumn(this, 14, 0)">Talent12</th>
+      <th onclick="sortColumn(this, 15, 0)">Talent13</th>
+      <th onclick="sortColumn(this, 16, 0)">Talent14</th>
+      <th onclick="sortColumn(this, 17, 0)">Talent15</th>
+      <th onclick="sortColumn(this, 18, 0)">Talent16</th>
+      <th onclick="sortColumn(this, 19, 0)">Talent17</th>
+      <th onclick="sortColumn(this, 20, 0)">Talent18</th>
+      <th onclick="sortColumn(this, 21, 0)">Talent19</th>
+      <th onclick="sortColumn(this, 22, 0)">Talent20</th>
+      <th onclick="sortColumn(this, 23, 0)">Talent21</th>
+      <th onclick="sortColumn(this, 24, 0)">Talent22</th>
+      <th onclick="sortColumn(this, 25, 0)">Talent23</th>
+      <th onclick="sortColumn(this, 26, 0)">Talent24</th>
+      <th onclick="sortColumn(this, 27, 0)">Talent25</th>
+      <th onclick="sortColumn(this, 28, 0)">Talent26</th>
+      <th onclick="sortColumn(this, 29, 0)">Talent27</th>
+      <th onclick="sortColumn(this, 30, 0)">Talent28</th>
+      <th onclick="sortColumn(this, 31, 0)">Talent29</th>
+      <th onclick="sortColumn(this, 32, 0)">Talent30</th>
+      <th onclick="sortColumn(this, 33, 0)">Talent31</th>
+      <th onclick="sortColumn(this, 34, 0)">Talent32</th>
+      <th onclick="sortColumn(this, 35, 0)">Talent33</th>
+      <th onclick="sortColumn(this, 36, 0)">Talent34</th>
+      <th onclick="sortColumn(this, 37, 0)">Talent35</th>
+      <th onclick="sortColumn(this, 38, 0)">Talent36</th>
+      <th onclick="sortColumn(this, 39, 0)">Talent37</th>
+      <th onclick="sortColumn(this, 40, 0)">Talent38</th>
+      <th onclick="sortColumn(this, 41, 0)">Talent39</th>
+      <th onclick="sortColumn(this, 42, 0)">Talent40</th>
+      <th onclick="sortColumn(this, 43, 0)">Talent41</th>
+      <th onclick="sortColumn(this, 44, 0)">Talent42</th>
+    </tr>
+    <tr id="1">
+      <td class="side">1</td>
+      <td></td>
+      <td>&lt;61771765&gt;</td>
+      <td><a href="BTL_Arts_PC.html#207"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#207"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#207"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#207"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#207"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#207"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#540"><span class="nobr">ビーストハウリング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#594"><span class="nobr">アナホリ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#564"><span class="nobr">ライフプラント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#540"><span class="nobr">ビーストハウリング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#594"><span class="nobr">アナホリ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#564"><span class="nobr">ライフプラント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#207"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#814"><span class="nobr">ストリームエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#823"><span class="nobr">アンカーショット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#750"><span class="nobr">バックスピンナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#760"><span class="nobr">クロスレイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#770"><span class="nobr">ワールウインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#778"><span class="nobr">彼岸花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#787"><span class="nobr">ストリームエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#796"><span class="nobr">アンカーショット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#805"><span class="nobr">デトネーションウェーブ</span></a></td>
+    </tr>
+    <tr id="2">
+      <td class="side">2</td>
+      <td></td>
+      <td>&lt;9DEE5D83&gt;</td>
+      <td><a href="BTL_Arts_PC.html#208"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#208"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#208"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#208"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#208"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#208"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#570"><span class="nobr">ディノストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#575"><span class="nobr">トラウトサルコウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#567"><span class="nobr">バキュームドレイン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#579"><span class="nobr">デュアルアタック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#575"><span class="nobr">トラウトサルコウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#567"><span class="nobr">バキュームドレイン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#208"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#815"><span class="nobr">ヘヴィラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#824"><span class="nobr">ダブルスピンエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#751"><span class="nobr">マイティストライク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#759"><span class="nobr">シェイカーエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#771"><span class="nobr">ストロングアサルト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#779"><span class="nobr">大花輪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#788"><span class="nobr">ヘヴィラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#797"><span class="nobr">ダブルスピンエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#806"><span class="nobr">ライトニングバッシュ</span></a></td>
+    </tr>
+    <tr id="3">
+      <td class="side">3</td>
+      <td></td>
+      <td>&lt;A833DC10&gt;</td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#579"><span class="nobr">デュアルアタック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#597"><span class="nobr">スパイダーネット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#597"><span class="nobr">スパイダーネット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#590"><span class="nobr">ライノストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#574"><span class="nobr">アサルトクラブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#572"><span class="nobr">アクアボール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#816"><span class="nobr">スリットエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#825"><span class="nobr">デュアルブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#752"><span class="nobr">リボルトアッパー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#761"><span class="nobr">ライトフィールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#769"><span class="nobr">モーターレイザー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#780"><span class="nobr">赫炎の奏</span></a></td>
+      <td><a href="BTL_Arts_PC.html#789"><span class="nobr">スリットエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#798"><span class="nobr">デュアルブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#807"><span class="nobr">デモリッシュバレット</span></a></td>
+    </tr>
+    <tr id="4">
+      <td class="side">4</td>
+      <td></td>
+      <td>&lt;1F0EC704&gt;</td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#329"><span class="nobr">エリアルスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#329"><span class="nobr">エリアルスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#329"><span class="nobr">エリアルスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#589"><span class="nobr">レイディアントアーツ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#561"><span class="nobr">ラストワイルド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#551"><span class="nobr">スネークアイズ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#556"><span class="nobr">ドラゴンガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#572"><span class="nobr">アクアボール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#566"><span class="nobr">ダブルスラップ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#817"><span class="nobr">モナドレイジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#826"><span class="nobr">クロスブレイズ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#753"><span class="nobr">デトネーションヒット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#762"><span class="nobr">ソードミラージュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#772"><span class="nobr">ブリッツパンチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#781"><span class="nobr">払暁の奏</span></a></td>
+      <td><a href="BTL_Arts_PC.html#790"><span class="nobr">モナドレイジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#799"><span class="nobr">クロスブレイズ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#808"><span class="nobr">ダブルインパルス</span></a></td>
+    </tr>
+    <tr id="5">
+      <td class="side">5</td>
+      <td></td>
+      <td>&lt;53AE3CD1&gt;</td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#596"><span class="nobr">ダイビングプレス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#602"><span class="nobr">マーダーナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#572"><span class="nobr">アクアボール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#572"><span class="nobr">アクアボール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#566"><span class="nobr">ダブルスラップ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#574"><span class="nobr">アサルトクラブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#818"><span class="nobr">モナドアーマー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#827"><span class="nobr">ローリングスマッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#754"><span class="nobr">レイジングフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#763"><span class="nobr">ロストレイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#773"><span class="nobr">スマートボム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#782"><span class="nobr">火天の奏</span></a></td>
+      <td><a href="BTL_Arts_PC.html#791"><span class="nobr">モナドアーマー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#800"><span class="nobr">ローリングスマッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#809"><span class="nobr">サーキュラーレイ</span></a></td>
+    </tr>
+    <tr id="6">
+      <td class="side">6</td>
+      <td></td>
+      <td>&lt;7BE1C3E0&gt;</td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#556"><span class="nobr">ドラゴンガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#560"><span class="nobr">ホーンダンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#577"><span class="nobr">ソウコウゲキ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#570"><span class="nobr">ディノストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#597"><span class="nobr">スパイダーネット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#558"><span class="nobr">テールビンタ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#755"><span class="nobr">エナジーブースト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#764"><span class="nobr">スカイフォール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#774"><span class="nobr">マシンクラップ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#783"><span class="nobr">流星火</span></a></td>
+      <td><a href="BTL_Arts_PC.html#792"><span class="nobr">モナドブレイカー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#801"><span class="nobr">ソードバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#810"><span class="nobr">マルチプルフォース</span></a></td>
+    </tr>
+    <tr id="7">
+      <td class="side">7</td>
+      <td></td>
+      <td>&lt;163BB71A&gt;</td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#590"><span class="nobr">ライノストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#599"><span class="nobr">バルーンガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#558"><span class="nobr">テールビンタ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#589"><span class="nobr">レイディアントアーツ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#599"><span class="nobr">バルーンガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#551"><span class="nobr">スネークアイズ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="8">
+      <td class="side">8</td>
+      <td></td>
+      <td>&lt;473DC882&gt;</td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#37"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#37"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#37"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#572"><span class="nobr">アクアボール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#574"><span class="nobr">アサルトクラブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#566"><span class="nobr">ダブルスラップ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#596"><span class="nobr">ダイビングプレス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#558"><span class="nobr">テールビンタ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#577"><span class="nobr">ソウコウゲキ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="9">
+      <td class="side">9</td>
+      <td></td>
+      <td>&lt;38F12D12&gt;</td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#207"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#207"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#207"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#597"><span class="nobr">スパイダーネット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#558"><span class="nobr">テールビンタ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#574"><span class="nobr">アサルトクラブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#597"><span class="nobr">スパイダーネット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#588"><span class="nobr">ディノフラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#597"><span class="nobr">スパイダーネット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="10">
+      <td class="side">10</td>
+      <td></td>
+      <td>&lt;2BD90772&gt;</td>
+      <td><a href="BTL_Arts_PC.html#329"><span class="nobr">エリアルスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#242"><span class="nobr">アクアマインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#208"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#329"><span class="nobr">エリアルスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#329"><span class="nobr">エリアルスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#329"><span class="nobr">エリアルスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#242"><span class="nobr">アクアマインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#208"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#208"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#329"><span class="nobr">エリアルスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#329"><span class="nobr">エリアルスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#539"><span class="nobr">ハードディグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#588"><span class="nobr">ディノフラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#570"><span class="nobr">ディノストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#539"><span class="nobr">ハードディグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#560"><span class="nobr">ホーンダンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#570"><span class="nobr">ディノストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#329"><span class="nobr">エリアルスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#242"><span class="nobr">アクアマインド</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="11">
+      <td class="side">11</td>
+      <td></td>
+      <td>&lt;4DD90891&gt;</td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#308"><span class="nobr">鋒穿</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#308"><span class="nobr">鋒穿</span></a></td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#566"><span class="nobr">ダブルスラップ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#585"><span class="nobr">スピットビーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#582"><span class="nobr">サイコウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#566"><span class="nobr">ダブルスラップ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#585"><span class="nobr">スピットビーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#582"><span class="nobr">サイコウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#308"><span class="nobr">鋒穿</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="12">
+      <td class="side">12</td>
+      <td></td>
+      <td>&lt;7621A69A&gt;</td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#582"><span class="nobr">サイコウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#570"><span class="nobr">ディノストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#589"><span class="nobr">レイディアントアーツ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#582"><span class="nobr">サイコウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#570"><span class="nobr">ディノストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#589"><span class="nobr">レイディアントアーツ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="13">
+      <td class="side">13</td>
+      <td></td>
+      <td>&lt;F0359E6A&gt;</td>
+      <td><a href="BTL_Arts_PC.html#241"><span class="nobr">ハイドロブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#71"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#241"><span class="nobr">ハイドロブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#241"><span class="nobr">ハイドロブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#241"><span class="nobr">ハイドロブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#71"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#241"><span class="nobr">ハイドロブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#241"><span class="nobr">ハイドロブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#584"><span class="nobr">ネックスライス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#589"><span class="nobr">レイディアントアーツ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#579"><span class="nobr">デュアルアタック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#584"><span class="nobr">ネックスライス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#589"><span class="nobr">レイディアントアーツ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#579"><span class="nobr">デュアルアタック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#241"><span class="nobr">ハイドロブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#71"><span class="nobr">闇纏い</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="14">
+      <td class="side">14</td>
+      <td></td>
+      <td>&lt;11699BF3&gt;</td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#72"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#72"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#585"><span class="nobr">スピットビーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#596"><span class="nobr">ダイビングプレス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#539"><span class="nobr">ハードディグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#585"><span class="nobr">スピットビーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#596"><span class="nobr">ダイビングプレス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#539"><span class="nobr">ハードディグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#72"><span class="nobr">闇纏い</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="15">
+      <td class="side">15</td>
+      <td></td>
+      <td>&lt;61C39F37&gt;</td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#599"><span class="nobr">バルーンガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#566"><span class="nobr">ダブルスラップ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#541"><span class="nobr">サンダークラップ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#599"><span class="nobr">バルーンガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#582"><span class="nobr">サイコウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#541"><span class="nobr">サンダークラップ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="16">
+      <td class="side">16</td>
+      <td></td>
+      <td>&lt;BA60525E&gt;</td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#571"><span class="nobr">スピニングボルト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#582"><span class="nobr">サイコウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#560"><span class="nobr">ホーンダンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#571"><span class="nobr">スピニングボルト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#539"><span class="nobr">ハードディグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#560"><span class="nobr">ホーンダンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="17">
+      <td class="side">17</td>
+      <td></td>
+      <td>&lt;981B5106&gt;</td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#574"><span class="nobr">アサルトクラブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#539"><span class="nobr">ハードディグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#571"><span class="nobr">スピニングボルト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#574"><span class="nobr">アサルトクラブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#541"><span class="nobr">サンダークラップ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#571"><span class="nobr">スピニングボルト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="18">
+      <td class="side">18</td>
+      <td></td>
+      <td>&lt;9FB8A9E7&gt;</td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#541"><span class="nobr">サンダークラップ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#541"><span class="nobr">サンダークラップ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#596"><span class="nobr">ダイビングプレス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#541"><span class="nobr">サンダークラップ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#571"><span class="nobr">スピニングボルト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#596"><span class="nobr">ダイビングプレス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#47"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="19">
+      <td class="side">19</td>
+      <td></td>
+      <td>&lt;6CF39BB6&gt;</td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#591"><span class="nobr">ダブルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#571"><span class="nobr">スピニングボルト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#599"><span class="nobr">バルーンガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#591"><span class="nobr">ダブルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#590"><span class="nobr">ライノストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#599"><span class="nobr">バルーンガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#53"><span class="nobr">エーテルキャノン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="20">
+      <td class="side">20</td>
+      <td></td>
+      <td>&lt;EB0B6DC0&gt;</td>
+      <td><a href="BTL_Arts_PC.html#308"><span class="nobr">鋒穿</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#308"><span class="nobr">鋒穿</span></a></td>
+      <td><a href="BTL_Arts_PC.html#308"><span class="nobr">鋒穿</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#308"><span class="nobr">鋒穿</span></a></td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#308"><span class="nobr">鋒穿</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#308"><span class="nobr">鋒穿</span></a></td>
+      <td><a href="BTL_Arts_PC.html#547"><span class="nobr">レイドバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#572"><span class="nobr">アクアボール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#588"><span class="nobr">ディノフラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#547"><span class="nobr">レイドバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#591"><span class="nobr">ダブルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#588"><span class="nobr">ディノフラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#308"><span class="nobr">鋒穿</span></a></td>
+      <td><a href="BTL_Arts_PC.html#742"><span class="nobr">ビビッドチェイス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="21">
+      <td class="side">21</td>
+      <td></td>
+      <td>&lt;2A726245&gt;</td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#241"><span class="nobr">ハイドロブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#241"><span class="nobr">ハイドロブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#241"><span class="nobr">ハイドロブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#551"><span class="nobr">スネークアイズ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#590"><span class="nobr">ライノストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#585"><span class="nobr">スピットビーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#551"><span class="nobr">スネークアイズ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#592"><span class="nobr">グラトニー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#585"><span class="nobr">スピットビーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="22">
+      <td class="side">22</td>
+      <td></td>
+      <td>&lt;8DF81FB4&gt;</td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#329"><span class="nobr">エリアルスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#329"><span class="nobr">エリアルスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#560"><span class="nobr">ホーンダンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#591"><span class="nobr">ダブルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#575"><span class="nobr">トラウトサルコウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#560"><span class="nobr">ホーンダンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#593"><span class="nobr">ダブルバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#575"><span class="nobr">トラウトサルコウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#329"><span class="nobr">エリアルスラッシュ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="23">
+      <td class="side">23</td>
+      <td></td>
+      <td>&lt;B87A4532&gt;</td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#592"><span class="nobr">グラトニー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#592"><span class="nobr">グラトニー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#590"><span class="nobr">ライノストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#592"><span class="nobr">グラトニー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#561"><span class="nobr">ラストワイルド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#590"><span class="nobr">ライノストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="24">
+      <td class="side">24</td>
+      <td></td>
+      <td>&lt;E7410955&gt;</td>
+      <td><a href="BTL_Arts_PC.html#71"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#71"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#71"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#71"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#361"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#71"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#71"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#593"><span class="nobr">ダブルバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#593"><span class="nobr">ダブルバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#591"><span class="nobr">ダブルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#593"><span class="nobr">ダブルバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#602"><span class="nobr">マーダーナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#591"><span class="nobr">ダブルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#71"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="25">
+      <td class="side">25</td>
+      <td></td>
+      <td>&lt;EDEE1A96&gt;</td>
+      <td><a href="BTL_Arts_PC.html#72"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#242"><span class="nobr">アクアマインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#72"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#72"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#72"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#242"><span class="nobr">アクアマインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#242"><span class="nobr">アクアマインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#362"><span class="nobr">千刃天翔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#72"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#72"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#561"><span class="nobr">ラストワイルド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#577"><span class="nobr">ソウコウゲキ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#592"><span class="nobr">グラトニー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#561"><span class="nobr">ラストワイルド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#577"><span class="nobr">ソウコウゲキ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#592"><span class="nobr">グラトニー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#72"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="26">
+      <td class="side">26</td>
+      <td></td>
+      <td>&lt;A49F2AA8&gt;</td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#207"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#308"><span class="nobr">鋒穿</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#207"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#308"><span class="nobr">鋒穿</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#308"><span class="nobr">鋒穿</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#594"><span class="nobr">アナホリ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#551"><span class="nobr">スネークアイズ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#593"><span class="nobr">ダブルバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#594"><span class="nobr">アナホリ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#551"><span class="nobr">スネークアイズ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#593"><span class="nobr">ダブルバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#207"><span class="nobr">無双炎刃</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="27">
+      <td class="side">27</td>
+      <td></td>
+      <td>&lt;BC8B254A&gt;</td>
+      <td><a href="BTL_Arts_PC.html#340"><span class="nobr">ナイトハント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#208"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#340"><span class="nobr">ナイトハント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#340"><span class="nobr">ナイトハント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#340"><span class="nobr">ナイトハント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#208"><span class="nobr">無双炎刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#340"><span class="nobr">ナイトハント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#340"><span class="nobr">ナイトハント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#602"><span class="nobr">マーダーナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#579"><span class="nobr">デュアルアタック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#594"><span class="nobr">アナホリ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#602"><span class="nobr">マーダーナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#579"><span class="nobr">デュアルアタック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#594"><span class="nobr">アナホリ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#340"><span class="nobr">ナイトハント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#208"><span class="nobr">無双炎刃</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="28">
+      <td class="side">28</td>
+      <td></td>
+      <td>&lt;62F3E456&gt;</td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#241"><span class="nobr">ハイドロブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#241"><span class="nobr">ハイドロブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#588"><span class="nobr">ディノフラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#547"><span class="nobr">レイドバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#602"><span class="nobr">マーダーナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#588"><span class="nobr">ディノフラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#547"><span class="nobr">レイドバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#602"><span class="nobr">マーダーナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#241"><span class="nobr">ハイドロブラスト</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="29">
+      <td class="side">29</td>
+      <td></td>
+      <td>&lt;9D90E7FF&gt;</td>
+      <td><a href="BTL_Arts_PC.html#109"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#109"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#109"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#109"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#109"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#109"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#577"><span class="nobr">ソウコウゲキ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#540"><span class="nobr">ビーストハウリング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#561"><span class="nobr">ラストワイルド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#577"><span class="nobr">ソウコウゲキ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#540"><span class="nobr">ビーストハウリング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#561"><span class="nobr">ラストワイルド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#109"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="30">
+      <td class="side">30</td>
+      <td></td>
+      <td>&lt;5819981B&gt;</td>
+      <td><a href="BTL_Arts_PC.html#202"><span class="nobr">劫火激発</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#202"><span class="nobr">劫火激発</span></a></td>
+      <td><a href="BTL_Arts_PC.html#202"><span class="nobr">劫火激発</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#202"><span class="nobr">劫火激発</span></a></td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#202"><span class="nobr">劫火激発</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#202"><span class="nobr">劫火激発</span></a></td>
+      <td><a href="BTL_Arts_PC.html#575"><span class="nobr">トラウトサルコウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#584"><span class="nobr">ネックスライス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#547"><span class="nobr">レイドバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#575"><span class="nobr">トラウトサルコウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#584"><span class="nobr">ネックスライス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#547"><span class="nobr">レイドバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#202"><span class="nobr">劫火激発</span></a></td>
+      <td><a href="BTL_Arts_PC.html#430"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="31">
+      <td class="side">31</td>
+      <td></td>
+      <td>&lt;069FEFF3&gt;</td>
+      <td><a href="BTL_Arts_PC.html#242"><span class="nobr">アクアマインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#242"><span class="nobr">アクアマインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#242"><span class="nobr">アクアマインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#242"><span class="nobr">アクアマインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#242"><span class="nobr">アクアマインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#242"><span class="nobr">アクアマインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#567"><span class="nobr">バキュームドレイン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#567"><span class="nobr">バキュームドレイン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#584"><span class="nobr">ネックスライス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#567"><span class="nobr">バキュームドレイン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#567"><span class="nobr">バキュームドレイン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#584"><span class="nobr">ネックスライス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#242"><span class="nobr">アクアマインド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#431"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="32">
+      <td class="side">32</td>
+      <td></td>
+      <td>&lt;301F487B&gt;</td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#564"><span class="nobr">ライフプラント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#564"><span class="nobr">ライフプラント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#540"><span class="nobr">ビーストハウリング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#564"><span class="nobr">ライフプラント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#564"><span class="nobr">ライフプラント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#540"><span class="nobr">ビーストハウリング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#9"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="33">
+      <td class="side">33</td>
+      <td></td>
+      <td>&lt;EA6852AC&gt;</td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#65"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#558"><span class="nobr">テールビンタ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#556"><span class="nobr">ドラゴンガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#556"><span class="nobr">ドラゴンガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#558"><span class="nobr">テールビンタ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#556"><span class="nobr">ドラゴンガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#556"><span class="nobr">ドラゴンガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#16"><span class="nobr">グラウンドビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="34">
+      <td class="side">34</td>
+      <td></td>
+      <td>&lt;71F61DE7&gt;</td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#340"><span class="nobr">ナイトハント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#71"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#340"><span class="nobr">ナイトハント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#71"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#71"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#549"><span class="nobr">トリックダーツ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#581"><span class="nobr">エーテルスフィア</span></a></td>
+      <td><a href="BTL_Arts_PC.html#583"><span class="nobr">ドレインバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#549"><span class="nobr">トリックダーツ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#581"><span class="nobr">エーテルスフィア</span></a></td>
+      <td><a href="BTL_Arts_PC.html#583"><span class="nobr">ドレインバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#340"><span class="nobr">ナイトハント</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="35">
+      <td class="side">35</td>
+      <td></td>
+      <td>&lt;D36F9151&gt;</td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#72"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#72"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#72"><span class="nobr">闇纏い</span></a></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#554"><span class="nobr">ウォータジェット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#553"><span class="nobr">ホークミサイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#542"><span class="nobr">ヒーリングパワー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#586"><span class="nobr">泡影の楔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#553"><span class="nobr">ホークミサイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#542"><span class="nobr">ヒーリングパワー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="36">
+      <td class="side">36</td>
+      <td></td>
+      <td>&lt;3492BDD4&gt;</td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#586"><span class="nobr">泡影の楔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#586"><span class="nobr">泡影の楔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#562"><span class="nobr">バトルフェロモン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#576"><span class="nobr">ジェットストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#586"><span class="nobr">泡影の楔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#562"><span class="nobr">バトルフェロモン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#102"><span class="nobr">ボルテージマックス</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="37">
+      <td class="side">37</td>
+      <td></td>
+      <td>&lt;3E2A14D2&gt;</td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#109"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#109"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#109"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#109"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#109"><span class="nobr">ボルテージマックス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#82"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#546"><span class="nobr">モグロケット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#600"><span class="nobr">キングスバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#578"><span class="nobr">ドラゴンオーダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#555"><span class="nobr">ギルティーキッチン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#601"><span class="nobr">エリミネイトビーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#550"><span class="nobr">バタフライパウダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#109"><span class="nobr">ボルテージマックス</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="38">
+      <td class="side">38</td>
+      <td></td>
+      <td>&lt;F24DDEA6&gt;</td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#202"><span class="nobr">劫火激発</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#202"><span class="nobr">劫火激発</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#202"><span class="nobr">劫火激発</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#87"><span class="nobr">ガードスタンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#581"><span class="nobr">エーテルスフィア</span></a></td>
+      <td><a href="BTL_Arts_PC.html#568"><span class="nobr">アクアティックミサイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#550"><span class="nobr">バタフライパウダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#554"><span class="nobr">ウォータジェット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#587"><span class="nobr">ガトリングビーク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#586"><span class="nobr">泡影の楔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#7"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="39">
+      <td class="side">39</td>
+      <td></td>
+      <td>&lt;AA363EA0&gt;</td>
+      <td><a href="BTL_Arts_PC.html#37"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#37"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#37"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#37"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#37"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#37"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#576"><span class="nobr">ジェットストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#573"><span class="nobr">インメルマンターン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#586"><span class="nobr">泡影の楔</span></a></td>
+      <td><a href="BTL_Arts_PC.html#546"><span class="nobr">モグロケット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#557"><span class="nobr">サイミンランタン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#554"><span class="nobr">ウォータジェット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#37"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#13"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#29"><span class="nobr">グロウサークル</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="40">
+      <td class="side">40</td>
+      <td></td>
+      <td>&lt;385EECBC&gt;</td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#37"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#340"><span class="nobr">ナイトハント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#37"><span class="nobr">グロウサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#340"><span class="nobr">ナイトハント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#340"><span class="nobr">ナイトハント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#555"><span class="nobr">ギルティーキッチン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#548"><span class="nobr">エレクトリックスキン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#559"><span class="nobr">催眠術</span></a></td>
+      <td><a href="BTL_Arts_PC.html#581"><span class="nobr">エーテルスフィア</span></a></td>
+      <td><a href="BTL_Arts_PC.html#554"><span class="nobr">ウォータジェット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#587"><span class="nobr">ガトリングビーク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#14"><span class="nobr">シャドーアイ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#37"><span class="nobr">グロウサークル</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="41">
+      <td class="side">41</td>
+      <td></td>
+      <td>&lt;2454F496&gt;</td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#202"><span class="nobr">劫火激発</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#202"><span class="nobr">劫火激発</span></a></td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#559"><span class="nobr">催眠術</span></a></td>
+      <td><a href="BTL_Arts_PC.html#543"><span class="nobr">スモウプレス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#554"><span class="nobr">ウォータジェット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#600"><span class="nobr">キングスバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#552"><span class="nobr">ポイズンソーダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#598"><span class="nobr">ヒドラガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#202"><span class="nobr">劫火激発</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="42">
+      <td class="side">42</td>
+      <td></td>
+      <td>&lt;D04BEAFA&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#600"><span class="nobr">キングスバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#576"><span class="nobr">ジェットストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#587"><span class="nobr">ガトリングビーク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#559"><span class="nobr">催眠術</span></a></td>
+      <td><a href="BTL_Arts_PC.html#598"><span class="nobr">ヒドラガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#557"><span class="nobr">サイミンランタン</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="43">
+      <td class="side">43</td>
+      <td></td>
+      <td>&lt;A1135B8A&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#543"><span class="nobr">スモウプレス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#559"><span class="nobr">催眠術</span></a></td>
+      <td><a href="BTL_Arts_PC.html#598"><span class="nobr">ヒドラガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#543"><span class="nobr">スモウプレス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#600"><span class="nobr">キングスバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#601"><span class="nobr">エリミネイトビーム</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="44">
+      <td class="side">44</td>
+      <td></td>
+      <td>&lt;4CC878CB&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#548"><span class="nobr">エレクトリックスキン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#555"><span class="nobr">ギルティーキッチン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#557"><span class="nobr">サイミンランタン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#548"><span class="nobr">エレクトリックスキン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#568"><span class="nobr">アクアティックミサイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#559"><span class="nobr">催眠術</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="45">
+      <td class="side">45</td>
+      <td></td>
+      <td>&lt;7E09F66C&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#568"><span class="nobr">アクアティックミサイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#601"><span class="nobr">エリミネイトビーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#601"><span class="nobr">エリミネイトビーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#568"><span class="nobr">アクアティックミサイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#573"><span class="nobr">インメルマンターン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#578"><span class="nobr">ドラゴンオーダー</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="46">
+      <td class="side">46</td>
+      <td></td>
+      <td>&lt;A3FACC99&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#573"><span class="nobr">インメルマンターン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#587"><span class="nobr">ガトリングビーク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#553"><span class="nobr">ホークミサイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#573"><span class="nobr">インメルマンターン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#548"><span class="nobr">エレクトリックスキン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#553"><span class="nobr">ホークミサイル</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="47">
+      <td class="side">47</td>
+      <td></td>
+      <td>&lt;56C505A3&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#552"><span class="nobr">ポイズンソーダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#580"><span class="nobr">シャークショック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#568"><span class="nobr">アクアティックミサイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#552"><span class="nobr">ポイズンソーダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#543"><span class="nobr">スモウプレス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#568"><span class="nobr">アクアティックミサイル</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="48">
+      <td class="side">48</td>
+      <td></td>
+      <td>&lt;5AF9DE15&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#545"><span class="nobr">バブルミスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#557"><span class="nobr">サイミンランタン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#573"><span class="nobr">インメルマンターン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#545"><span class="nobr">バブルミスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#576"><span class="nobr">ジェットストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#573"><span class="nobr">インメルマンターン</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="49">
+      <td class="side">49</td>
+      <td></td>
+      <td>&lt;E66BC62E&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#587"><span class="nobr">ガトリングビーク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#554"><span class="nobr">ウォータジェット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#548"><span class="nobr">エレクトリックスキン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#587"><span class="nobr">ガトリングビーク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#559"><span class="nobr">催眠術</span></a></td>
+      <td><a href="BTL_Arts_PC.html#548"><span class="nobr">エレクトリックスキン</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="50">
+      <td class="side">50</td>
+      <td></td>
+      <td>&lt;26275C89&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#601"><span class="nobr">エリミネイトビーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#552"><span class="nobr">ポイズンソーダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#543"><span class="nobr">スモウプレス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#601"><span class="nobr">エリミネイトビーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#555"><span class="nobr">ギルティーキッチン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#543"><span class="nobr">スモウプレス</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="51">
+      <td class="side">51</td>
+      <td></td>
+      <td>&lt;4546D8B9&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#603"><span class="nobr">アイアンクラッド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#598"><span class="nobr">ヒドラガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#576"><span class="nobr">ジェットストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#603"><span class="nobr">アイアンクラッド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#580"><span class="nobr">シャークショック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#576"><span class="nobr">ジェットストリーム</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="52">
+      <td class="side">52</td>
+      <td></td>
+      <td>&lt;3CFCB7F1&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#557"><span class="nobr">サイミンランタン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#595"><span class="nobr">ミニストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#555"><span class="nobr">ギルティーキッチン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#557"><span class="nobr">サイミンランタン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#595"><span class="nobr">ミニストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#600"><span class="nobr">キングスバッシュ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="53">
+      <td class="side">53</td>
+      <td></td>
+      <td>&lt;9AEFF557&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#580"><span class="nobr">シャークショック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#563"><span class="nobr">ラストフェンサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#600"><span class="nobr">キングスバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#580"><span class="nobr">シャークショック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#563"><span class="nobr">ラストフェンサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#555"><span class="nobr">ギルティーキッチン</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="54">
+      <td class="side">54</td>
+      <td></td>
+      <td>&lt;6D4EEF14&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#563"><span class="nobr">ラストフェンサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#565"><span class="nobr">トドメノヤリ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#580"><span class="nobr">シャークショック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#563"><span class="nobr">ラストフェンサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#565"><span class="nobr">トドメノヤリ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#580"><span class="nobr">シャークショック</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="55">
+      <td class="side">55</td>
+      <td></td>
+      <td>&lt;835DD5FC&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#569"><span class="nobr">ネイルレーザー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#569"><span class="nobr">ネイルレーザー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#546"><span class="nobr">モグロケット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#569"><span class="nobr">ネイルレーザー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#569"><span class="nobr">ネイルレーザー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#546"><span class="nobr">モグロケット</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="56">
+      <td class="side">56</td>
+      <td></td>
+      <td>&lt;38BE91D4&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#565"><span class="nobr">トドメノヤリ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#545"><span class="nobr">バブルミスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#545"><span class="nobr">バブルミスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#565"><span class="nobr">トドメノヤリ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#545"><span class="nobr">バブルミスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#545"><span class="nobr">バブルミスト</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="57">
+      <td class="side">57</td>
+      <td></td>
+      <td>&lt;D278BC43&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#595"><span class="nobr">ミニストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#546"><span class="nobr">モグロケット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#552"><span class="nobr">ポイズンソーダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#595"><span class="nobr">ミニストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#546"><span class="nobr">モグロケット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#552"><span class="nobr">ポイズンソーダー</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="58">
+      <td class="side">58</td>
+      <td></td>
+      <td>&lt;84825D94&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#550"><span class="nobr">バタフライパウダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#562"><span class="nobr">バトルフェロモン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#595"><span class="nobr">ミニストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#550"><span class="nobr">バタフライパウダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#562"><span class="nobr">バトルフェロモン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#595"><span class="nobr">ミニストーム</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="59">
+      <td class="side">59</td>
+      <td></td>
+      <td>&lt;E8034C8F&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#562"><span class="nobr">バトルフェロモン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#578"><span class="nobr">ドラゴンオーダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#563"><span class="nobr">ラストフェンサー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#562"><span class="nobr">バトルフェロモン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#578"><span class="nobr">ドラゴンオーダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#563"><span class="nobr">ラストフェンサー</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="60">
+      <td class="side">60</td>
+      <td></td>
+      <td>&lt;0D918C77&gt;</td>
+      <td><a href="BTL_Arts_PC.html#8"><span class="nobr">エアスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#25"><span class="nobr">バタフライエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#44"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#62"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#83"><span class="nobr">ヘヴィチャージ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#99"><span class="nobr">ビッグインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#116"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#135"><span class="nobr">どきどきウォック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#162"><span class="nobr">旋流</span></a></td>
+      <td><a href="BTL_Arts_PC.html#181"><span class="nobr">虚蝉</span></a></td>
+      <td><a href="BTL_Arts_PC.html#198"><span class="nobr">紅蓮槍破</span></a></td>
+      <td><a href="BTL_Arts_PC.html#216"><span class="nobr">ショックウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#233"><span class="nobr">セイバースラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#249"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#265"><span class="nobr">ヒールバレット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#284"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#301"><span class="nobr">冥加</span></a></td>
+      <td><a href="BTL_Arts_PC.html#320"><span class="nobr">サイドワインダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#337"><span class="nobr">ダウンドラフト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#353"><span class="nobr">鬼斬刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#374"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#391"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#409"><span class="nobr">デトネーションヒット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#425"><span class="nobr">デモリッション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#598"><span class="nobr">ヒドラガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#550"><span class="nobr">バタフライパウダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#581"><span class="nobr">エーテルスフィア</span></a></td>
+      <td><a href="BTL_Arts_PC.html#598"><span class="nobr">ヒドラガス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#550"><span class="nobr">バタフライパウダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#581"><span class="nobr">エーテルスフィア</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#714"><span class="nobr">スターリービート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#731"><span class="nobr">ブレスドエッジ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="61">
+      <td class="side">61</td>
+      <td></td>
+      <td>&lt;F213679B&gt;</td>
+      <td><a href="BTL_Arts_PC.html#5"><span class="nobr">ソードストライク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#27"><span class="nobr">エアファング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#45"><span class="nobr">ラウンドヒーリング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#63"><span class="nobr">天つ風</span></a></td>
+      <td><a href="BTL_Arts_PC.html#84"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#98"><span class="nobr">ハンマーヘッド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#118"><span class="nobr">スワロウテイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#137"><span class="nobr">インドーを渡してやるも</span></a></td>
+      <td><a href="BTL_Arts_PC.html#163"><span class="nobr">太刀風</span></a></td>
+      <td><a href="BTL_Arts_PC.html#182"><span class="nobr">衾雪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#199"><span class="nobr">疾風怒涛</span></a></td>
+      <td><a href="BTL_Arts_PC.html#217"><span class="nobr">ジオブレイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#234"><span class="nobr">リデンプション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#250"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#268"><span class="nobr">トリッキーショット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#285"><span class="nobr">グロリアスエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#302"><span class="nobr">破軍</span></a></td>
+      <td><a href="BTL_Arts_PC.html#321"><span class="nobr">イングレイブエンド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#338"><span class="nobr">ネイチャーフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#356"><span class="nobr">地獄車</span></a></td>
+      <td><a href="BTL_Arts_PC.html#376"><span class="nobr">マキシマムエフォート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#392"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#410"><span class="nobr">ハイパードロップキック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#426"><span class="nobr">デッドゾーン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#544"><span class="nobr">シェルガード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#549"><span class="nobr">トリックダーツ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#565"><span class="nobr">トドメノヤリ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#544"><span class="nobr">シェルガード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#549"><span class="nobr">トリックダーツ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#565"><span class="nobr">トドメノヤリ</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#715"><span class="nobr">アフターグロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#733"><span class="nobr">ソリッドシルバー</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="62">
+      <td class="side">62</td>
+      <td></td>
+      <td>&lt;898380B2&gt;</td>
+      <td><a href="BTL_Arts_PC.html#6"><span class="nobr">スラストエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#28"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#46"><span class="nobr">パワーサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#64"><span class="nobr">朧影</span></a></td>
+      <td><a href="BTL_Arts_PC.html#85"><span class="nobr">アッパースラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#100"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#120"><span class="nobr">シルバーサイクロン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#138"><span class="nobr">あつあつバーベキュー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#159"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#180"><span class="nobr">風香</span></a></td>
+      <td><a href="BTL_Arts_PC.html#200"><span class="nobr">天之逆鉾</span></a></td>
+      <td><a href="BTL_Arts_PC.html#215"><span class="nobr">タウントパルス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#237"><span class="nobr">リディームフラワー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#252"><span class="nobr">シャドーステッチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#269"><span class="nobr">ハイパーリロード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#287"><span class="nobr">ヘブンリーストライク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#303"><span class="nobr">烈閃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#322"><span class="nobr">ルミナスイリュージョン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#339"><span class="nobr">リベレーションアロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#357"><span class="nobr">阿修羅閃刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#378"><span class="nobr">アンブレイカブルハート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#393"><span class="nobr">フュリアスリーパー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#411"><span class="nobr">コメットパンチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#429"><span class="nobr">ヴェンジェンス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#578"><span class="nobr">ドラゴンオーダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#583"><span class="nobr">ドレインバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#569"><span class="nobr">ネイルレーザー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#578"><span class="nobr">ドラゴンオーダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#583"><span class="nobr">ドレインバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#569"><span class="nobr">ネイルレーザー</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#716"><span class="nobr">フォトンストーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#734"><span class="nobr">マジェスティックゾーン</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="63">
+      <td class="side">63</td>
+      <td></td>
+      <td>&lt;579BEC4D&gt;</td>
+      <td><a href="BTL_Arts_PC.html#15"><span class="nobr">エアスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#30"><span class="nobr">バタフライエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#50"><span class="nobr">スプラッシュブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#67"><span class="nobr">逆浪</span></a></td>
+      <td><a href="BTL_Arts_PC.html#88"><span class="nobr">ヘヴィチャージ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#104"><span class="nobr">ビッグインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#121"><span class="nobr">クロスインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#148"><span class="nobr">エクステンドスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#164"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#186"><span class="nobr">叢時雨</span></a></td>
+      <td><a href="BTL_Arts_PC.html#204"><span class="nobr">火龍烈波</span></a></td>
+      <td><a href="BTL_Arts_PC.html#222"><span class="nobr">ショックウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#238"><span class="nobr">セイバースラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#254"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#270"><span class="nobr">ヒールバレット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#288"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#307"><span class="nobr">破軍</span></a></td>
+      <td><a href="BTL_Arts_PC.html#324"><span class="nobr">リバーサルエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#341"><span class="nobr">ランドスライド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#358"><span class="nobr">鬼斬刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#379"><span class="nobr">レゾナンスフラッグ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#397"><span class="nobr">タイラントクロス</span></a></td>
+      <td><a href="BTL_Arts_PC.html#415"><span class="nobr">ジャッカルクロウ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#436"><span class="nobr">クイックドロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#583"><span class="nobr">ドレインバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#542"><span class="nobr">ヒーリングパワー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#603"><span class="nobr">アイアンクラッド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#583"><span class="nobr">ドレインバット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#542"><span class="nobr">ヒーリングパワー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#603"><span class="nobr">アイアンクラッド</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#721"><span class="nobr">トライスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#736"><span class="nobr">ブレスドエッジ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="64">
+      <td class="side">64</td>
+      <td></td>
+      <td>&lt;1DF07A16&gt;</td>
+      <td><a href="BTL_Arts_PC.html#10"><span class="nobr">ソードストライク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#33"><span class="nobr">エアファング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#51"><span class="nobr">ラウンドヒーリング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#68"><span class="nobr">天つ風</span></a></td>
+      <td><a href="BTL_Arts_PC.html#89"><span class="nobr">クラッシュアウト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#105"><span class="nobr">ビッグインパクト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#125"><span class="nobr">リムーブスラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#146"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#165"><span class="nobr">無相刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#187"><span class="nobr">叢時雨</span></a></td>
+      <td><a href="BTL_Arts_PC.html#203"><span class="nobr">紅蓮槍破</span></a></td>
+      <td><a href="BTL_Arts_PC.html#223"><span class="nobr">ショックウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#239"><span class="nobr">リデンプション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#255"><span class="nobr">サモンエレメント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#274"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#289"><span class="nobr">ノーブルタウント</span></a></td>
+      <td><a href="BTL_Arts_PC.html#311"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#327"><span class="nobr">グリッターストリーム</span></a></td>
+      <td><a href="BTL_Arts_PC.html#344"><span class="nobr">リメインフォース</span></a></td>
+      <td><a href="BTL_Arts_PC.html#359"><span class="nobr">鬼斬刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#384"><span class="nobr">オリオール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#396"><span class="nobr">フェイタルバイト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#414"><span class="nobr">デトネーションヒット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#432"><span class="nobr">デッドゾーン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#542"><span class="nobr">ヒーリングパワー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#603"><span class="nobr">アイアンクラッド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#544"><span class="nobr">シェルガード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#542"><span class="nobr">ヒーリングパワー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#603"><span class="nobr">アイアンクラッド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#544"><span class="nobr">シェルガード</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#720"><span class="nobr">ラスタースパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#739"><span class="nobr">リジッドスライサー</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="65">
+      <td class="side">65</td>
+      <td></td>
+      <td>&lt;0E30BD9F&gt;</td>
+      <td><a href="BTL_Arts_PC.html#11"><span class="nobr">スラストエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#34"><span class="nobr">エアファング</span></a></td>
+      <td><a href="BTL_Arts_PC.html#52"><span class="nobr">パワーサークル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#69"><span class="nobr">天つ風</span></a></td>
+      <td><a href="BTL_Arts_PC.html#90"><span class="nobr">アッパースラッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#103"><span class="nobr">ハンマーヘッド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#124"><span class="nobr">ハイドスパイク</span></a></td>
+      <td><a href="BTL_Arts_PC.html#147"><span class="nobr">フラッシュバック</span></a></td>
+      <td><a href="BTL_Arts_PC.html#170"><span class="nobr">雀蜂</span></a></td>
+      <td><a href="BTL_Arts_PC.html#190"><span class="nobr">道反し</span></a></td>
+      <td><a href="BTL_Arts_PC.html#205"><span class="nobr">猛火乱舞</span></a></td>
+      <td><a href="BTL_Arts_PC.html#224"><span class="nobr">マイティビート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#240"><span class="nobr">リデンプション</span></a></td>
+      <td><a href="BTL_Arts_PC.html#256"><span class="nobr">エレメントシュート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#275"><span class="nobr">マルチブラスト</span></a></td>
+      <td><a href="BTL_Arts_PC.html#290"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#312"><span class="nobr">撞連</span></a></td>
+      <td><a href="BTL_Arts_PC.html#325"><span class="nobr">サイドワインダー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#342"><span class="nobr">ドライブアロー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#360"><span class="nobr">つむじ風</span></a></td>
+      <td><a href="BTL_Arts_PC.html#382"><span class="nobr">ハーモニーヒール</span></a></td>
+      <td><a href="BTL_Arts_PC.html#400"><span class="nobr">テラーオンスロート</span></a></td>
+      <td><a href="BTL_Arts_PC.html#417"><span class="nobr">インパルスウェーブ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#433"><span class="nobr">デッドゾーン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#553"><span class="nobr">ホークミサイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#544"><span class="nobr">シェルガード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#549"><span class="nobr">トリックダーツ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#553"><span class="nobr">ホークミサイル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#544"><span class="nobr">シェルガード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#549"><span class="nobr">トリックダーツ</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#719"><span class="nobr">スペクトラムエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#740"><span class="nobr">リジッドスライサー</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="66">
+      <td class="side">66</td>
+      <td></td>
+      <td>&lt;42F0E228&gt;</td>
+      <td><a href="BTL_Arts_PC.html#12"><span class="nobr">スラストエッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#35"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#70"><span class="nobr">朧影</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#106"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#150"><span class="nobr">エナジーグレネード</span></a></td>
+      <td><a href="BTL_Arts_PC.html#171"><span class="nobr">幻月</span></a></td>
+      <td><a href="BTL_Arts_PC.html#188"><span class="nobr">大輪花</span></a></td>
+      <td><a href="BTL_Arts_PC.html#206"><span class="nobr">猛火乱舞</span></a></td>
+      <td><a href="BTL_Arts_PC.html#225"><span class="nobr">ウォールシールド</span></a></td>
+      <td><a href="BTL_Arts_PC.html#243"><span class="nobr">ウォーターフラワー</span></a></td>
+      <td><a href="BTL_Arts_PC.html#257"><span class="nobr">シャドーステッチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#276"><span class="nobr">アドバンスドクールダウン</span></a></td>
+      <td><a href="BTL_Arts_PC.html#291"><span class="nobr">シールドバッシュ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#306"><span class="nobr">冥加</span></a></td>
+      <td><a href="BTL_Arts_PC.html#326"><span class="nobr">サイドワインダー</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#365"><span class="nobr">疾風刃</span></a></td>
+      <td><a href="BTL_Arts_PC.html#383"><span class="nobr">ハーモニーヒール</span></a></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#437"><span class="nobr">フェイタルバレッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#535"><span class="nobr">グレートナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#535"><span class="nobr">グレートナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#535"><span class="nobr">グレートナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#535"><span class="nobr">グレートナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#535"><span class="nobr">グレートナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#535"><span class="nobr">グレートナックル</span></a></td>
+      <td><a href="BTL_Arts_PC.html#466"><span class="nobr">エアロバースト</span></a></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#741"><span class="nobr">プリズマティックサークル</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="67">
+      <td class="side">67</td>
+      <td></td>
+      <td>&lt;89BE3023&gt;</td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#36"><span class="nobr">ワイドスラッシュ</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#107"><span class="nobr">ジャイアントスイング</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#189"><span class="nobr">大輪花</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#292"><span class="nobr">ファルコンフォール</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#366"><span class="nobr">疾風刃</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#438"><span class="nobr">フェイタルバレッジ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#536"><span class="nobr">デンジャラスパンチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#536"><span class="nobr">デンジャラスパンチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#536"><span class="nobr">デンジャラスパンチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#536"><span class="nobr">デンジャラスパンチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#536"><span class="nobr">デンジャラスパンチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#536"><span class="nobr">デンジャラスパンチ</span></a></td>
+      <td><a href="BTL_Arts_PC.html#468"><span class="nobr">ライジングブラスト</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr id="68">
+      <td class="side">68</td>
+      <td></td>
+      <td>&lt;AA41CABB&gt;</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><a href="BTL_Arts_PC.html#538"><span class="nobr">パイレーツラリアット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#538"><span class="nobr">パイレーツラリアット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#538"><span class="nobr">パイレーツラリアット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#538"><span class="nobr">パイレーツラリアット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#538"><span class="nobr">パイレーツラリアット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#538"><span class="nobr">パイレーツラリアット</span></a></td>
+      <td><a href="BTL_Arts_PC.html#470"><span class="nobr">パワードトリガー</span></a></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </table>
+</body>
+</html>
